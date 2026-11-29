@@ -290,6 +290,8 @@ PHP
   [ $ms = 1 ] || $WP user create Casey casey@example.test --role=author --user_pass=$PW --path=$d >/dev/null
   $WP user create noreset noreset@example.test --role=author --user_pass=$PW --path=$d >/dev/null
   $WP user create eddy eddy@example.test --role=editor --user_pass=$PW --path=$d >/dev/null
+  # #383 I2: a login that is itself an email address (core looks it up as a login, then as an email).
+  $WP user create ella@example.test ella@example.test --role=author --user_pass=$PW --path=$d >/dev/null
   if [ $ms = 1 ]; then
     $WP site create --slug=site2 --title="Lab site2" --email=admin@example.test --path=$d --url=http://$s.test >/dev/null
     S2=http://$s.test/site2/

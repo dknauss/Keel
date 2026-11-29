@@ -58,6 +58,7 @@ $H/run.sh s71 -- 383 hashing s71     # P11, P12 (also s64)
 $H/run.sh up -- 383 upgrade up       # P13-P15: swaps up's core 6.4.7 -> 7.1.3 -> 6.4.7
 $H/run.sh ms -- 383 multisite ms     # P24-P26, P28 network
 $H/run.sh s71 -- 383 scope s71       # P30, P31 (WooCommerce too, when installed by setup.sh)
+$H/run.sh s71 -- 383 email s71       # I2 (implementer probe): a login that is itself an email address
 $H/run.sh s71 -- 383 php s71         # P34, after the others
 ```
 

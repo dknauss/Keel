@@ -11,6 +11,7 @@ Usage (through run.sh, which starts MariaDB and php -S):
   run.sh ms   -- 383 multisite ms        P24-P26, P28 network
   run.sh s71  -- 383 scope s71           P30, P31
   run.sh s71  -- 383 php s71             P34 (reads every site's debug log)
+  run.sh s71  -- 383 email s71           I2: a login that is an email address (implementer probe, review SF3)
 Writes $KEEL_LA_LAB/results/383-<phase>-<site>.json. Only counts, statement types, timings and hash
 prefixes or 8-character fingerprints are recorded: no password, full hash or mail body.
 """
@@ -695,6 +696,37 @@ def woo_checks(site):
     return out
 
 
+ELLA = 'ella@example.test'
+
+
+def phase_email(site):
+    """I2 (implementer probe, review SF3): a login that is itself an email address."""
+    cell = site
+    debug_on(site)
+    all_off(site)
+    keel(site, True)
+    setting(site, 'yes')
+    wp(site, 'user', 'create', ELLA, ELLA, '--role=author', f'--user_pass={PW}', check=False)
+    login_is_email = wp(site, 'eval', f'$u = get_user_by( "login", "{ELLA}" ); echo $u && $u->user_email === $u->user_login ? "yes" : "no";')
+    opc = bool(ini(site).get('opcache_running'))
+    graded = (lambda ok: 'PASS' if ok else 'FAIL') if opc else (lambda ok: 'REPORT (opcache off)')
+    ev = {'fixture_login_equals_email': login_is_email}
+    ev['checks_ella_wrong'] = [len(checks(site, login(site, ELLA, 'x-wrong')['rid'])) for _ in range(3)]
+    ev['checks_unknown_email'] = [len(checks(site, attempt(site, U2)['rid'])) for _ in range(3)]
+    ev['signon_wrong'] = signon(site, ELLA, 'x-wrong')['body'].split(':')[:2]
+    ev['signon_right'] = signon(site, ELLA, PW)['body'][:2]
+    good = login(site, ELLA, PW)
+    ev['wp_login_right'] = {'status': good['status'], 'logged_in': any(n.startswith('wordpress_logged_in') for n in good['cookie_names'])}
+    prime(site, (U2,))
+    t = timed(login_inputs(site, {'U2': U2, 'ella': (ELLA, 'x-wrong')}), rounds=100)
+    ev['timing'] = t
+    ev['U2_close_to_ella'] = close(t['stats'], 'U2', 'ella')
+    ok = login_is_email == 'yes' and ev['checks_ella_wrong'] == [1, 1, 1] and ev['checks_unknown_email'] == [1, 1, 1] \
+        and ev['signon_wrong'] == ['ERR', 'incorrect_password'] and ev['signon_right'] == 'OK' \
+        and ev['wp_login_right'] == {'status': 302, 'logged_in': True} and ev['U2_close_to_ella']
+    record('I2', cell, graded(ok), ev)
+
+
 def phase_php(site):
     """P34: every Keel line in every lab site's debug log."""
     out = {}
@@ -711,7 +743,7 @@ if __name__ == '__main__':
     arg = sys.argv[2] if len(sys.argv) > 2 else 'ms'
     try:
         {'checks': phase_checks, 'timing': phase_timing, 'hashing': phase_hashing, 'upgrade': phase_upgrade,
-         'multisite': phase_multisite, 'scope': phase_scope, 'php': phase_php, 'copy': phase_copy}[phase](arg)
+         'multisite': phase_multisite, 'scope': phase_scope, 'php': phase_php, 'copy': phase_copy, 'email': phase_email}[phase](arg)
     finally:
         json.dump(L.R, open(f'{LAB}/results/383-{phase}-{arg}.json', 'w'), indent=1)
     failed = sorted(f'{pid} [{cell}]' for pid, cells in L.R.items() for cell, v in cells.items() if v['result'].startswith('FAIL'))
