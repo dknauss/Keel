@@ -58,12 +58,23 @@ add_filter( 'rest_endpoints', function ( $endpoints ) {
   username used to answer about five times faster than a real one. Keel's `authenticate`
   callback (priority 21) checks the submitted password against a stored dummy hash when core
   found no account (`invalid_username` or `invalid_email`) and a password was sent, then returns
-  core's error unchanged. The dummy is made once with the site's own `wp_hash_password()` from a
-  random password, stored in `keel_login_dummy_hash` (a network option on multisite), and made
-  again only when how the site hashes changes: a WordPress update, a replaced
-  `wp_hash_password()`, or the 6.8+ algorithm and cost filters. Because it is on `authenticate`,
-  it also evens out sign-in time for `wp_signon()` forms (WooCommerce My Account) and XML-RPC,
-  whose messages Keel leaves alone (#383).
+  core's error unchanged. The dummy is made with the site's own `wp_hash_password()` from a
+  random password and stored in `keel_login_dummy_hash` (a network option on multisite, not
+  autoloaded on a single site), keyed by how the site hashes: WordPress version, the file that
+  defines `wp_hash_password()`, the 6.8+ algorithm and cost filters, and a legacy `$wp_hasher`.
+  Up to four are kept, so two ways of hashing in use at once don't rewrite it on every request,
+  and each carries a keyed checksum, so a damaged one is remade (#383).
+- **Older hashes:** core rehashes a password only when its owner signs in, so after the 6.8
+  update a dormant account still has a phpass hash that checks in about a millisecond. A
+  `check_password` callback, only while `authenticate` runs, gives a failed check of such an
+  account (phpass, MD5, or bcrypt at a lower cost than the dummy) one dummy check more, so
+  dormant accounts don't stand out instead. A stored hash that costs *more* than the dummy
+  (after a cost decrease) can't be evened out this way, and a replaced `wp_hash_password()`
+  that reads its cost from its own setting keeps its old dummy until something above changes.
+- **Other callers:** because it is on `authenticate`, sign-in time is evened out for XML-RPC
+  and for forms that call `wp_signon()` (WooCommerce My Account) too. Their messages are left
+  alone, so those forms can still tell accounts apart by what they say. REST requests signed
+  with an application password don't go through `authenticate` and are not covered.
 - **Left alone:** empty-field errors (they say nothing about an account), errors other plugins
   add (lockouts, CAPTCHA, two-factor; a CAPTCHA error beside core's "no account" error is shown
   alone), successful sign-in and reset, and `wp_login_failed`, which still fires once per
@@ -71,8 +82,8 @@ add_filter( 'rest_endpoints', function ( $endpoints ) {
 - **Not covered:** registration ("already registered"), the profile and user-edit screens,
   the reset-link screens, lost-password response time (a real account takes longer: WordPress
   stores a reset key and sends mail), login attempt limiting, REST requests
-  signed with an application password, XML-RPC, and login forms that call `wp_signon()`
-  themselves, such as WooCommerce My Account.
+  signed with an application password, and the messages of XML-RPC and of login forms that
+  call `wp_signon()` themselves, such as WooCommerce My Account.
 - **Multisite:** the usual rule, network policy first, then each site's own setting. Whichever
   site serves the lost-password form decides its answer. `wp_lostpassword_url()` builds the link
   from the network's domain and the site's path. A site whose address has no path of its own

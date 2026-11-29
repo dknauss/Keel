@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T23:10:49+00:00\n"
+"POT-Creation-Date: 2026-11-29T23:12:59+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: keel-defaults\n"
@@ -848,7 +848,7 @@ msgstr ""
 msgid "WordPress.org is offering this site %d releases. It will install at most one of them, and it picks the highest your settings allow rather than the nearest:"
 msgstr ""
 
-#: includes/bootstrap.php:313
+#: includes/bootstrap.php:317
 msgid "AI connectors are disabled on this site."
 msgstr ""
 
@@ -2101,7 +2101,7 @@ msgid "Covered: failed sign-ins on the login form at wp-login.php (including the
 msgstr ""
 
 #: includes/site-health.php:96
-msgid "Not covered: registration, the profile and user-edit screens, the reset-link screens, lost-password response time (a real account still takes a little longer), login attempt limiting, REST requests signed with an application password, XML-RPC, and login forms other plugins render themselves, such as WooCommerce My Account."
+msgid "Not covered: registration, the profile and user-edit screens, the reset-link screens, lost-password response time (a real account still takes a little longer), login attempt limiting, REST requests signed with an application password, and the messages of XML-RPC and of login forms other plugins render themselves, such as WooCommerce My Account (their sign-in time is evened out too)."
 msgstr ""
 
 #: includes/site-health.php:97
@@ -2114,7 +2114,7 @@ msgid "The login forms don’t confirm which accounts exist"
 msgstr ""
 
 #: includes/site-health.php:101
-msgid "Every failed sign-in gets the same message and takes as long for an unknown account as for a real one, and every password reset request is answered \"Check your email\", whether or not the account exists."
+msgid "Every failed sign-in gets the same message and takes about as long for an unknown account as for a real one, and every password reset request is answered \"Check your email\", whether or not the account exists."
 msgstr ""
 
 #: includes/site-health.php:103
@@ -2613,7 +2613,7 @@ msgid "Stops the login and lost-password forms from telling visitors which usern
 msgstr ""
 
 #: includes/strings.php:68
-msgid "WordPress tells visitors whether an account exists: the login form gives an unknown username, an unknown email address and a wrong password three different messages, and the lost-password form answers \"Check your email\" only for a real account. With this on, every failed sign-in gets one message that repeats nothing typed and takes as long for an unknown account as for a real one, and every reset request is sent to \"Check your email\", whether or not an account exists. Mail still goes only to real accounts, so a mistyped address gets no mail and no error. Covered: the login form at <code>wp-login.php</code> (including the session-expired re-login and forms that post to it) and its lost-password form. Not covered: registration, the profile and user-edit screens, the reset-link screens, lost-password response time (a real account still takes a little longer, because WordPress stores a reset key and sends mail), login attempt limiting, REST requests signed with an application password, XML-RPC, and login forms other plugins render themselves, such as WooCommerce My Account. On multisite, a site’s lost-password link leads to the main site’s form when the site’s address has no path of its own (every site on a subdomain network, and any site with its own domain), so the main site’s setting, or network policy, decides it. A site at a path such as <code>/blog/</code> serves its own form."
+msgid "WordPress tells visitors whether an account exists: the login form gives an unknown username, an unknown email address and a wrong password three different messages, and the lost-password form answers \"Check your email\" only for a real account. With this on, every failed sign-in gets one message that repeats nothing typed and takes about as long for an unknown account as for a real one, and every reset request is sent to \"Check your email\", whether or not an account exists. Mail still goes only to real accounts, so a mistyped address gets no mail and no error. Covered: the login form at <code>wp-login.php</code> (including the session-expired re-login and forms that post to it) and its lost-password form. Not covered: registration, the profile and user-edit screens, the reset-link screens, lost-password response time (a real account still takes a little longer, because WordPress stores a reset key and sends mail), login attempt limiting, REST requests signed with an application password, and the messages of XML-RPC and of login forms other plugins render themselves, such as WooCommerce My Account (their sign-in time is evened out too). On multisite, a site’s lost-password link leads to the main site’s form when the site’s address has no path of its own (every site on a subdomain network, and any site with its own domain), so the main site’s setting, or network policy, decides it. A site at a path such as <code>/blog/</code> serves its own form."
 msgstr ""
 
 #: includes/strings.php:72

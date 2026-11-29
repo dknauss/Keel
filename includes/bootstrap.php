@@ -238,6 +238,10 @@ function keel_defaults_bootstrap() {
 		 * callbacks (20), before anything that might stop authentication.
 		 */
 		add_filter( 'authenticate', 'keel_defaults_login_dummy_check', 21, 3 );
+		// And an account whose stored hash is older and cheaper (phpass after
+		// the 6.8 update) pays for one dummy check more, so dormant accounts
+		// don't stand out instead. Late, so it sees the final result.
+		add_filter( 'check_password', 'keel_defaults_login_dummy_floor', 999, 4 );
 	}
 
 	if ( keel_defaults_enabled( 'require_strong_passwords' ) ) {

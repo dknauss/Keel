@@ -73,6 +73,9 @@ function apply_filters( $hook, $value, ...$args ) {
 function wp_json_encode( $value ) {
 	return json_encode( $value ); // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode -- this stub is what stands in for wp_json_encode().
 }
+function doing_filter( $hook = null ) {
+	return 'authenticate' === $hook && ! empty( $GLOBALS['keel_lt_doing'] );
+}
 function wp_hash( $data ) {
 	return hash_hmac( 'md5', $data, 'lab-salt' );
 }
@@ -139,7 +142,7 @@ foreach ( array(
 	keel_lt_assert( 'core message' === $result->get_error_message(), "{$code}: its message is untouched." );
 	keel_lt_assert( 1 === count( $GLOBALS['keel_lt_calls']['check'] ), "{$code}: exactly one password check runs." );
 	keel_lt_assert( 'a guess' === ( $GLOBALS['keel_lt_calls']['check'][0][0] ?? null ), "{$code}: the submitted password is the one checked." );
-	$stored_hash = get_option( 'keel_login_dummy_hash' )['hash'];
+	$stored_hash = current( get_option( 'keel_login_dummy_hash' )['hashes'] )['hash'];
 	$checked     = $GLOBALS['keel_lt_calls']['check'][0][1] ?? null;
 	keel_lt_assert( $stored_hash === $checked, "{$code}: it is checked against the stored dummy hash." );
 }
@@ -174,7 +177,7 @@ $first = keel_defaults_login_dummy_hash();
 keel_lt_assert( 1 === $GLOBALS['keel_lt_calls']['hash'], 'The first use makes one hash with wp_hash_password().' );
 keel_lt_assert( 1 === count( $GLOBALS['keel_lt_calls']['writes'] ), 'The first use stores it once.' );
 keel_lt_assert( 'option' === ( $GLOBALS['keel_lt_calls']['writes'][0][0] ?? null ), 'A single site stores it as a plain option.' );
-keel_lt_assert( true === ( $GLOBALS['keel_lt_calls']['writes'][0][2] ?? null ), 'The single-site option is autoloaded, so reading it costs no query.' );
+keel_lt_assert( false === ( $GLOBALS['keel_lt_calls']['writes'][0][2] ?? null ), 'The single-site option is not autoloaded: only failed sign-ins read it.' );
 
 keel_lt_reset_calls();
 for ( $i = 0; $i < 5; $i++ ) {
@@ -212,26 +215,52 @@ foreach ( $changes as $label => $change ) {
 	unset( $before );
 }
 
+// --- Two ways of hashing at once (a plugin on some sites, $wp_hasher set mid-request) stop writing ---
+
+$GLOBALS['keel_lt_store']  = array();
+$GLOBALS['keel_lt_filter'] = array();
+unset( $GLOBALS['wp_hasher'] );
+$a = keel_defaults_login_dummy_hash();
+$GLOBALS['keel_lt_filter']['wp_hash_password_options'] = array( 'cost' => 11 );
+$b = keel_defaults_login_dummy_hash();
+keel_lt_reset_calls();
+for ( $i = 0; $i < 6; $i++ ) {
+	$GLOBALS['keel_lt_filter']['wp_hash_password_options'] = ( 0 === $i % 2 ) ? array() : array( 'cost' => 11 );
+	$got = keel_defaults_login_dummy_hash();
+	keel_lt_assert( ( 0 === $i % 2 ? $a : $b ) === $got, 'Alternating ways of hashing each find their own stored dummy.' );
+}
+keel_lt_assert( 0 === $GLOBALS['keel_lt_calls']['hash'] && array() === $GLOBALS['keel_lt_calls']['writes'], 'Alternating ways of hashing make no hash and write nothing once both are stored.' );
+
+// At most a few are kept, and a WordPress update drops the old version's.
+for ( $cost = 13; $cost <= 20; $cost++ ) {
+	$GLOBALS['keel_lt_filter']['wp_hash_password_options'] = array( 'cost' => $cost );
+	keel_defaults_login_dummy_hash();
+}
+keel_lt_assert( keel_defaults_login_dummy_hash_slots() === count( get_option( 'keel_login_dummy_hash' )['hashes'] ), 'No more than the slot limit of dummies is stored.' );
+$GLOBALS['wp_version'] = '7.3';
+keel_defaults_login_dummy_hash();
+keel_lt_assert( 1 === count( get_option( 'keel_login_dummy_hash' )['hashes'] ), 'A WordPress update leaves only the new version\'s dummy stored.' );
+$GLOBALS['keel_lt_filter'] = array();
+
 // A stored value of the wrong shape (hand-edited, truncated) is replaced.
 $good    = keel_defaults_login_dummy_hash_fingerprint();
 $damaged = array(
 	'not an array',
 	array(),
-	array( 'hash' => '' ),
-	array(
-		'hash' => 'x',
-		'for'  => 'stale',
-	),
+	array( 'hashes' => 'x' ),
+	array( 'hashes' => array( $good => 'x' ) ),
+	array( 'hashes' => array( $good => array( 'hash' => '' ) ) ),
+	array( 'hashes' => array( 'stale' => array( 'hash' => 'x' ) ) ),
 	// The right shape and fingerprint, but the hash itself edited: only the checksum catches it.
 	array(
-		'hash' => 'garbage',
-		'for'  => $good,
-		'sum'  => 'not-the-sum',
+		'hashes' => array(
+			$good => array(
+				'hash' => 'garbage',
+				'sum'  => 'not-the-sum',
+			),
+		),
 	),
-	array(
-		'hash' => 'garbage',
-		'for'  => $good,
-	),
+	array( 'hashes' => array( $good => array( 'hash' => 'garbage' ) ) ),
 );
 foreach ( $damaged as $bad ) {
 	$GLOBALS['keel_lt_store'] = array( 'site:keel_login_dummy_hash' => $bad );
@@ -249,6 +278,59 @@ keel_defaults_login_dummy_hash();
 keel_lt_assert( array( 'site_option' ) === array_column( $GLOBALS['keel_lt_calls']['writes'], 0 ), 'On multisite the dummy is one network (site) option, not one per site.' );
 keel_lt_assert( ! isset( $GLOBALS['keel_lt_store']['site:keel_login_dummy_hash'] ), 'On multisite nothing is written to the current site\'s options.' );
 $GLOBALS['keel_lt_ms'] = false;
+
+// --- Accounts whose stored hash is cheaper than the dummy pay for one check more ---
+
+keel_lt_assert( function_exists( 'keel_defaults_login_dummy_floor' ), 'The check_password floor exists.' );
+
+$bcrypt10 = '$wp' . password_hash( 'x', PASSWORD_BCRYPT, array( 'cost' => 4 ) );
+$bcrypt10 = str_replace( '$2y$04$', '$2y$10$', $bcrypt10 );
+$bcrypt12 = str_replace( '$2y$10$', '$2y$12$', $bcrypt10 );
+$bcrypt08 = str_replace( '$2y$10$', '$2y$08$', $bcrypt10 );
+$phpass   = '$P$B' . str_repeat( 'a', 30 );
+$md5      = md5( 'x' );
+
+keel_lt_assert( true === keel_defaults_login_hash_is_cheaper( $phpass, $bcrypt10 ), 'A phpass hash is cheaper than a bcrypt dummy.' );
+keel_lt_assert( true === keel_defaults_login_hash_is_cheaper( $md5, $bcrypt10 ), 'An MD5 hash is cheaper than a bcrypt dummy.' );
+keel_lt_assert( true === keel_defaults_login_hash_is_cheaper( $bcrypt08, $bcrypt10 ), 'A lower-cost bcrypt hash is cheaper.' );
+keel_lt_assert( false === keel_defaults_login_hash_is_cheaper( $bcrypt10, $bcrypt10 ), 'The same algorithm and cost is not cheaper.' );
+keel_lt_assert( false === keel_defaults_login_hash_is_cheaper( $bcrypt12, $bcrypt10 ), 'A costlier hash is not cheaper (nothing on the unknown side can even that out).' );
+keel_lt_assert( false === keel_defaults_login_hash_is_cheaper( $phpass, $phpass ), 'Before 6.8, phpass against a phpass dummy is not cheaper.' );
+
+$GLOBALS['keel_lt_store'] = array(
+	'site:keel_login_dummy_hash' => array(
+		'hashes' => array(
+			keel_defaults_login_dummy_hash_fingerprint() => array(
+				'hash' => $bcrypt10,
+				'wp'   => $GLOBALS['wp_version'],
+				'sum'  => keel_defaults_login_dummy_hash_sum( $bcrypt10, keel_defaults_login_dummy_hash_fingerprint() ),
+			),
+		),
+	),
+);
+
+$GLOBALS['keel_lt_doing'] = true;
+keel_lt_reset_calls();
+keel_lt_assert( false === keel_defaults_login_dummy_floor( false, 'guess', $phpass, 7 ), 'The floor returns the result it was given.' );
+keel_lt_assert( 1 === count( $GLOBALS['keel_lt_calls']['check'] ) && $bcrypt10 === $GLOBALS['keel_lt_calls']['check'][0][1], 'A failed sign-in to a phpass account on a bcrypt site pays for one dummy check.' );
+
+$floor_cases = array(
+	'a successful check'               => array( true, 'guess', $phpass, 7 ),
+	'the dummy\'s own check (no user)' => array( false, 'guess', $phpass, '' ),
+	'an account with a current hash'   => array( false, 'guess', $bcrypt10, 7 ),
+	'an account with a costlier hash'  => array( false, 'guess', $bcrypt12, 7 ),
+	'an empty password'                => array( false, '', $phpass, 7 ),
+);
+foreach ( $floor_cases as $label => $case ) {
+	keel_lt_reset_calls();
+	$out = keel_defaults_login_dummy_floor( $case[0], $case[1], $case[2], $case[3] );
+	keel_lt_assert( $case[0] === $out && 0 === count( $GLOBALS['keel_lt_calls']['check'] ), "Floor, {$label}: result unchanged, no extra check." );
+}
+
+$GLOBALS['keel_lt_doing'] = false;
+keel_lt_reset_calls();
+keel_defaults_login_dummy_floor( false, 'guess', $phpass, 7 );
+keel_lt_assert( 0 === count( $GLOBALS['keel_lt_calls']['check'] ), 'Outside authentication (a profile screen, say), the floor does nothing.' );
 
 // --- No hash lives in the code ---
 
