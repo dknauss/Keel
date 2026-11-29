@@ -197,9 +197,9 @@ keel_assert( function_exists( 'keel_defaults_settings_doc_url' ), 'keel_defaults
 
 $doc_url_base = 'https://github.com/dknauss/Keel/blob/v' . KEEL_DEFAULTS_VERSION . '/docs/settings.md';
 if ( function_exists( 'keel_defaults_settings_doc_url' ) ) {
-	keel_assert( $doc_url_base === keel_defaults_settings_doc_url(), 'The settings guide URL is pinned to the v' . KEEL_DEFAULTS_VERSION . ' tag.' );
+	keel_assert( keel_defaults_settings_doc_url() === $doc_url_base, 'The settings guide URL is pinned to the v' . KEEL_DEFAULTS_VERSION . ' tag.' );
 	keel_assert( false === strpos( keel_defaults_settings_doc_url( 'disable_rest' ), '/blob/main/' ), 'Guide links never point at main.' );
-	keel_assert( $doc_url_base . '#disable_rest' === keel_defaults_settings_doc_url( 'disable_rest' ), 'A setting link ends in #{key}, the anchor the guide carries.' );
+	keel_assert( keel_defaults_settings_doc_url( 'disable_rest' ) === $doc_url_base . '#disable_rest', 'A setting link ends in #{key}, the anchor the guide carries.' );
 }
 
 foreach ( $strings as $key => $copy ) {
