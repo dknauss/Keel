@@ -19,7 +19,7 @@ A new WordPress site leaves a lot of small decisions to you: how strong password
 
 = What Keel does for you =
 
-* **Tells you when WordPress itself needs attention.** If your version of WordPress has known security holes, Keel says so in Site Health. When a fix exists for the version you are on, Keel names it and gives an administrator a button to install it. If no fix exists yet, it tells you that too, so you know to plan an upgrade.
+* **Tells you when WordPress itself needs attention.** If your version of WordPress has known security holes, Keel says so in Site Health. When a fix exists for the version you are on, Keel names it and gives an administrator a button to install it. If no fix exists yet, it tells you that too, so you know to plan an upgrade. And if something on your site, such as your host's one-click installer, stops WordPress from installing security releases by itself, Keel warns you before the next fix is due, not after you have missed it.
 * **Blocks passwords that have already leaked.** New and changed passwords are checked against passwords exposed in known data breaches, without the password ever leaving your site, and existing passwords are re-checked when people log in.
 * **Stops your login screen revealing who has an account.** Out of the box, WordPress tells anyone who tries whether a username or email address is registered. Keel gives every failed login and every password-reset request the same answer, so the login form no longer confirms which accounts exist.
 * **Stops test sites emailing real people.** Staging and local copies of your site send no email by default, so a copied database cannot email your customers, members, or clients by surprise.
