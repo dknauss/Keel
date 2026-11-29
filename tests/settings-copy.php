@@ -129,27 +129,92 @@ keel_assert( ! empty( $strings ), 'Display strings load.' );
 // Each field carries one short sentence: it is tied to its control with
 // aria-describedby, so a screen reader reads it on every focus, and a paragraph
 // read on every Tab press is a real cost. The longer explanation (defaults,
-// trade-offs, filters, what breaks) lives in the Settings in Detail help tab,
-// and the reasoning behind a policy lives in its own topical tab. Dan settled
-// this on 2026-11-09, replacing the earlier 40-55 word rule for passwords.
+// trade-offs, filters, what breaks) lives in the settings guide,
+// docs/settings.md, which the Settings in Detail help tab links to, and the
+// reasoning behind a policy lives in its own topical tab. Dan settled this on
+// 2026-11-09, replacing the earlier 40-55 word rule for passwords; the detail
+// moved from strings.php into docs/settings.md on 2026-11-29 (PR #405).
 foreach ( $strings as $key => $copy ) {
 	if ( ! isset( $copy['help'] ) ) {
 		continue;
 	}
 	$field_words = keel_help_words( $copy['help'] );
-	keel_assert( $field_words <= 25, "Field help for '{$key}' is one short sentence, 25 words or fewer (currently {$field_words}); put the rest in its 'detail'." );
+	keel_assert( $field_words <= 25, "Field help for '{$key}' is one short sentence, 25 words or fewer (currently {$field_words}); put the rest in its section of docs/settings.md." );
 }
 
+// --- the settings guide, docs/settings.md ---
+// Each setting's full explanation is a section of the guide, opened by an
+// explicit `<a id="{key}"></a>` anchor. The anchor, not the heading, is what the
+// help tab links to, so a missing or misspelt anchor is a link that lands at the
+// top of a long page with no error anywhere.
+$settings_doc_path = dirname( __DIR__ ) . '/docs/settings.md';
+keel_assert( is_file( $settings_doc_path ), 'The settings guide docs/settings.md exists.' );
+$settings_doc = is_file( $settings_doc_path ) ? file_get_contents( $settings_doc_path ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+
+/**
+ * Split the settings guide into sections keyed by their anchor.
+ *
+ * A section runs from its `<a id="..."></a>` to the next anchor, so the text
+ * after the last anchor belongs to the last setting. Only the guide's own
+ * anchor form is read; a heading slug is not an anchor here.
+ *
+ * @param string $doc Guide Markdown.
+ * @return array<string,string> Anchor id => section text.
+ */
+function keel_settings_doc_sections( $doc ) {
+	$parts    = preg_split( '/<a id="([^"]+)"><\/a>/', (string) $doc, -1, PREG_SPLIT_DELIM_CAPTURE );
+	$sections = array();
+	$count    = count( $parts );
+	for ( $i = 1; $i + 1 < $count; $i += 2 ) {
+		$sections[ $parts[ $i ] ] = isset( $sections[ $parts[ $i ] ] ) ? $sections[ $parts[ $i ] ] . "\n" . $parts[ $i + 1 ] : $parts[ $i + 1 ];
+	}
+	return $sections;
+}
+
+$doc_sections = keel_settings_doc_sections( $settings_doc );
+preg_match_all( '/<a id="([^"]+)"><\/a>/', $settings_doc, $doc_anchor_matches );
+$doc_anchor_counts = array_count_values( $doc_anchor_matches[1] );
+$schema_keys       = array_keys( keel_defaults_schema() );
+
+foreach ( $schema_keys as $key ) {
+	keel_assert( isset( $doc_sections[ $key ] ), "Setting '{$key}' has a section in docs/settings.md, opened by <a id=\"{$key}\"></a>." );
+	if ( isset( $doc_sections[ $key ] ) ) {
+		keel_assert( '' !== trim( $doc_sections[ $key ] ), "The docs/settings.md section for '{$key}' has content." );
+	}
+}
+foreach ( $doc_anchor_counts as $anchor => $anchor_count ) {
+	keel_assert( in_array( $anchor, $schema_keys, true ), "docs/settings.md anchor '{$anchor}' names a setting that exists." );
+	keel_assert( 1 === $anchor_count, "docs/settings.md anchor '{$anchor}' appears once (found {$anchor_count})." );
+}
+
+// --- the Settings in Detail tab: one line per setting, linked to the guide ---
+// The link is pinned to this release's tag, so a site owner reads the guide for
+// the version they run. A link to main would describe settings that have not
+// shipped, or have been renamed, with nothing to show the mismatch.
 $detail_tab = isset( $GLOBALS['keel_test_screen']->tabs['keel-settings-detail'] ) ? $GLOBALS['keel_test_screen']->tabs['keel-settings-detail'] : '';
 keel_assert( '' !== $detail_tab, 'A Settings in Detail help tab is registered.' );
+keel_assert( function_exists( 'keel_defaults_settings_doc_url' ), 'keel_defaults_settings_doc_url() builds the guide links.' );
+
+$doc_url_base = 'https://github.com/dknauss/Keel/blob/v' . KEEL_DEFAULTS_VERSION . '/docs/settings.md';
+if ( function_exists( 'keel_defaults_settings_doc_url' ) ) {
+	keel_assert( $doc_url_base === keel_defaults_settings_doc_url(), 'The settings guide URL is pinned to the v' . KEEL_DEFAULTS_VERSION . ' tag.' );
+	keel_assert( false === strpos( keel_defaults_settings_doc_url( 'disable_rest' ), '/blob/main/' ), 'Guide links never point at main.' );
+	keel_assert( $doc_url_base . '#disable_rest' === keel_defaults_settings_doc_url( 'disable_rest' ), 'A setting link ends in #{key}, the anchor the guide carries.' );
+}
+
 foreach ( $strings as $key => $copy ) {
-	if ( empty( $copy['detail'] ) || ! keel_defaults_key_supported( $key ) ) {
+	if ( empty( $copy['label'] ) || ! keel_defaults_key_supported( $key ) || ! in_array( $key, $schema_keys, true ) ) {
 		continue;
 	}
 	keel_assert(
 		false !== strpos( $detail_tab, $copy['label'] ),
-		"The detail for '{$key}' is reachable: its label appears in the Settings in Detail tab."
+		"Setting '{$key}' is listed: its label appears in the Settings in Detail tab."
 	);
+	keel_assert(
+		false !== strpos( $detail_tab, 'href="' . $doc_url_base . '#' . $key . '"' ),
+		"Setting '{$key}' links to its section of the pinned settings guide from the Settings in Detail tab."
+	);
+	keel_assert( ! isset( $copy['detail'] ), "strings[{$key}] carries no 'detail'; the full explanation lives in docs/settings.md." );
 }
 
 $password_help = $strings['require_strong_passwords']['help'];
@@ -159,17 +224,50 @@ keel_assert( false === strpos( $password_help, 'pages.nist.gov' ), 'The NIST lin
 
 /*
  * The same convention, applied to XML-RPC: the cost-of-blocking reasoning lives
- * in the XML-RPC tab, not in the field, and the field's detail points at it.
+ * in the XML-RPC tab, not in the field, and the setting's section of the
+ * settings guide points at it.
  */
 $xmlrpc_help = $strings['block_xmlrpc_endpoint']['help'];
 keel_assert(
 	false === stripos( $xmlrpc_help, 'PHP still starts' ) && false === stripos( $xmlrpc_help, 'CDN' ),
 	'The cost-of-blocking-in-PHP reasoning stays in the XML-RPC help tab, not the field help.'
 );
+$xmlrpc_doc = isset( $doc_sections['block_xmlrpc_endpoint'] ) ? $doc_sections['block_xmlrpc_endpoint'] : '';
 keel_assert(
-	false !== stripos( $strings['block_xmlrpc_endpoint']['detail'], 'help tab' ),
-	'The XML-RPC endpoint detail points at the tab that carries the reasoning.'
+	false !== stripos( $xmlrpc_doc, 'XML-RPC tab' ) && false !== stripos( $xmlrpc_doc, 'Help' ),
+	'The XML-RPC endpoint section of docs/settings.md points at the XML-RPC Help tab that carries the reasoning.'
 );
+
+/*
+ * --- the four switches that allow something ---
+ *
+ * Off, or Leave unchanged, means Keel leaves WordPress alone, with four
+ * exceptions: switches whose ON state allows something, so OFF makes Keel block
+ * it. The Overview and the screen intro name those four. This list is the
+ * code's answer (the bootstrap removes the XML-RPC methods unless their allow
+ * switch is on, and translations auto-update only while their switch is on);
+ * the copy has to match it, by label.
+ */
+$allow_switches = array( 'xmlrpc_allow_pingbacks', 'xmlrpc_allow_remote_publishing', 'xmlrpc_allow_multicall', 'auto_update_translations' );
+$schema_all     = keel_defaults_schema();
+foreach ( $allow_switches as $key ) {
+	keel_assert( isset( $schema_all[ $key ] ) && 'toggle' === $schema_all[ $key ]['type'], "Allow switch '{$key}' is a toggle in the schema." );
+	keel_assert( false !== strpos( $overview, $strings[ $key ]['label'] ), "The Overview names the allow switch '{$strings[ $key ]['label']}', where off means Keel blocks." );
+}
+keel_assert( false !== stripos( $overview, 'Four switches' ), 'The Overview says how many switches work the other way round.' );
+$bootstrap_src = file_get_contents( dirname( __DIR__ ) . '/includes/bootstrap.php' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+foreach ( array( 'xmlrpc_allow_pingbacks', 'xmlrpc_allow_remote_publishing', 'xmlrpc_allow_multicall' ) as $key ) {
+	keel_assert( false !== strpos( $bootstrap_src, "! keel_defaults_enabled( '{$key}' )" ), "The bootstrap blocks when '{$key}' is off, as the Overview says." );
+}
+$updates_src = file_get_contents( dirname( __DIR__ ) . '/includes/updates.php' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+keel_assert( false !== strpos( $bootstrap_src, "add_filter( 'auto_update_translation', 'keel_defaults_allow_translation_updates' )" ), 'The translation auto-update filter is always registered, so off actively blocks.' );
+keel_assert( false !== strpos( $updates_src, "return keel_defaults_enabled( 'auto_update_translations' );" ), 'Translation auto-updates follow the switch: off returns false, which blocks them.' );
+foreach ( $schema_all as $key => $field ) {
+	if ( 'toggle' !== $field['type'] || in_array( $key, $allow_switches, true ) ) {
+		continue;
+	}
+	keel_assert( false === strpos( $key, '_allow_' ), "Toggle '{$key}' reads like an allow switch; add it to the Overview's list or rename it." );
+}
 
 /*
  * And the tab has to actually exist, or the pointer above is a dead reference.
@@ -268,7 +366,7 @@ foreach ( glob( dirname( __DIR__ ) . '/includes/*.php' ) as $include_path ) {
 	$copy_surfaces[ 'includes/' . basename( $include_path ) ] = file_get_contents( $include_path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 }
 
-foreach ( array( 'readme.txt', 'README.md' ) as $doc ) {
+foreach ( array( 'readme.txt', 'README.md', 'docs/settings.md' ) as $doc ) {
 	$doc_path = dirname( __DIR__ ) . '/' . $doc;
 	if ( is_file( $doc_path ) ) {
 		$copy_surfaces[ $doc ] = file_get_contents( $doc_path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
@@ -278,6 +376,7 @@ foreach ( array( 'readme.txt', 'README.md' ) as $doc ) {
 keel_assert( count( $copy_surfaces ) > 40, 'The retired-phrase scan has surfaces to search (' . count( $copy_surfaces ) . ').' );
 keel_assert( isset( $copy_surfaces["help tab 'keel-passwords'"] ), 'The scan reaches the help tabs, not only the schema strings.' );
 keel_assert( isset( $copy_surfaces['includes/updates-screen.php'] ), 'The scan reaches prose that lives in PHP files rather than in the schema.' );
+keel_assert( isset( $copy_surfaces['docs/settings.md'] ), 'The scan reaches the settings guide, where the per-setting detail now lives.' );
 
 /**
  * Strip lines that deliberately quote a retired phrase to explain it.
@@ -320,11 +419,27 @@ foreach ( $strings as $key => $copy ) {
 	if ( ! isset( $copy['help'] ) ) {
 		continue;
 	}
-	$copy_text = $copy['help'] . ( isset( $copy['detail'] ) ? ' ' . $copy['detail'] : '' );
+	$copy_text = $copy['help'];
 	if ( false !== strpos( $copy_text, 'strength meter' ) ) {
 		keel_assert(
 			false !== strpos( $copy_text, 'Medium' ) || false !== strpos( $copy_text, 'zxcvbn' ),
 			"Copy for '{$key}' naming a strength meter says which scale it means."
+		);
+	}
+}
+
+// The settings guide can describe the meter without naming a level ("the
+// strength meter stays"), so there the trigger is a level name beside the
+// meter: Weak, Medium, Strong, or a numeric score. Naming one means saying
+// which scale, WordPress's labels or zxcvbn's 0-4 score.
+foreach ( $doc_sections as $key => $section ) {
+	if ( false === stripos( $section, 'strength meter' ) ) {
+		continue;
+	}
+	if ( preg_match( '/\b(Very weak|Weak|Medium|Strong)\b|\bscore\b/', $section ) ) {
+		keel_assert(
+			false !== strpos( $section, 'Medium' ) || false !== strpos( $section, 'zxcvbn' ),
+			"docs/settings.md section '{$key}' names a strength level beside the meter and says which scale it means."
 		);
 	}
 }
