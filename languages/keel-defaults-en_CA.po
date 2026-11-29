@@ -724,8 +724,94 @@ msgstr ""
 msgid "XML-RPC"
 msgstr ""
 
+#: includes/settings-page.php:90
+msgid "Keel applies sensible security, privacy, usability, and performance defaults to WordPress. Each control on this page sets one default, and turning one on never turns on another. When a switch is off, or a choice is set to Leave unchanged, Keel leaves that part of WordPress alone: whatever WordPress, your host, or another plugin does there carries on as before. Four switches work the other way round, because each one allows something: XML-RPC Pingbacks, XML-RPC Remote Publishing, XML-RPC Multicall, and Translations. Turn one of those off and Keel blocks it."
+msgstr ""
+
+#: includes/settings-page.php:91
+msgid "The defaults that start on should be safe for nearly any site, but several change what visitors and editors see. Comments, author archives, and attachment pages are turned off, for example. The settings most likely to break an integration stay off until you turn them on: requiring authentication for all REST requests, blocking the XML-RPC endpoint, and the Classic editor."
+msgstr ""
+
+#: includes/settings-page.php:93
+msgid "One default that starts on can still break something. Keel sends an <code>X-Frame-Options</code> header set to <code>SAMEORIGIN</code>, so other sites can’t show yours in an iframe. That blocks previews embedded on WordPress.com, intranet dashboards, screenshot and visual-review services, and kiosk or signage screens. If one of those needs to show this site, set Frame Options to Leave unchanged under Security and Attack Surface. A blocked frame usually looks like a blank box, and no error appears."
+msgstr ""
+
+#: includes/settings-page.php:110
+msgid "With Password Strength on, a new password needs at least 15 characters and must not appear in a known data breach. It also can’t be the username, the name part of the email address, or a common password. Keel doesn’t demand a mix of character types, following <a href=\"https://pages.nist.gov/800-63-4/sp800-63b/authenticators/#passwordver\" target=\"_blank\" rel=\"noopener noreferrer\">NIST SP 800-63B-4</a>: those rules push people toward predictable shapes like <code>Password1!</code> without making them harder to guess. Roles listed under Password Policy Exemptions skip the length, common-password, and username rules, but everyone gets the breach check."
+msgstr ""
+
+#. translators: %s: URL of the Site Health status screen.
+#: includes/settings-page.php:123
+#, php-format
+msgid "The breach check asks <a href=\"https://haveibeenpwned.com/API/v3#SearchingPwnedPasswordsByRange\" target=\"_blank\" rel=\"noopener noreferrer\">Have I Been Pwned</a> about the first five characters of a hash made on this site, so the password itself never leaves the site. If the service can’t answer, the password is allowed and <a href=\"%s\">Site Health</a> says why. Keel also re-checks each password at login, at most once every 30 days. A breached password keeps working, but its owner sees a warning until they change it, and the Users screen lists the accounts that have one."
+msgstr ""
+
+#: includes/settings-page.php:135
+msgid "On multisite, a password has to pass the rules of the site where it is set, and then it works across the network. A Super Admin can set one rule for every site under Network Admin → Settings → Network Policy."
+msgstr ""
+
+#. translators: %s: URL of the Password Strength section of the Keel settings guide.
+#: includes/settings-page.php:141
+#, php-format
+msgid "The <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">settings guide</a> has the full details: why the strength meter isn’t enough, how many lookups the site may make, what Site Health reports, and the constants and filters that adjust each check."
+msgstr ""
+
+#: includes/settings-page.php:160
+msgid "XML-RPC is WordPress’s original remote API. It predates the REST API and still carries the methods that let an outside app publish, fetch, and manage content with a username and password. Most sites no longer use it, but some still need part or all of it."
+msgstr ""
+
+#: includes/settings-page.php:161
+msgid "So Keel has four switches instead of one. Blocking the endpoint shuts off XML-RPC entirely. The other three each allow one group of methods that attracts abuse: pingbacks, remote publishing with a username and password, and multicall. They start off, so Keel removes those methods while the rest of the endpoint keeps working. Turn one on only for an app that needs it."
+msgstr ""
+
+#: includes/settings-page.php:162
+msgid "Jetpack talks to WordPress.com over XML-RPC, so blocking the endpoint breaks that connection and every Jetpack feature that depends on it. Test the connection and the features you use before deciding Jetpack no longer needs it."
+msgstr ""
+
 #: includes/settings-page.php:164
-msgid "Jetpack talks to WordPress.com over XML-RPC, so blocking the endpoint breaks the connection and everything downstream of it. Test the connection and the features you use before deciding Jetpack no longer needs it."
+msgid "Blocking the endpoint inside WordPress still costs a full request: PHP starts, WordPress loads, and only then does Keel answer 403. If your host, CDN, or firewall can refuse <code>xmlrpc.php</code> before the request reaches WordPress, that costs far less, and the savings matter most during a flood of requests. This setting is for sites that can’t do that."
+msgstr ""
+
+#: includes/settings-page.php:168
+msgid "The bad reputation of <code>system.multicall</code> is out of date. It once let an attacker bundle hundreds of password guesses into one request, and WordPress 4.4 fixed that in 2015. Turning it off today trims a little attack surface against batched requests; there is no live vulnerability behind it. WordPress.com uses multicall to manage a site through Jetpack, so Keel lets through requests that Jetpack verifies as signed by WordPress.com, even while multicall is off."
+msgstr ""
+
+#: includes/settings-page.php:184
+msgid "<strong>Email:</strong> with Non-Production Email on (the default), Keel holds back outgoing mail outside production, and an admin notice says so. WordPress still reports each message as sent, so code behaves as it will in production. <code>KEEL_ALLOW_NONPRODUCTION_MAIL</code> in <code>wp-config.php</code> lets one site send anyway."
+msgstr ""
+
+#. translators: 1: URL of the Updates screen, 2: URL of the Site Health status screen.
+#: includes/settings-page.php:211
+#, php-format
+msgid "A policy decides which updates WordPress may install. WordPress installs them when its scheduled checks run and it can write the files. The <a href=\"%1$s\">Updates screen</a> says which core policy is in force and where it comes from, and Update diagnostics in <a href=\"%2$s\">Site Health</a> shows the last check, the next scheduled ones, and any errors kept from failed attempts."
+msgstr ""
+
+#: includes/settings-page.php:232
+msgid "<strong>Shared setting:</strong> another active plugin or theme uses the same filter for a setting Keel also sets. They may well agree. Two plugins turning the same thing off both get their way, so this alone is no reason to deactivate either one. Compare their settings and decide which plugin should own it."
+msgstr ""
+
+#: includes/settings-page.php:236
+msgid "<strong>Setting not taking effect:</strong> Keel compared the value it asked for with the value WordPress ended up using, and they differ. When Keel can tell who set the final value, it names that plugin. Keel measured this one, so act on it."
+msgstr ""
+
+#: includes/settings-page.php:240
+msgid "<strong>Untraceable:</strong> a plugin that switches a feature with one of WordPress’s own helper functions, such as <code>__return_false</code>, leaves nothing that points back to it. Keel reports these as untraceable rather than guess. Look through your list of active plugins."
+msgstr ""
+
+#: includes/settings-page.php:257
+msgid "Keel never runs another plugin’s code to find out what it does. An earlier version did, and it was withdrawn because running that code could cause the very conflicts the check is meant to report."
+msgstr ""
+
+#: includes/settings-page.php:690
+msgid "Every setting on this screen, one line each. Each name links to its full explanation in the Keel settings guide, which opens in a new tab."
+msgstr ""
+
+#: includes/settings-page.php:746
+msgid "Keel sets a sound baseline for your site — balanced defaults for security, updates, privacy, performance, and the admin experience. Each option below is one default you can see and change. A switch left off, or a choice left at Leave unchanged, keeps whatever WordPress, your host, or another plugin already does. Four switches work the other way, because each one allows something: turning off XML-RPC Pingbacks, XML-RPC Remote Publishing, XML-RPC Multicall, or Translations blocks it."
+msgstr ""
+
+#: includes/settings-page.php:747
+msgid "Each setting has a one-line description below. For the full explanation, open Help at the top of this screen and choose the Settings in Detail tab, which links each setting to its section of the Keel settings guide."
 msgstr ""
 
 #: includes/settings-page.php:179
@@ -765,10 +851,6 @@ msgstr ""
 
 #: includes/settings-page.php:611
 msgid "Balanced defaults for steady sites."
-msgstr ""
-
-#: includes/settings-page.php:623
-msgid "Keel sets a sound baseline for your site — balanced defaults for security, updates, privacy, performance, and the admin experience. Every option below is one deliberate default you can see and switch off. Nothing runs that isn't listed here, and anything you leave unchecked keeps WordPress exactly as it ships."
 msgstr ""
 
 #: includes/settings-controls.php:118
@@ -1006,8 +1088,32 @@ msgstr ""
 msgid "Hide users from anonymous REST requests"
 msgstr ""
 
-#: includes/strings.php:25
-msgid "Stops the REST API from listing account login names to logged-out visitors. Without it, anyone can read <code>/wp/v2/users</code> and collect valid usernames — half of what a password-guessing attack needs, so the attacker no longer has to find the username first."
+#: includes/strings.php:30
+msgid "Blocks REST requests from logged-out visitors, which can break public blocks, search, and integrations."
+msgstr ""
+
+#: includes/strings.php:69
+msgid "Roles that skip the length, common-password, and username rules. Breach screening still applies to everyone."
+msgstr ""
+
+#: includes/strings.php:74
+msgid "When an account is saved, a display name, nickname, or author slug that repeats the login or email address is replaced with a safe one."
+msgstr ""
+
+#: includes/strings.php:136
+msgid "Installs language updates for WordPress, plugins, and themes automatically."
+msgstr ""
+
+#: includes/strings.php:221
+msgid "Holds back outgoing email on staging, development, and local copies of the site."
+msgstr ""
+
+#: includes/strings.php:230
+msgid "Shows, hides, or auto-hides the toolbar at the top of the site for logged-in users."
+msgstr ""
+
+#: includes/strings.php:287
+msgid "Keeps, removes, unlinks, or replaces the WordPress logo on the login screen."
 msgstr ""
 
 #: includes/strings.php:28
@@ -1018,20 +1124,12 @@ msgstr ""
 msgid "Require authentication for all REST requests"
 msgstr ""
 
-#: includes/strings.php:30
-msgid "Blocks anonymous REST entirely and stops advertising the endpoint. The logged-in block editor still works, but public blocks, search, and integrations may not. <code>oembed/1.0</code> stays open so other sites can still embed your posts — it serves only what a published post already shows. Filter: <code>keel_public_rest_routes</code>."
-msgstr ""
-
 #: includes/strings.php:33
 msgid "XML-RPC Pingbacks"
 msgstr ""
 
 #: includes/strings.php:34
 msgid "Accept incoming pingbacks"
-msgstr ""
-
-#: includes/strings.php:35
-msgid "Off by default. Removes <code>pingback.ping</code> — a spam/reflection-DDoS vector — and the <code>X-Pingback</code> header."
 msgstr ""
 
 #: includes/strings.php:38
@@ -1042,20 +1140,12 @@ msgstr ""
 msgid "Allow remote publishing (blogging apps)"
 msgstr ""
 
-#: includes/strings.php:40
-msgid "Off by default. Removes credential-authenticated <code>wp.*/metaWeblog/MT/blogger</code> methods and the RSD link. Leave it on while Jetpack is active unless connection and feature testing proves it unnecessary."
-msgstr ""
-
 #: includes/strings.php:44
 msgid "Allow <code>system.multicall</code>"
 msgstr ""
 
 #: includes/strings.php:49
 msgid "Block the endpoint entirely (returns 403)"
-msgstr ""
-
-#: includes/strings.php:50
-msgid "Strictest tier — <code>xmlrpc.php</code> answers 403 for every request. Leave XML-RPC reachable while Jetpack is active, unless connection and feature testing proves Jetpack no longer needs it. The XML-RPC help tab explains why this runs inside WordPress and when blocking further out is better."
 msgstr ""
 
 #: includes/strings.php:53
@@ -1066,24 +1156,12 @@ msgstr ""
 msgid "Prohibit application passwords"
 msgstr ""
 
-#: includes/strings.php:55
-msgid "Off by default — application passwords are hashed, revocable, per-application credentials for REST and XML-RPC, and usually the safest way to grant API access. They carry the owning account's full access and skip interactive 2FA, so prohibit them only when policy requires every login to pass 2FA or SSO, or when no integration needs API access at all."
-msgstr ""
-
 #: includes/strings.php:59
 msgid "Require strong passwords"
 msgstr ""
 
-#: includes/strings.php:60
-msgid "15+ characters, not your username or email name, not a common choice, and not found in a known breach. Every account is breach-screened, including roles listed under Password Policy Exemptions — the exemption covers the other rules only. The Passwords help tab explains why the rules are shaped this way and what the breach check sends."
-msgstr ""
-
 #: includes/strings.php:63
 msgid "Password Policy Exemptions"
-msgstr ""
-
-#: includes/strings.php:64
-msgid "Roles that skip the length, common-password and username rules; breach screening still applies to everyone. Only roles with no content or settings capabilities appear — which is why Contributor does not. A user is exempt only if every role they hold is listed in this setting. Filter: <code>keel_weak_roles</code>."
 msgstr ""
 
 #: includes/strings.php:67
@@ -1094,10 +1172,6 @@ msgstr ""
 msgid "Limit raw HTML and JavaScript to Administrators"
 msgstr ""
 
-#: includes/strings.php:69
-msgid "Removes the <code>unfiltered_html</code> capability from Editors and every non-Administrator, so only Administrators (and Super Admins on multisite) can save raw, unfiltered HTML and scripts. Cuts stored-XSS risk from lower-privileged editorial accounts. On by default."
-msgstr ""
-
 #: includes/strings.php:72
 msgid "Version Fingerprint"
 msgstr ""
@@ -1106,20 +1180,12 @@ msgstr ""
 msgid "Remove the WordPress version fingerprint"
 msgstr ""
 
-#: includes/strings.php:74
-msgid "Strips the generator meta tag. Obscurity, not hardening — it trims scanner noise but does not make an out-of-date site any safer, and the version still leaks from asset query strings and feeds."
-msgstr ""
-
 #: includes/strings.php:77
 msgid "Security Headers"
 msgstr ""
 
 #: includes/strings.php:78
 msgid "Send baseline security headers"
-msgstr ""
-
-#: includes/strings.php:79
-msgid "<code>X-Content-Type-Options</code>: <code>nosniff</code> and <code>Referrer-Policy</code>: <code>strict-origin-when-cross-origin</code>. Both are low-risk. Framing is controlled separately, under Frame Options, because that is the one that can break a site. Already-set headers are never overwritten."
 msgstr ""
 
 #: includes/strings.php:82
@@ -1150,10 +1216,6 @@ msgstr ""
 msgid "Core Auto-Updates"
 msgstr ""
 
-#: includes/strings.php:97
-msgid "Chooses which core updates install automatically. Minor releases are maintenance and security fixes; major releases are feature updates that can break incompatible themes and plugins. If an explicit <code>wp-config.php</code> policy exists, it takes precedence, and then this control is locked."
-msgstr ""
-
 #: includes/strings.php:99
 msgid "Maintenance/security releases only — recommended"
 msgstr ""
@@ -1179,20 +1241,12 @@ msgstr ""
 msgid "Automatically update translation files"
 msgstr ""
 
-#: includes/strings.php:126
-msgid "Installs available WordPress, plugin, and theme language updates. Plugin and theme code updates use the Plugin Auto-Updates and Theme Auto-Updates policies; Leave unchanged preserves WordPress’s per-item choices."
-msgstr ""
-
 #: includes/strings.php:129
 msgid "Comments"
 msgstr ""
 
 #: includes/strings.php:130
 msgid "Disable comments, trackbacks, and pingbacks"
-msgstr ""
-
-#: includes/strings.php:131
-msgid "Closes comments everywhere, hides existing threads, defaults new content to closed, and reports a count of zero. Removes the admin menu, admin-bar node, Recent Comments dashboard widget, comment feeds, and the comment blocks — both from the inserter and from what a block theme renders. Nothing is deleted: turn this off and every comment comes back."
 msgstr ""
 
 #: includes/strings.php:134
@@ -1219,20 +1273,12 @@ msgstr ""
 msgid "Disable public author archives"
 msgstr ""
 
-#: includes/strings.php:146
-msgid "Returns a 404 for <code>/author/{slug}/</code>, <code>?author=N</code> and their feeds, the same for real and unknown authors. Author pages leak usernames (like the REST users list) and are usually thin, duplicate content."
-msgstr ""
-
 #: includes/strings.php:149
 msgid "Attachment Pages"
 msgstr ""
 
 #: includes/strings.php:150
 msgid "Redirect attachment pages to the parent post"
-msgstr ""
-
-#: includes/strings.php:151
-msgid "Sends thin attachment pages to the parent post, or to the file itself when the media is unattached. Skipped automatically when the theme provides <code>attachment.php</code> or <code>image.php</code>, since the theme means to render them. Core has its own switch since 6.4 (<code>wp_attachment_pages_enabled</code>); this prefers the parent post over the bare file."
 msgstr ""
 
 #: includes/strings.php:154
@@ -1249,10 +1295,6 @@ msgstr ""
 
 #: includes/strings.php:160
 msgid "Hide post password protection in the editor"
-msgstr ""
-
-#: includes/strings.php:161
-msgid "Hides the \"Password protected\" visibility option in the editor. WordPress post passwords are weak and are bypassed by full-page caching, which serves the same cached page regardless. Existing password-protected posts keep their field so they stay editable. Off by default."
 msgstr ""
 
 #: includes/strings.php:174
@@ -1277,20 +1319,12 @@ msgstr ""
 msgid "Disabled"
 msgstr ""
 
-#: includes/strings.php:181
-msgid "Maximum revisions WordPress keeps for each post. Enter <code>-1</code> for unlimited or <code>0</code> to disable revisions. Changing this governs future saves; it does not immediately delete revisions already stored. A numeric or false <code>WP_POST_REVISIONS</code> value in <code>wp-config.php</code> takes precedence."
-msgstr ""
-
 #: includes/strings.php:184
 msgid "Classic Editor"
 msgstr ""
 
 #: includes/strings.php:185
 msgid "Use the Classic editor instead of the block editor"
-msgstr ""
-
-#: includes/strings.php:186
-msgid "Restores the pre-block editing experience for posts, pages, and custom post types, plus the classic Widgets screen. Front-end display of existing block content is unaffected, and on a block theme the Site Editor stays available. Off by default."
 msgstr ""
 
 #: includes/strings.php:189
@@ -1301,20 +1335,12 @@ msgstr ""
 msgid "Lowercase new upload filenames"
 msgstr ""
 
-#: includes/strings.php:191
-msgid "Avoids case-sensitivity surprises when files move between case-insensitive local/staging and case-sensitive Linux production. On by default; only affects new uploads."
-msgstr ""
-
 #: includes/strings.php:194
 msgid "Image Sizes"
 msgstr ""
 
 #: includes/strings.php:195
 msgid "Show generated image sizes on attachments"
-msgstr ""
-
-#: includes/strings.php:196
-msgid "Adds a read-only panel to the attachment edit screen listing each generated image size with its dimensions, file size, and URL — a quick way to confirm what WordPress produced. On by default."
 msgstr ""
 
 #: includes/strings.php:199
@@ -1325,16 +1351,8 @@ msgstr ""
 msgid "Warn when site email looks broken"
 msgstr ""
 
-#: includes/strings.php:201
-msgid "Warns administrators when site email looks broken: a risky default From address (invalid, or an example/local/test domain) on a non-local site, and a bulk password reset that sent zero emails — replacing WordPress’s misleading \"success\" notice. On by default."
-msgstr ""
-
 #: includes/strings.php:205
 msgid "Stop outgoing email unless this is the production site"
-msgstr ""
-
-#: includes/strings.php:206
-msgid "A database copied from production brings real addresses and whatever mail service production used. A cron run or a bulk action then emails real people from a staging site or a laptop. Does nothing on production, so it cannot be left on by mistake. Override per site with <code>KEEL_ALLOW_NONPRODUCTION_MAIL</code> in <code>wp-config.php</code> or the <code>keel_suppress_nonproduction_mail</code> filter."
 msgstr ""
 
 #: includes/strings.php:209
@@ -1347,10 +1365,6 @@ msgstr ""
 
 #: includes/strings.php:214
 msgid "Front-End Admin Bar"
-msgstr ""
-
-#: includes/strings.php:215
-msgid "The WordPress toolbar shown across the top of the site for logged-in users. Hide it for non-admins or everyone, or auto-hide it so it slides out of the way and returns on hover or keyboard focus (desktop only)."
 msgstr ""
 
 #: includes/strings.php:217
@@ -1371,10 +1385,6 @@ msgstr ""
 
 #: includes/strings.php:224
 msgid "Admin Menu Width"
-msgstr ""
-
-#: includes/strings.php:225
-msgid "Sets the width of the left admin menu, useful when plugin menu labels are long. WordPress default is 160px. Leave unchanged and Keel sets no width at all; choose 160px to assert core's width over a theme, host, or plugin that has widened the menu."
 msgstr ""
 
 #: includes/strings.php:226
@@ -1410,20 +1420,12 @@ msgstr ""
 msgid "Show the current environment in the admin bar"
 msgstr ""
 
-#: includes/strings.php:240
-msgid "Adds a color-coded label to the admin bar showing the current environment (Production, Staging, Development, or Local) from <code>wp_get_environment_type()</code>, or from the Environment setting when one is chosen — a quick guard against acting on the wrong site. Common local-development hosts are recognized automatically. Off by default."
-msgstr "Adds a colour-coded label to the admin bar showing the current environment (Production, Staging, Development, or Local) from <code>wp_get_environment_type()</code>, or from the Environment setting when one is chosen — a quick guard against acting on the wrong site. Common local-development hosts are recognised automatically. Off by default."
-
 #: includes/strings.php:254
 msgid "Remember Me"
 msgstr ""
 
 #: includes/strings.php:255
 msgid "Disable Remember Me and remove the login checkbox"
-msgstr ""
-
-#: includes/strings.php:256
-msgid "Removes the Remember Me checkbox from the login form, so every login uses the Regular Session Length. Useful for shared or kiosk machines."
 msgstr ""
 
 #: includes/strings.php:259
@@ -1444,16 +1446,8 @@ msgstr ""
 msgid "Remember Me Length"
 msgstr ""
 
-#: includes/strings.php:268
-msgid "How long a remembered login stays signed in. WordPress’s default is 14 days. It cannot be shorter than the Regular Session Length."
-msgstr ""
-
 #: includes/strings.php:271
 msgid "Login Logo"
-msgstr ""
-
-#: includes/strings.php:272
-msgid "The default logo links to wordpress.org, off your site. Left untouched by default, since changing the login screen out of the box is intrusive. Removing, unlinking, or replacing the logo always points the header link at your home page. Replacing uses the logo set in the Customizer, or the site icon if there is no logo; with neither set, the WordPress logo stays."
 msgstr ""
 
 #: includes/strings.php:274
@@ -1478,10 +1472,6 @@ msgstr ""
 
 #: includes/strings.php:282
 msgid "Slow background admin polling"
-msgstr ""
-
-#: includes/strings.php:283
-msgid "Slows admin polling to 60 seconds and drops it on the dashboard home. Off by default: Heartbeat also powers autosave and post-lock warnings, so enabling this will make them update less often."
 msgstr ""
 
 #: includes/strings.php:295
@@ -1558,10 +1548,6 @@ msgstr ""
 #, php-format
 msgid "Keel treats this site as %1$s, but WordPress still says %2$s. The setting changes only Keel: WordPress, Jetpack and other plugins still read the label, so they may keep features off — on WordPress.com, for one, a site labeled local stops accepting pingbacks."
 msgstr "Keel treats this site as %1$s, but WordPress still says %2$s. The setting changes only Keel: WordPress, Jetpack and other plugins still read the label, so they may keep features off — on WordPress.com, for one, a site labelled local stops accepting pingbacks."
-
-#: includes/strings.php:244
-msgid "What Keel treats this site as, for the environment indicator and for holding back non-production email. Automatic reads <code>WP_ENVIRONMENT_TYPE</code> and recognizes common local-development hosts. Choose an environment to override that when the site is mislabeled — for example, a live site whose <code>wp-config.php</code> was copied from a local install and still says <code>local</code>. This changes Keel only: WordPress and other plugins keep reading <code>WP_ENVIRONMENT_TYPE</code>, so fix that too."
-msgstr "What Keel treats this site as, for the environment indicator and for holding back non-production email. Automatic reads <code>WP_ENVIRONMENT_TYPE</code> and recognises common local-development hosts. Choose an environment to override that when the site is mislabelled — for example, a live site whose <code>wp-config.php</code> was copied from a local install and still says <code>local</code>. This changes Keel only: WordPress and other plugins keep reading <code>WP_ENVIRONMENT_TYPE</code>, so fix that too."
 
 #. translators: %s: WP_ENVIRONMENT_TYPE.
 #: includes/admin-ux.php:1068
@@ -1708,10 +1694,6 @@ msgstr ""
 msgid "%s (Jetpack's WordPress.com menu styling sets 272px)"
 msgstr ""
 
-#: includes/strings.php:93
-msgid "Turns off WordPress 7.0 AI provider connectors via the <code>wp_supports_ai</code> gate and closes the core Connectors screen. Other plugins that read the same gate, Jetpack among them, switch their own AI features off as well. Also fires <code>keel_disable_ai_connectors</code> for AI integrations core does not know about."
-msgstr ""
-
 #: includes/strings.php:246
 msgid "Automatic (WordPress environment type)"
 msgstr ""
@@ -1746,14 +1728,6 @@ msgstr ""
 
 #: includes/site-health.php:830
 msgid "Your theme may influence the same settings as Keel"
-msgstr ""
-
-#: includes/strings.php:45
-msgid "Leave off when using Jetpack: Keel still allows requests Jetpack verifies as signed by WordPress.com, which uses multicall to manage connected sites. Turning this on allows other multicalls too. If Site Health reports that Jetpack cannot verify these requests, update Jetpack or allow multicall until compatibility is restored. <code>system.multicall</code> bundles several XML-RPC calls into one request. Refusing unsigned multicalls reduces the available attack surface; WordPress has limited its use for password guessing since 4.4."
-msgstr ""
-
-#: includes/strings.php:83
-msgid "Controls who may embed this site in an iframe. <code>SAMEORIGIN</code> permits framing only by this site and can block previews embedded on WordPress.com, partner sites, or other preview tools. Choose Leave unchanged if cross-origin previews or embeds are needed. This stops Keel adding the header; it does not remove a restriction set by your host, CDN, or another plugin. Test the preview after changing this setting."
 msgstr ""
 
 #. translators: %s: link to the XML-RPC Multicall setting.
@@ -2290,11 +2264,6 @@ msgstr ""
 msgid "Plugin Auto-Updates"
 msgstr ""
 
-#: includes/strings.php:107
-#: includes/strings.php:116
-msgid "Applies to all eligible code updates, without a minor-only channel. Leave unchanged preserves WordPress’s per-item choices and other filters. Enabled or Disabled overrides those choices at Keel’s filter priority; later filters may still decide differently. Stored per-item choices are never rewritten. On multisite, network policy wins; otherwise the main site’s setting decides for the shared files. Global update restrictions still apply. Review effective decisions on the Updates screen."
-msgstr ""
-
 #: includes/strings.php:109
 #: includes/strings.php:118
 msgid "Enabled"
@@ -2317,10 +2286,6 @@ msgstr ""
 msgid "Hide password-protected posts from searches without access"
 msgstr ""
 
-#: includes/strings.php:166
-msgid "Keeps protected titles and excerpts out of site search unless the logged-in visitor can edit that post or has unlocked its password. Honors custom per-post capabilities and password-access filters. Does not change admin searches, direct links or stored content."
-msgstr "Keeps protected titles and excerpts out of site search unless the logged-in visitor can edit that post or has unlocked its password. Honours custom per-post capabilities and password-access filters. Does not change admin searches, direct links or stored content."
-
 #: includes/strings.php:169
 msgid "Broken Shortcodes"
 msgstr ""
@@ -2328,10 +2293,6 @@ msgstr ""
 #: includes/strings.php:170
 msgid "Hide recognizable missing-shortcode markup from readers"
 msgstr "Hide recognisable missing-shortcode markup from readers"
-
-#: includes/strings.php:171
-msgid "Keeps enclosed text and stored content. People who can edit the post still see the residue. Site Health reports recent affected posts and tag names without scanning posts. Bare bracketed words, code examples, registered shortcodes and REST output stay unchanged. Does not restore missing plugin output."
-msgstr ""
 
 #: includes/strings.php:229
 msgid "Admin List Tables"
@@ -2433,10 +2394,6 @@ msgstr ""
 
 #: includes/update-policy-notice.php:131
 msgid "Keel update policy"
-msgstr ""
-
-#: includes/strings.php:230
-msgid "Tidy sizes columns to their content, simplifies headings and dates, and initially hides optional columns where you haven’t saved a preference. Tidy + helper columns also adds ID, Image and Modified to post lists, file size to Media, and registration and last-login dates to Users. Where you haven’t saved a preference, Image starts visible; ID and Modified stay off until you tick them in Screen Options. Your saved Screen Options stay unchanged; use Screen Options to show or hide individual columns."
 msgstr ""
 
 #: includes/extension-updates.php:235
@@ -2865,18 +2822,6 @@ msgstr ""
 msgid "Theme update check"
 msgstr ""
 
-#: includes/settings-page.php:90
-msgid "Keel applies a set of sensible security, privacy, usability and performance defaults to WordPress. Each control on this page sets one default. Turning one on never turns on another, and a switch left off, or a choice left at Leave unchanged, means Keel does nothing there."
-msgstr ""
-
-#: includes/settings-page.php:91
-msgid "The defaults that are on out of the box are meant to be safe for nearly any site, but several change what visitors and editors see: comments, author archives and attachment pages are turned off, for example. The ones most likely to break an integration (requiring authentication for all REST requests, blocking the XML-RPC endpoint, the Classic editor) stay off until you turn them on."
-msgstr ""
-
-#: includes/settings-page.php:93
-msgid "One default that is on can still break something. Keel sends an <code>X-Frame-Options</code> header of <code>SAMEORIGIN</code>, so other sites cannot show yours in an iframe. That includes previews embedded on WordPress.com, intranet dashboards, screenshot and visual-review services, and kiosk or signage screens. If one of those needs to frame this site, set Frame Options to Leave unchanged under Security and Attack Surface. A blocked frame usually shows up as a blank box, with no error."
-msgstr ""
-
 #: includes/settings-page.php:96
 msgid "Five settings disappear while another choice makes them irrelevant: the three XML-RPC method controls while the XML-RPC endpoint is blocked, Remember Me Length while Remember Me is disabled, and Password Policy Exemptions while Password Strength is off."
 msgstr ""
@@ -2885,61 +2830,9 @@ msgstr ""
 msgid "A setting with a lock marker is decided somewhere else: by a constant in <code>wp-config.php</code> or, on multisite, by a Super Admin under Network Policy. The Locked settings summary at the top of this page links to each one and says what is holding it."
 msgstr ""
 
-#: includes/settings-page.php:110
-msgid "For strong passwords, Keel requires at least 15 characters and screens against known breaches, instead of composition rules that demand a mix of character types. A password also cannot be the username, the name part of the email address, or a common choice. This follows <a href=\"https://pages.nist.gov/800-63-4/sp800-63b/authenticators/#passwordver\" target=\"_blank\" rel=\"noopener noreferrer\">NIST SP 800-63B-4 § 3.1.1.2</a>. Composition rules push people toward predictable shapes, like <code>Password1!</code>, without making them harder to guess."
-msgstr ""
-
-#: includes/settings-page.php:120
-msgid "WordPress’s strength meter stays in place, and its advice is good, but it runs only in the browser. A password set through the REST API, WP-CLI or a form with scripts off is never measured. Keel’s checks run on the server, so nothing skips them, but they ask how long a password is and whether it has leaked, not how easy it is to guess. The meter is still the better judge of an obvious choice."
-msgstr ""
-
-#: includes/settings-page.php:122
-msgid "The breach check sends <a href=\"https://haveibeenpwned.com/API/v3#SearchingPwnedPasswordsByRange\" target=\"_blank\" rel=\"noopener noreferrer\">Have I Been Pwned</a> (HIBP) only the first five characters of a SHA-1 hash of the password, made on this site, and checks the list that comes back here. Neither the password nor its full hash leaves the site. To turn the check off, define <code>KEEL_DISABLE_HIBP</code> or use the <code>keel_disable_hibp</code> filter; Site Health then says it is off on purpose."
-msgstr ""
-
-#: includes/settings-page.php:132
-msgid "An outage, a bad reply or a used-up allowance lets the password through rather than blocking it. That is deliberate: otherwise nobody could change a password while HIBP is down. Each site (each network, on multisite) gets 10 lookups to start and one more each minute by default, so a burst of password changes cannot flood the service. Half of that allowance is kept for accounts that can write content or manage the site, so they are still checked when the rest is used up. The length, common-password and username rules still apply. Keel keeps no reply: each one answers the check that asked for it and is then discarded, and only a reply that arrived whole and parsed cleanly is trusted."
-msgstr ""
-
-#. translators: %s: URL of the Site Health status screen.
-#: includes/settings-page.php:136
-#, php-format
-msgid "It does not fail quietly, though. When a lookup is skipped or cannot finish, Keel keeps a sample of the reason and shows it under <a href=\"%s\">Site Health</a> for an hour: the service could not be reached, the reply was cut short or incomplete, the service answered with an HTTP error, or this site’s allowance of lookups ran out. Screening is the one part of the password policy that depends on a third party, so it is the one part that can stop working without warning. On multisite, only people who manage the network see the details."
-msgstr ""
-
-#. translators: %s: URL of the Site Health status screen.
-#: includes/settings-page.php:144
-#, php-format
-msgid "Checking a password only when it is set misses every password chosen before Keel was active. So a login with a username or email and password also re-checks it, at most once every 30 days per account, for every role unless the <code>keel_password_rescreen_skip_roles</code> filter leaves some out. A breached password still works. Its owner sees a warning on every admin screen until they change it, and anyone who can list users sees a count in <a href=\"%s\">Site Health</a> and a Breached passwords view on the Users screen, with a link to send each person a password reset."
-msgstr ""
-
-#: includes/settings-page.php:153
-msgid "On multisite, this setting is stored per site but does not act per site. WordPress keeps one user table for the whole network, so a password is checked against whichever site the person is setting it on, and once set, it is their password everywhere. A Super Admin can settle this for everyone: under Network Admin → Settings → Network Policy, ticking a setting decides it for the whole network and locks it on every site. Left unticked, each site decides for itself, and a password only has to pass the rules of the site where it is set."
-msgstr ""
-
-#: includes/settings-page.php:164
-msgid "XML-RPC is WordPress’s original remote API. It predates the REST API and still carries the methods that let an outside client publish, fetch and manage a site with a username and password. Most sites no longer use XML-RPC, but some may need it in part or entirely."
-msgstr ""
-
-#: includes/settings-page.php:165
-msgid "That is why there are four switches rather than one. Blocking the endpoint is the strictest choice. The other three are off by default, which removes the method families that attract abuse (pingbacks, remote publishing with a username and password, and multicall) while the rest of the endpoint keeps working. Turn one on only for a client that needs it."
-msgstr ""
-
-#: includes/settings-page.php:168
-msgid "Blocking the endpoint inside WordPress still costs a full request: PHP starts, WordPress loads, and only then does Keel answer 403. If your host, CDN or firewall can refuse <code>xmlrpc.php</code> before the request reaches WordPress, that is cheaper, especially during a flood of requests, which is when blocking matters most. This setting is for sites that can’t do that."
-msgstr ""
-
-#: includes/settings-page.php:172
-msgid "The bad reputation of <code>system.multicall</code> is out of date. It once let an attacker bundle hundreds of password guesses into a single request. WordPress 4.4 closed that in 2015. Refusing it today is modest attack-surface reduction against batching, not a fix for a live vulnerability. WordPress.com uses multicall to manage a site through Jetpack, so Keel lets through the requests Jetpack verifies as signed by WordPress.com even while multicall is off."
-msgstr ""
-
 #: includes/settings-page.php:184
 msgid "Keel treats each site as production, staging, development or local. It reads <code>WP_ENVIRONMENT_TYPE</code> (production when unset) and recognizes common local hostnames. The Environment setting can override both. That override changes Keel only, and a copy of the database on another site ignores it."
 msgstr "Keel treats each site as production, staging, development or local. It reads <code>WP_ENVIRONMENT_TYPE</code> (production when unset) and recognises common local hostnames. The Environment setting can override both. That override changes Keel only, and a copy of the database on another site ignores it."
-
-#: includes/settings-page.php:188
-msgid "<strong>Email:</strong> with Non-Production Email on, which is the default, outgoing mail is held back outside production and an admin notice says so. WordPress still reports each message as sent, so code behaves as it will in production. <code>KEEL_ALLOW_NONPRODUCTION_MAIL</code> in <code>wp-config.php</code> lets one site send anyway."
-msgstr ""
 
 #: includes/settings-page.php:195
 msgid "<strong>Environment indicator:</strong> a color-coded label in the admin bar, shown as an icon on narrow screens. It is off by default; turn it on wherever a live site and its copies could be mistaken for each other. The Environment setting changes what the label says, not whether it appears."
@@ -2961,12 +2854,6 @@ msgstr ""
 msgid "Choosing Enabled or Disabled overrides those choices without rewriting them, so going back to Leave unchanged restores them. Another plugin that filters updates after Keel can still decide differently. There is no minor-only option for plugins and themes, because their version numbers follow no enforced rules."
 msgstr ""
 
-#. translators: 1: URL of the Updates screen, 2: URL of the Site Health status screen.
-#: includes/settings-page.php:215
-#, php-format
-msgid "A policy is not a delivery schedule. WordPress installs updates when its scheduled checks run and it can write the files. The <a href=\"%1$s\">Updates screen</a> says which core policy is in force and where it comes from, and Update diagnostics in <a href=\"%2$s\">Site Health</a> shows the last check, the next scheduled ones and any errors kept from failed attempts."
-msgstr ""
-
 #: includes/settings-page.php:222
 msgid "On multisite, every site shares the same WordPress, plugin and theme files, so one update policy applies to the whole network. A Super Admin can set it under Network Policy. Where Network Policy leaves an update setting unmanaged, the main site’s setting decides for every site, and only a Super Admin can change it there."
 msgstr ""
@@ -2979,26 +2866,10 @@ msgstr ""
 msgid "Keel reports three kinds of overlap."
 msgstr ""
 
-#: includes/settings-page.php:236
-msgid "<strong>Shared setting:</strong> another active plugin or theme is on a setting Keel also sets. That shows an overlap, not a disagreement. Two plugins turning the same thing off both get their way, so this is not a reason to deactivate either one. Compare their settings and decide which should own it."
-msgstr ""
-
-#: includes/settings-page.php:240
-msgid "<strong>Setting not taking effect:</strong> Keel compared the value it asked for with the value WordPress ended up using, and they differ. When Keel can tell who set the final value, it names that plugin. Act on this one: it is measured, not inferred."
-msgstr ""
-
-#: includes/settings-page.php:244
-msgid "<strong>Untraceable:</strong> a plugin that switches a feature with one of WordPress’s own helper functions, such as <code>__return_false</code>, leaves nothing that points back to it. Keel reports these as untraceable rather than guess. Your list of active plugins is the place to look."
-msgstr ""
-
 #. translators: %s: linked name of the Site Health screen.
 #: includes/settings-page.php:253
 #, php-format
-msgid "<strong>The full report, hook by hook, is under %s.</strong> The Dashboard, the Plugins screen and this settings screen show a short version. You can dismiss the one on the Dashboard. It comes back if the set of overlapping plugins changes, so dismissing it means “I’ve seen this,” not “never mention it again.”"
-msgstr ""
-
-#: includes/settings-page.php:261
-msgid "Nothing in Keel runs another plugin’s code to find out what it does. An earlier version did, and it was withdrawn for a simple reason: a check that reports collisions must not be able to cause them."
+msgid "<strong>The full report, hook by hook, is under %s.</strong> The Dashboard, the Plugins screen, and this settings screen show a short version. You can dismiss the one on the Dashboard. It comes back if the set of overlapping plugins changes, so dismissing it means “I’ve seen this,” not “never mention it again.”"
 msgstr ""
 
 #. translators: %s: URL of the Site Health Info screen.

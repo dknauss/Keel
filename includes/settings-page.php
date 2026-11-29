@@ -87,10 +87,10 @@ function keel_defaults_add_help_tab() {
 			'id'      => 'keel-overview',
 			'title'   => __( 'Overview', 'keel-defaults' ),
 			'content' =>
-				'<p>' . esc_html__( 'Keel applies a set of sensible security, privacy, usability and performance defaults to WordPress. Each control on this page sets one default. Turning one on never turns on another, and a switch left off, or a choice left at Leave unchanged, means Keel does nothing there.', 'keel-defaults' ) . '</p>' .
-				'<p>' . esc_html__( 'The defaults that are on out of the box are meant to be safe for nearly any site, but several change what visitors and editors see: comments, author archives and attachment pages are turned off, for example. The ones most likely to break an integration (requiring authentication for all REST requests, blocking the XML-RPC endpoint, the Classic editor) stay off until you turn them on.', 'keel-defaults' ) . '</p>' .
+				'<p>' . esc_html__( 'Keel applies sensible security, privacy, usability, and performance defaults to WordPress. Each control on this page sets one default, and turning one on never turns on another. When a switch is off, or a choice is set to Leave unchanged, Keel leaves that part of WordPress alone: whatever WordPress, your host, or another plugin does there carries on as before. Four switches work the other way round, because each one allows something: XML-RPC Pingbacks, XML-RPC Remote Publishing, XML-RPC Multicall, and Translations. Turn one of those off and Keel blocks it.', 'keel-defaults' ) . '</p>' .
+				'<p>' . esc_html__( 'The defaults that start on should be safe for nearly any site, but several change what visitors and editors see. Comments, author archives, and attachment pages are turned off, for example. The settings most likely to break an integration stay off until you turn them on: requiring authentication for all REST requests, blocking the XML-RPC endpoint, and the Classic editor.', 'keel-defaults' ) . '</p>' .
 				'<p>' . wp_kses(
-					__( 'One default that is on can still break something. Keel sends an <code>X-Frame-Options</code> header of <code>SAMEORIGIN</code>, so other sites cannot show yours in an iframe. That includes previews embedded on WordPress.com, intranet dashboards, screenshot and visual-review services, and kiosk or signage screens. If one of those needs to frame this site, set Frame Options to Leave unchanged under Security and Attack Surface. A blocked frame usually shows up as a blank box, with no error.', 'keel-defaults' ),
+					__( 'One default that starts on can still break something. Keel sends an <code>X-Frame-Options</code> header set to <code>SAMEORIGIN</code>, so other sites can’t show yours in an iframe. That blocks previews embedded on WordPress.com, intranet dashboards, screenshot and visual-review services, and kiosk or signage screens. If one of those needs to show this site, set Frame Options to Leave unchanged under Security and Attack Surface. A blocked frame usually looks like a blank box, and no error appears.', 'keel-defaults' ),
 					array( 'code' => array() )
 				) . '</p>' .
 				'<p>' . esc_html__( 'Five settings disappear while another choice makes them irrelevant: the three XML-RPC method controls while the XML-RPC endpoint is blocked, Remember Me Length while Remember Me is disabled, and Password Policy Exemptions while Password Strength is off.', 'keel-defaults' ) . '</p>' .
@@ -107,7 +107,7 @@ function keel_defaults_add_help_tab() {
 			'title'   => __( 'Passwords', 'keel-defaults' ),
 			'content' =>
 				'<p>' . wp_kses(
-					__( 'For strong passwords, Keel requires at least 15 characters and screens against known breaches, instead of composition rules that demand a mix of character types. A password also cannot be the username, the name part of the email address, or a common choice. This follows <a href="https://pages.nist.gov/800-63-4/sp800-63b/authenticators/#passwordver" target="_blank" rel="noopener noreferrer">NIST SP 800-63B-4 § 3.1.1.2</a>. Composition rules push people toward predictable shapes, like <code>Password1!</code>, without making them harder to guess.', 'keel-defaults' ),
+					__( 'With Password Strength on, a new password needs at least 15 characters and must not appear in a known data breach. It also can’t be the username, the name part of the email address, or a common password. Keel doesn’t demand a mix of character types, following <a href="https://pages.nist.gov/800-63-4/sp800-63b/authenticators/#passwordver" target="_blank" rel="noopener noreferrer">NIST SP 800-63B-4</a>: those rules push people toward predictable shapes like <code>Password1!</code> without making them harder to guess. Roles listed under Password Policy Exemptions skip the length, common-password, and username rules, but everyone gets the breach check.', 'keel-defaults' ),
 					array(
 						'a'    => array(
 							'href'   => array(),
@@ -117,42 +117,38 @@ function keel_defaults_add_help_tab() {
 						'code' => array(),
 					)
 				) . '</p>' .
-				'<p>' . esc_html__( 'WordPress’s strength meter stays in place, and its advice is good, but it runs only in the browser. A password set through the REST API, WP-CLI or a form with scripts off is never measured. Keel’s checks run on the server, so nothing skips them, but they ask how long a password is and whether it has leaked, not how easy it is to guess. The meter is still the better judge of an obvious choice.', 'keel-defaults' ) . '</p>' .
 				'<p>' . wp_kses(
-					__( 'The breach check sends <a href="https://haveibeenpwned.com/API/v3#SearchingPwnedPasswordsByRange" target="_blank" rel="noopener noreferrer">Have I Been Pwned</a> (HIBP) only the first five characters of a SHA-1 hash of the password, made on this site, and checks the list that comes back here. Neither the password nor its full hash leaves the site. To turn the check off, define <code>KEEL_DISABLE_HIBP</code> or use the <code>keel_disable_hibp</code> filter; Site Health then says it is off on purpose.', 'keel-defaults' ),
+					sprintf(
+						/* translators: %s: URL of the Site Health status screen. */
+						__( 'The breach check asks <a href="https://haveibeenpwned.com/API/v3#SearchingPwnedPasswordsByRange" target="_blank" rel="noopener noreferrer">Have I Been Pwned</a> about the first five characters of a hash made on this site, so the password itself never leaves the site. If the service can’t answer, the password is allowed and <a href="%s">Site Health</a> says why. Keel also re-checks each password at login, at most once every 30 days. A breached password keeps working, but its owner sees a warning until they change it, and the Users screen lists the accounts that have one.', 'keel-defaults' ),
+						esc_url( admin_url( 'site-health.php' ) )
+					),
 					array(
-						'a'    => array(
+						'a' => array(
 							'href'   => array(),
 							'target' => array(),
 							'rel'    => array(),
 						),
-						'code' => array(),
-					)
-				) . '</p>' .
-				'<p>' . esc_html__( 'An outage, a bad reply or a used-up allowance lets the password through rather than blocking it. That is deliberate: otherwise nobody could change a password while HIBP is down. Each site (each network, on multisite) gets 10 lookups to start and one more each minute by default, so a burst of password changes cannot flood the service. Half of that allowance is kept for accounts that can write content or manage the site, so they are still checked when the rest is used up. The length, common-password and username rules still apply. Keel keeps no reply: each one answers the check that asked for it and is then discarded, and only a reply that arrived whole and parsed cleanly is trusted.', 'keel-defaults' ) . '</p>' .
-				'<p>' . wp_kses(
-					sprintf(
-						/* translators: %s: URL of the Site Health status screen. */
-						__( 'It does not fail quietly, though. When a lookup is skipped or cannot finish, Keel keeps a sample of the reason and shows it under <a href="%s">Site Health</a> for an hour: the service could not be reached, the reply was cut short or incomplete, the service answered with an HTTP error, or this site’s allowance of lookups ran out. Screening is the one part of the password policy that depends on a third party, so it is the one part that can stop working without warning. On multisite, only people who manage the network see the details.', 'keel-defaults' ),
-						esc_url( admin_url( 'site-health.php' ) )
-					),
-					array( 'a' => array( 'href' => array() ) )
-				) . '</p>' .
-				'<p>' . wp_kses(
-					sprintf(
-						/* translators: %s: URL of the Site Health status screen. */
-						__( 'Checking a password only when it is set misses every password chosen before Keel was active. So a login with a username or email and password also re-checks it, at most once every 30 days per account, for every role unless the <code>keel_password_rescreen_skip_roles</code> filter leaves some out. A breached password still works. Its owner sees a warning on every admin screen until they change it, and anyone who can list users sees a count in <a href="%s">Site Health</a> and a Breached passwords view on the Users screen, with a link to send each person a password reset.', 'keel-defaults' ),
-						esc_url( admin_url( 'site-health.php' ) )
-					),
-					array(
-						'a'    => array( 'href' => array() ),
-						'code' => array(),
 					)
 				) . '</p>' .
 				( is_multisite()
-					? '<p>' . esc_html__( 'On multisite, this setting is stored per site but does not act per site. WordPress keeps one user table for the whole network, so a password is checked against whichever site the person is setting it on, and once set, it is their password everywhere. A Super Admin can settle this for everyone: under Network Admin → Settings → Network Policy, ticking a setting decides it for the whole network and locks it on every site. Left unticked, each site decides for itself, and a password only has to pass the rules of the site where it is set.', 'keel-defaults' ) . '</p>'
+					? '<p>' . esc_html__( 'On multisite, a password has to pass the rules of the site where it is set, and then it works across the network. A Super Admin can set one rule for every site under Network Admin → Settings → Network Policy.', 'keel-defaults' ) . '</p>'
 					: ''
-				),
+				) .
+				'<p>' . wp_kses(
+					sprintf(
+						/* translators: %s: URL of the Password Strength section of the Keel settings guide. */
+						__( 'The <a href="%s" target="_blank" rel="noopener noreferrer">settings guide</a> has the full details: why the strength meter isn’t enough, how many lookups the site may make, what Site Health reports, and the constants and filters that adjust each check.', 'keel-defaults' ),
+						esc_url( keel_defaults_settings_doc_url( 'require_strong_passwords' ) )
+					),
+					array(
+						'a' => array(
+							'href'   => array(),
+							'target' => array(),
+							'rel'    => array(),
+						),
+					)
+				) . '</p>',
 		)
 	);
 
@@ -161,15 +157,15 @@ function keel_defaults_add_help_tab() {
 			'id'      => 'keel-xmlrpc',
 			'title'   => __( 'XML-RPC', 'keel-defaults' ),
 			'content' =>
-				'<p>' . esc_html__( 'XML-RPC is WordPress’s original remote API. It predates the REST API and still carries the methods that let an outside client publish, fetch and manage a site with a username and password. Most sites no longer use XML-RPC, but some may need it in part or entirely.', 'keel-defaults' ) . '</p>' .
-				'<p>' . esc_html__( 'That is why there are four switches rather than one. Blocking the endpoint is the strictest choice. The other three are off by default, which removes the method families that attract abuse (pingbacks, remote publishing with a username and password, and multicall) while the rest of the endpoint keeps working. Turn one on only for a client that needs it.', 'keel-defaults' ) . '</p>' .
-				'<p>' . esc_html__( 'Jetpack talks to WordPress.com over XML-RPC, so blocking the endpoint breaks the connection and everything downstream of it. Test the connection and the features you use before deciding Jetpack no longer needs it.', 'keel-defaults' ) . '</p>' .
+				'<p>' . esc_html__( 'XML-RPC is WordPress’s original remote API. It predates the REST API and still carries the methods that let an outside app publish, fetch, and manage content with a username and password. Most sites no longer use it, but some still need part or all of it.', 'keel-defaults' ) . '</p>' .
+				'<p>' . esc_html__( 'So Keel has four switches instead of one. Blocking the endpoint shuts off XML-RPC entirely. The other three each allow one group of methods that attracts abuse: pingbacks, remote publishing with a username and password, and multicall. They start off, so Keel removes those methods while the rest of the endpoint keeps working. Turn one on only for an app that needs it.', 'keel-defaults' ) . '</p>' .
+				'<p>' . esc_html__( 'Jetpack talks to WordPress.com over XML-RPC, so blocking the endpoint breaks that connection and every Jetpack feature that depends on it. Test the connection and the features you use before deciding Jetpack no longer needs it.', 'keel-defaults' ) . '</p>' .
 				'<p>' . wp_kses(
-					__( 'Blocking the endpoint inside WordPress still costs a full request: PHP starts, WordPress loads, and only then does Keel answer 403. If your host, CDN or firewall can refuse <code>xmlrpc.php</code> before the request reaches WordPress, that is cheaper, especially during a flood of requests, which is when blocking matters most. This setting is for sites that can’t do that.', 'keel-defaults' ),
+					__( 'Blocking the endpoint inside WordPress still costs a full request: PHP starts, WordPress loads, and only then does Keel answer 403. If your host, CDN, or firewall can refuse <code>xmlrpc.php</code> before the request reaches WordPress, that costs far less, and the savings matter most during a flood of requests. This setting is for sites that can’t do that.', 'keel-defaults' ),
 					array( 'code' => array() )
 				) . '</p>' .
 				'<p>' . wp_kses(
-					__( 'The bad reputation of <code>system.multicall</code> is out of date. It once let an attacker bundle hundreds of password guesses into a single request. WordPress 4.4 closed that in 2015. Refusing it today is modest attack-surface reduction against batching, not a fix for a live vulnerability. WordPress.com uses multicall to manage a site through Jetpack, so Keel lets through the requests Jetpack verifies as signed by WordPress.com even while multicall is off.', 'keel-defaults' ),
+					__( 'The bad reputation of <code>system.multicall</code> is out of date. It once let an attacker bundle hundreds of password guesses into one request, and WordPress 4.4 fixed that in 2015. Turning it off today trims a little attack surface against batched requests; there is no live vulnerability behind it. WordPress.com uses multicall to manage a site through Jetpack, so Keel lets through requests that Jetpack verifies as signed by WordPress.com, even while multicall is off.', 'keel-defaults' ),
 					array( 'code' => array() )
 				) . '</p>',
 		)
@@ -185,7 +181,7 @@ function keel_defaults_add_help_tab() {
 					array( 'code' => array() )
 				) . '</p>' .
 				'<p>' . wp_kses(
-					__( '<strong>Email:</strong> with Non-Production Email on, which is the default, outgoing mail is held back outside production and an admin notice says so. WordPress still reports each message as sent, so code behaves as it will in production. <code>KEEL_ALLOW_NONPRODUCTION_MAIL</code> in <code>wp-config.php</code> lets one site send anyway.', 'keel-defaults' ),
+					__( '<strong>Email:</strong> with Non-Production Email on (the default), Keel holds back outgoing mail outside production, and an admin notice says so. WordPress still reports each message as sent, so code behaves as it will in production. <code>KEEL_ALLOW_NONPRODUCTION_MAIL</code> in <code>wp-config.php</code> lets one site send anyway.', 'keel-defaults' ),
 					array(
 						'strong' => array(),
 						'code'   => array(),
@@ -212,7 +208,7 @@ function keel_defaults_add_help_tab() {
 				'<p>' . wp_kses(
 					sprintf(
 						/* translators: 1: URL of the Updates screen, 2: URL of the Site Health status screen. */
-						__( 'A policy is not a delivery schedule. WordPress installs updates when its scheduled checks run and it can write the files. The <a href="%1$s">Updates screen</a> says which core policy is in force and where it comes from, and Update diagnostics in <a href="%2$s">Site Health</a> shows the last check, the next scheduled ones and any errors kept from failed attempts.', 'keel-defaults' ),
+						__( 'A policy decides which updates WordPress may install. WordPress installs them when its scheduled checks run and it can write the files. The <a href="%1$s">Updates screen</a> says which core policy is in force and where it comes from, and Update diagnostics in <a href="%2$s">Site Health</a> shows the last check, the next scheduled ones, and any errors kept from failed attempts.', 'keel-defaults' ),
 						esc_url( admin_url( 'update-core.php' ) ),
 						esc_url( admin_url( 'site-health.php' ) )
 					),
@@ -233,15 +229,15 @@ function keel_defaults_add_help_tab() {
 				'<p>' . esc_html__( 'Many of Keel’s defaults are applied through WordPress filters that return a single value. When two plugins are on the same filter, the last one to run wins. There is no error, nothing is logged, and the plugin that lost goes on showing the setting you think it applied. That is how a site can have comments turned off in one plugin and still get comments: another plugin on the same filter turned them back on.', 'keel-defaults' ) . '</p>' .
 				'<p>' . esc_html__( 'Keel reports three kinds of overlap.', 'keel-defaults' ) . '</p>' .
 				'<p>' . wp_kses(
-					__( '<strong>Shared setting:</strong> another active plugin or theme is on a setting Keel also sets. That shows an overlap, not a disagreement. Two plugins turning the same thing off both get their way, so this is not a reason to deactivate either one. Compare their settings and decide which should own it.', 'keel-defaults' ),
+					__( '<strong>Shared setting:</strong> another active plugin or theme uses the same filter for a setting Keel also sets. They may well agree. Two plugins turning the same thing off both get their way, so this alone is no reason to deactivate either one. Compare their settings and decide which plugin should own it.', 'keel-defaults' ),
 					array( 'strong' => array() )
 				) . '</p>' .
 				'<p>' . wp_kses(
-					__( '<strong>Setting not taking effect:</strong> Keel compared the value it asked for with the value WordPress ended up using, and they differ. When Keel can tell who set the final value, it names that plugin. Act on this one: it is measured, not inferred.', 'keel-defaults' ),
+					__( '<strong>Setting not taking effect:</strong> Keel compared the value it asked for with the value WordPress ended up using, and they differ. When Keel can tell who set the final value, it names that plugin. Keel measured this one, so act on it.', 'keel-defaults' ),
 					array( 'strong' => array() )
 				) . '</p>' .
 				'<p>' . wp_kses(
-					__( '<strong>Untraceable:</strong> a plugin that switches a feature with one of WordPress’s own helper functions, such as <code>__return_false</code>, leaves nothing that points back to it. Keel reports these as untraceable rather than guess. Your list of active plugins is the place to look.', 'keel-defaults' ),
+					__( '<strong>Untraceable:</strong> a plugin that switches a feature with one of WordPress’s own helper functions, such as <code>__return_false</code>, leaves nothing that points back to it. Keel reports these as untraceable rather than guess. Look through your list of active plugins.', 'keel-defaults' ),
 					array(
 						'strong' => array(),
 						'code'   => array(),
@@ -250,7 +246,7 @@ function keel_defaults_add_help_tab() {
 				'<p>' . wp_kses(
 					sprintf(
 						/* translators: %s: linked name of the Site Health screen. */
-						__( '<strong>The full report, hook by hook, is under %s.</strong> The Dashboard, the Plugins screen and this settings screen show a short version. You can dismiss the one on the Dashboard. It comes back if the set of overlapping plugins changes, so dismissing it means “I’ve seen this,” not “never mention it again.”', 'keel-defaults' ),
+						__( '<strong>The full report, hook by hook, is under %s.</strong> The Dashboard, the Plugins screen, and this settings screen show a short version. You can dismiss the one on the Dashboard. It comes back if the set of overlapping plugins changes, so dismissing it means “I’ve seen this,” not “never mention it again.”', 'keel-defaults' ),
 						'<a href="' . esc_url( admin_url( 'site-health.php' ) ) . '">' . esc_html__( 'Site Health', 'keel-defaults' ) . '</a>'
 					),
 					array(
@@ -258,7 +254,7 @@ function keel_defaults_add_help_tab() {
 						'a'      => array( 'href' => array() ),
 					)
 				) . '</p>' .
-				'<p>' . esc_html__( 'Nothing in Keel runs another plugin’s code to find out what it does. An earlier version did, and it was withdrawn for a simple reason: a check that reports collisions must not be able to cause them.', 'keel-defaults' ) . '</p>',
+				'<p>' . esc_html__( 'Keel never runs another plugin’s code to find out what it does. An earlier version did, and it was withdrawn because running that code could cause the very conflicts the check is meant to report.', 'keel-defaults' ) . '</p>',
 		)
 	);
 
@@ -618,13 +614,31 @@ function keel_defaults_render_lock_summary( $network_screen = false ) {
 }
 
 /**
- * Add the Settings in Detail Help tab: the full explanation of each setting.
+ * Link to a setting's section in the settings guide, docs/settings.md.
+ *
+ * The link is pinned to this release's tag rather than to main, so the page a
+ * site owner reaches describes the version they are running, not changes that
+ * have not shipped. Each section carries an explicit anchor named after the
+ * setting key, because a heading slug would change with the label's wording
+ * and could not be built from a translated label.
+ *
+ * @param string $key Setting key, or '' for the top of the guide.
+ * @return string
+ */
+function keel_defaults_settings_doc_url( $key = '' ) {
+	$url = 'https://github.com/dknauss/Keel/blob/v' . KEEL_DEFAULTS_VERSION . '/docs/settings.md';
+	return '' === $key ? $url : $url . '#' . rawurlencode( $key );
+}
+
+/**
+ * Add the Settings in Detail Help tab: every setting, one line each.
  *
  * Each field on the screen carries one sentence, because that sentence is tied
  * to the control with aria-describedby and a screen reader reads it on every
- * focus. The longer explanation (defaults, trade-offs, filters, what breaks)
- * lives here, grouped as the screen is, so nothing was lost when the field copy
- * was shortened. Used by the site settings screen and the network policy screen.
+ * focus. This tab lists the same sentences grouped as the screen is, each
+ * linked to the setting's full explanation (defaults, trade-offs, filters,
+ * what breaks) in the settings guide. Used by the site settings screen and the
+ * network policy screen.
  *
  * @param WP_Screen $screen Screen to add the tab to.
  * @return void
@@ -637,17 +651,35 @@ function keel_defaults_add_settings_detail_tab( $screen ) {
 	$schema  = keel_defaults_schema();
 	$strings = keel_defaults_strings();
 	$html    = '';
+	$allowed = array(
+		'a'      => array(
+			'href'   => array(),
+			'target' => array(),
+			'rel'    => array(),
+		),
+		'strong' => array(),
+		'code'   => array(),
+	);
 
 	foreach ( keel_defaults_group_labels() as $group_key => $group_label ) {
 		$rows = '';
 		foreach ( $schema as $key => $field ) {
-			if ( $field['group'] !== $group_key || empty( $strings[ $key ]['detail'] ) || ! keel_defaults_key_supported( $key ) ) {
+			if ( $field['group'] !== $group_key || empty( $strings[ $key ]['label'] ) || ! keel_defaults_key_supported( $key ) ) {
 				continue;
 			}
-			$rows .= '<p><strong>' . esc_html( $strings[ $key ]['label'] ) . '.</strong> ' . wp_kses( $strings[ $key ]['detail'], array( 'code' => array() ) ) . '</p>';
+			$help  = isset( $strings[ $key ]['help'] ) ? $strings[ $key ]['help'] : '';
+			$rows .= '<li>' . wp_kses(
+				sprintf(
+					'<a href="%1$s" target="_blank" rel="noopener noreferrer"><strong>%2$s</strong></a>%3$s',
+					esc_url( keel_defaults_settings_doc_url( $key ) ),
+					esc_html( $strings[ $key ]['label'] ),
+					'' === $help ? '' : ': ' . $help
+				),
+				$allowed
+			) . '</li>';
 		}
 		if ( '' !== $rows ) {
-			$html .= '<h3>' . esc_html( $group_label ) . '</h3>' . $rows;
+			$html .= '<h3>' . esc_html( $group_label ) . '</h3><ul>' . $rows . '</ul>';
 		}
 	}
 
@@ -655,11 +687,13 @@ function keel_defaults_add_settings_detail_tab( $screen ) {
 		return;
 	}
 
+	$intro = '<p>' . esc_html__( 'Every setting on this screen, one line each. Each name links to its full explanation in the Keel settings guide, which opens in a new tab.', 'keel-defaults' ) . '</p>';
+
 	$screen->add_help_tab(
 		array(
 			'id'       => 'keel-settings-detail',
 			'title'    => __( 'Settings in Detail', 'keel-defaults' ),
-			'content'  => $html,
+			'content'  => $intro . $html,
 			'priority' => 15,
 		)
 	);
@@ -709,8 +743,8 @@ function keel_defaults_render_settings_page() {
 		 */
 		?>
 		<hr class="wp-header-end">
-		<p><?php esc_html_e( 'Keel sets a sound baseline for your site — balanced defaults for security, updates, privacy, performance, and the admin experience. Every option below is one deliberate default you can see and switch off. Nothing runs that isn\'t listed here, and anything you leave unchecked keeps WordPress exactly as it ships.', 'keel-defaults' ); ?></p>
-		<p><?php esc_html_e( 'Each setting has a one-line description below. The full explanation of each is under Help, at the top of this screen, in the “Settings in Detail” tab.', 'keel-defaults' ); ?></p>
+		<p><?php esc_html_e( 'Keel sets a sound baseline for your site — balanced defaults for security, updates, privacy, performance, and the admin experience. Each option below is one default you can see and change. A switch left off, or a choice left at Leave unchanged, keeps whatever WordPress, your host, or another plugin already does. Four switches work the other way, because each one allows something: turning off XML-RPC Pingbacks, XML-RPC Remote Publishing, XML-RPC Multicall, or Translations blocks it.', 'keel-defaults' ); ?></p>
+		<p><?php esc_html_e( 'Each setting has a one-line description below. For the full explanation, open Help at the top of this screen and choose the Settings in Detail tab, which links each setting to its section of the Keel settings guide.', 'keel-defaults' ); ?></p>
 
 		<?php keel_defaults_render_lock_summary(); ?>
 		<form method="post" action="options.php">
