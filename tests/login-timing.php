@@ -1,0 +1,248 @@
+<?php
+/**
+ * Login Answers timing (#383): the dummy password check, without WordPress.
+ *
+ * Core checks a password hash only when it finds an account, so an unknown
+ * username answered in a fifth of the time a real one did, and the uniform
+ * message alone could not hide which accounts exist. This pins the decisions
+ * the fix rests on:
+ *
+ * - an unknown username or email with a password costs exactly one hash check,
+ *   against a stored dummy hash, and gets the error core built, unchanged;
+ * - a real account, a signed-in user, an empty field, another plugin's error
+ *   and a missing password cost nothing extra;
+ * - the dummy is made once with the site's own wp_hash_password() and stored,
+ *   never written into the code, and is made again only when how the site
+ *   hashes passwords changes (WordPress version, a replaced wp_hash_password(),
+ *   or the algorithm and cost filters), so it can never loop;
+ * - on multisite it is one network value, because the users table is shared.
+ *
+ * The lab (docs/review/login-answers-*.md) measures the timing itself over HTTP.
+ *
+ * Run: php tests/login-timing.php
+ *
+ * @package Keel
+ */
+
+define( 'ABSPATH', __DIR__ );
+
+require __DIR__ . '/stubs/wp-error.php';
+require __DIR__ . '/stubs/wp-user.php';
+
+$GLOBALS['wp_version']     = '7.1.3';
+$GLOBALS['keel_lt_store']  = array();
+$GLOBALS['keel_lt_calls']  = array(
+	'hash'   => 0,
+	'check'  => array(),
+	'writes' => array(),
+);
+$GLOBALS['keel_lt_ms']     = false;
+$GLOBALS['keel_lt_filter'] = array();
+
+function __( $s, $d = null ) {
+	return $s;
+}
+function esc_url( $s ) {
+	return $s;
+}
+function wp_lostpassword_url() {
+	return 'https://example.test/wp-login.php?action=lostpassword';
+}
+function is_multisite() {
+	return $GLOBALS['keel_lt_ms'];
+}
+function get_option( $key, $default = false ) {
+	return $GLOBALS['keel_lt_store'][ 'site:' . $key ] ?? $default;
+}
+function update_option( $key, $value, $autoload = null ) {
+	$GLOBALS['keel_lt_calls']['writes'][]       = array( 'option', $key, $autoload );
+	$GLOBALS['keel_lt_store'][ 'site:' . $key ] = $value;
+	return true;
+}
+function get_site_option( $key, $default = false ) {
+	return $GLOBALS['keel_lt_store'][ 'network:' . $key ] ?? $default;
+}
+function update_site_option( $key, $value ) {
+	$GLOBALS['keel_lt_calls']['writes'][]          = array( 'site_option', $key, null );
+	$GLOBALS['keel_lt_store'][ 'network:' . $key ] = $value;
+	return true;
+}
+function apply_filters( $hook, $value, ...$args ) {
+	return array_key_exists( $hook, $GLOBALS['keel_lt_filter'] ) ? $GLOBALS['keel_lt_filter'][ $hook ] : $value;
+}
+function wp_json_encode( $value ) {
+	return json_encode( $value ); // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode -- this stub is what stands in for wp_json_encode().
+}
+function wp_generate_password( $length = 12, $special = true, $extra = false ) {
+	return bin2hex( random_bytes( (int) ( $length / 2 ) ) );
+}
+function wp_hash_password( $password ) {
+	++$GLOBALS['keel_lt_calls']['hash'];
+	return '$wp$2y$10$' . substr( hash( 'sha256', $password ), 0, 53 );
+}
+function wp_check_password( $password, $hash, $user_id = '' ) {
+	$GLOBALS['keel_lt_calls']['check'][] = array( $password, $hash, $user_id );
+	return false;
+}
+
+require dirname( __DIR__ ) . '/includes/login-answers.php';
+
+$GLOBALS['keel_lt_failures'] = 0;
+$GLOBALS['keel_lt_count']    = 0;
+
+/**
+ * Record one assertion.
+ *
+ * @param bool   $ok      Outcome.
+ * @param string $message What it proves.
+ */
+function keel_lt_assert( $ok, $message ) {
+	++$GLOBALS['keel_lt_count'];
+	if ( ! $ok ) {
+		++$GLOBALS['keel_lt_failures'];
+		fwrite( STDERR, "Assertion failed: {$message}\n" );
+	}
+}
+
+/**
+ * Forget every call counted so far.
+ */
+function keel_lt_reset_calls() {
+	$GLOBALS['keel_lt_calls'] = array(
+		'hash'   => 0,
+		'check'  => array(),
+		'writes' => array(),
+	);
+}
+
+keel_lt_assert( function_exists( 'keel_defaults_login_dummy_check' ), 'The authenticate callback exists.' );
+keel_lt_assert( function_exists( 'keel_defaults_login_dummy_hash' ), 'The dummy-hash accessor exists.' );
+if ( ! function_exists( 'keel_defaults_login_dummy_check' ) || ! function_exists( 'keel_defaults_login_dummy_hash' ) ) {
+	fwrite( STDERR, "login-timing: {$GLOBALS['keel_lt_failures']} of {$GLOBALS['keel_lt_count']} assertions failed\n" );
+	exit( 1 );
+}
+
+// --- Unknown accounts pay for one hash check, and keep core's error ---
+
+foreach ( array(
+	'invalid_username' => 'nobody',
+	'invalid_email'    => 'nobody@example.test',
+) as $code => $login ) {
+	keel_lt_reset_calls();
+	$error  = new WP_Error( $code, 'core message' );
+	$result = keel_defaults_login_dummy_check( $error, $login, 'a guess' );
+
+	keel_lt_assert( $result === $error, "{$code}: the error core built is returned, the same object." );
+	keel_lt_assert( 'core message' === $result->get_error_message(), "{$code}: its message is untouched." );
+	keel_lt_assert( 1 === count( $GLOBALS['keel_lt_calls']['check'] ), "{$code}: exactly one password check runs." );
+	keel_lt_assert( 'a guess' === ( $GLOBALS['keel_lt_calls']['check'][0][0] ?? null ), "{$code}: the submitted password is the one checked." );
+	$stored_hash = get_option( 'keel_login_dummy_hash' )['hash'];
+	$checked     = $GLOBALS['keel_lt_calls']['check'][0][1] ?? null;
+	keel_lt_assert( $stored_hash === $checked, "{$code}: it is checked against the stored dummy hash." );
+}
+
+// --- Everything else costs nothing extra ---
+
+$user  = new WP_User( 7 );
+$cases = array(
+	'a real account with a wrong password' => array( new WP_Error( 'incorrect_password', 'x' ), 'riley', 'guess' ),
+	'a signed-in user'                     => array( $user, 'riley', 'right' ),
+	'an empty username'                    => array( new WP_Error( 'empty_username', 'x' ), '', 'guess' ),
+	'an empty password'                    => array( new WP_Error( 'empty_password', 'x' ), 'nobody', '' ),
+	'an unknown name with no password'     => array( new WP_Error( 'invalid_username', 'x' ), 'nobody', '' ),
+	'a non-string password'                => array( new WP_Error( 'invalid_username', 'x' ), 'nobody', array( 'x' ) ),
+	'another plugin\'s lockout'            => array( new WP_Error( 'too_many_retries', 'x' ), 'nobody', 'guess' ),
+	'no answer yet'                        => array( null, 'nobody', 'guess' ),
+);
+
+foreach ( $cases as $label => $case ) {
+	keel_lt_reset_calls();
+	$result = keel_defaults_login_dummy_check( $case[0], $case[1], $case[2] );
+	keel_lt_assert( $result === $case[0], "{$label}: the result passes through unchanged." );
+	keel_lt_assert( 0 === count( $GLOBALS['keel_lt_calls']['check'] ), "{$label}: no extra password check." );
+	keel_lt_assert( 0 === $GLOBALS['keel_lt_calls']['hash'], "{$label}: no hash is made." );
+}
+
+// --- The dummy is made once, stored, and reused ---
+
+$GLOBALS['keel_lt_store'] = array();
+keel_lt_reset_calls();
+$first = keel_defaults_login_dummy_hash();
+keel_lt_assert( 1 === $GLOBALS['keel_lt_calls']['hash'], 'The first use makes one hash with wp_hash_password().' );
+keel_lt_assert( 1 === count( $GLOBALS['keel_lt_calls']['writes'] ), 'The first use stores it once.' );
+keel_lt_assert( 'option' === ( $GLOBALS['keel_lt_calls']['writes'][0][0] ?? null ), 'A single site stores it as a plain option.' );
+keel_lt_assert( true === ( $GLOBALS['keel_lt_calls']['writes'][0][2] ?? null ), 'The single-site option is autoloaded, so reading it costs no query.' );
+
+keel_lt_reset_calls();
+for ( $i = 0; $i < 5; $i++ ) {
+	$again = keel_defaults_login_dummy_hash();
+	keel_lt_assert( $first === $again, 'Later uses return the same stored hash.' );
+}
+keel_lt_assert( 0 === $GLOBALS['keel_lt_calls']['hash'] && array() === $GLOBALS['keel_lt_calls']['writes'], 'Later uses make no hash and write nothing.' );
+
+// --- It is made again only when the site's hashing changes ---
+
+$changes = array(
+	'a WordPress update'         => function () {
+		$GLOBALS['wp_version'] = '7.2';
+	},
+	'a different algorithm'      => function () {
+		$GLOBALS['keel_lt_filter']['wp_hash_password_algorithm'] = 'argon2id';
+	},
+	'a different cost'           => function () {
+		$GLOBALS['keel_lt_filter']['wp_hash_password_options'] = array( 'cost' => 12 );
+	},
+	'a legacy $wp_hasher in use' => function () {
+		$GLOBALS['wp_hasher'] = new stdClass();
+	},
+);
+
+foreach ( $changes as $label => $change ) {
+	$before = keel_defaults_login_dummy_hash();
+	$change();
+	keel_lt_reset_calls();
+	keel_defaults_login_dummy_hash();
+	keel_lt_assert( 1 === $GLOBALS['keel_lt_calls']['hash'] && 1 === count( $GLOBALS['keel_lt_calls']['writes'] ), "After {$label}, the dummy is made again, once." );
+	keel_lt_reset_calls();
+	keel_defaults_login_dummy_hash();
+	keel_lt_assert( 0 === $GLOBALS['keel_lt_calls']['hash'] && array() === $GLOBALS['keel_lt_calls']['writes'], "After {$label}, the new dummy is reused, not remade on every request." );
+	unset( $before );
+}
+
+// A stored value of the wrong shape (hand-edited, truncated) is replaced.
+foreach ( array(
+	'not an array',
+	array(),
+	array( 'hash' => '' ),
+	array(
+		'hash' => 'x',
+		'for'  => 'stale',
+	),
+) as $bad ) {
+	$GLOBALS['keel_lt_store'] = array( 'site:keel_login_dummy_hash' => $bad );
+	keel_lt_reset_calls();
+	$hash = keel_defaults_login_dummy_hash();
+	keel_lt_assert( 1 === $GLOBALS['keel_lt_calls']['hash'] && '' !== $hash && 'x' !== $hash, 'A malformed or stale stored value is replaced with a fresh hash.' );
+}
+
+// --- Multisite: one network value ---
+
+$GLOBALS['keel_lt_ms']    = true;
+$GLOBALS['keel_lt_store'] = array();
+keel_lt_reset_calls();
+keel_defaults_login_dummy_hash();
+keel_lt_assert( array( 'site_option' ) === array_column( $GLOBALS['keel_lt_calls']['writes'], 0 ), 'On multisite the dummy is one network (site) option, not one per site.' );
+keel_lt_assert( ! isset( $GLOBALS['keel_lt_store']['site:keel_login_dummy_hash'] ), 'On multisite nothing is written to the current site\'s options.' );
+$GLOBALS['keel_lt_ms'] = false;
+
+// --- No hash lives in the code ---
+
+$source = file_get_contents( dirname( __DIR__ ) . '/includes/login-answers.php' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+keel_lt_assert( 0 === preg_match( '/\$(?:P|H|2[abxy]|wp|argon2i?d?)\$[.\/A-Za-z0-9$=,]{8,}/', $source ), 'No password hash is written into the source: a hard-coded one would be a hash of a password someone knows.' );
+
+if ( $GLOBALS['keel_lt_failures'] > 0 ) {
+	fwrite( STDERR, "login-timing: {$GLOBALS['keel_lt_failures']} of {$GLOBALS['keel_lt_count']} assertions failed\n" );
+	exit( 1 );
+}
+
+echo "login-timing: {$GLOBALS['keel_lt_count']} assertions passed\n";

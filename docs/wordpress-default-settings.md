@@ -54,13 +54,23 @@ add_filter( 'rest_endpoints', function ( $endpoints ) {
   `allow_password_reset` false, mail failure) is sent where a successful one goes:
   `wp-login.php?checkemail=confirm`, or its `redirect_to` through `wp_safe_redirect()`. Mail
   still goes only to real accounts, so a mistyped address gets no mail and no error.
+- **Sign-in time:** core checks a password hash only when it finds an account, so an unknown
+  username used to answer about five times faster than a real one. Keel's `authenticate`
+  callback (priority 21) checks the submitted password against a stored dummy hash when core
+  found no account (`invalid_username` or `invalid_email`) and a password was sent, then returns
+  core's error unchanged. The dummy is made once with the site's own `wp_hash_password()` from a
+  random password, stored in `keel_login_dummy_hash` (a network option on multisite), and made
+  again only when how the site hashes changes: a WordPress update, a replaced
+  `wp_hash_password()`, or the 6.8+ algorithm and cost filters. Because it is on `authenticate`,
+  it also evens out sign-in time for `wp_signon()` forms (WooCommerce My Account) and XML-RPC,
+  whose messages Keel leaves alone (#383).
 - **Left alone:** empty-field errors (they say nothing about an account), errors other plugins
   add (lockouts, CAPTCHA, two-factor; a CAPTCHA error beside core's "no account" error is shown
   alone), successful sign-in and reset, and `wp_login_failed`, which still fires once per
   failure with the submitted username for a host's or another plugin's limiter.
 - **Not covered:** registration ("already registered"), the profile and user-edit screens,
-  the reset-link screens, response time (a real account takes longer: WordPress checks its
-  password hash, or stores a reset key and sends mail), login attempt limiting, REST requests
+  the reset-link screens, lost-password response time (a real account takes longer: WordPress
+  stores a reset key and sends mail), login attempt limiting, REST requests
   signed with an application password, XML-RPC, and login forms that call `wp_signon()`
   themselves, such as WooCommerce My Account.
 - **Multisite:** the usual rule, network policy first, then each site's own setting. Whichever

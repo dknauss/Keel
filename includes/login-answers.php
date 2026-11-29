@@ -20,10 +20,16 @@
  * fires once per failure with the submitted username, so a host's or another
  * plugin's limiter counts exactly what it counted before.
  *
+ * Response time is covered for sign-in (#383): an unknown account pays for one
+ * password-hash check against a stored dummy hash, as a real one does. That
+ * callback is on `authenticate`, so unlike the two message callbacks it also
+ * evens out `wp_signon()` callers and XML-RPC, whose own messages are left
+ * alone.
+ *
  * Not covered, and said so in the setting's help and in Site Health:
  * registration, the profile and user-edit screens, the reset-link screens,
- * response time, attempt limiting, REST Basic auth, XML-RPC and third-party
- * login forms.
+ * lost-password response time, attempt limiting, REST Basic auth, XML-RPC
+ * messages and third-party login forms' messages.
  *
  * @package Keel
  */
@@ -182,4 +188,125 @@ function keel_defaults_uniform_lostpassword( $errors ) {
 	$redirect_to = ! empty( $_REQUEST['redirect_to'] ) ? $_REQUEST['redirect_to'] : 'wp-login.php?checkemail=confirm';
 	wp_safe_redirect( $redirect_to );
 	exit;
+}
+
+/**
+ * Where the dummy password hash is stored.
+ *
+ * A network (site) option on multisite, because the users table, and so every
+ * login, is shared by the whole network. A plain autoloaded option on a single
+ * site, so reading it costs no query of its own.
+ *
+ * @return string
+ */
+function keel_defaults_login_dummy_hash_option() {
+	return 'keel_login_dummy_hash';
+}
+
+/**
+ * What the dummy hash depends on: how this site hashes passwords right now.
+ *
+ * Every input is cheap to read, so this can run on every failed sign-in without
+ * making a hash itself. A change to any of them (a WordPress update or
+ * downgrade, which can move between phpass and bcrypt; a plugin that replaces
+ * the pluggable `wp_hash_password()`; a filtered algorithm or cost; a legacy
+ * `$wp_hasher`) makes the stored dummy stale, and it is made once more.
+ *
+ * Deliberately not `wp_password_needs_rehash()`: a plugin that replaces
+ * `wp_hash_password()` without replacing it gets "needs rehash" for every hash,
+ * which would remake and rewrite the dummy on every failed sign-in.
+ *
+ * @return string
+ */
+function keel_defaults_login_dummy_hash_fingerprint() {
+	global $wp_version, $wp_hasher;
+
+	$algorithm = apply_filters( 'wp_hash_password_algorithm', defined( 'PASSWORD_BCRYPT' ) ? PASSWORD_BCRYPT : '2y' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core's own filter (6.8+), read to follow the site's hashing.
+	$options   = apply_filters( 'wp_hash_password_options', array(), $algorithm ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core's own filter (6.8+).
+
+	$source = '';
+	if ( function_exists( 'wp_hash_password' ) ) {
+		$reflection = new ReflectionFunction( 'wp_hash_password' );
+		$source     = (string) $reflection->getFileName();
+	}
+
+	return md5(
+		wp_json_encode(
+			array(
+				(string) $wp_version,
+				$source,
+				$algorithm,
+				$options,
+				is_object( $wp_hasher ) ? get_class( $wp_hasher ) : '',
+			)
+		)
+	);
+}
+
+/**
+ * The dummy password hash, made with the site's own `wp_hash_password()`.
+ *
+ * Made from a random password nobody knows, once, and stored, so it costs what
+ * a real account's hash costs on this site: phpass before 6.8, bcrypt from 6.8,
+ * or whatever a plugin's replacement makes. It is never written into the code,
+ * where it would be a hash of a password anyone could read.
+ *
+ * @return string
+ */
+function keel_defaults_login_dummy_hash() {
+	$option      = keel_defaults_login_dummy_hash_option();
+	$fingerprint = keel_defaults_login_dummy_hash_fingerprint();
+	$stored      = is_multisite() ? get_site_option( $option ) : get_option( $option );
+
+	if ( is_array( $stored ) && isset( $stored['hash'], $stored['for'] ) && is_string( $stored['hash'] ) && '' !== $stored['hash'] && $fingerprint === $stored['for'] ) {
+		return $stored['hash'];
+	}
+
+	$value = array(
+		'hash' => wp_hash_password( wp_generate_password( 64, true, true ) ),
+		'for'  => $fingerprint,
+	);
+
+	if ( is_multisite() ) {
+		update_site_option( $option, $value );
+	} else {
+		update_option( $option, $value, true );
+	}
+
+	return $value['hash'];
+}
+
+/**
+ * Make an unknown account cost one password check, as a real one does.
+ *
+ * Hooked to `authenticate` after core's username and email callbacks
+ * (priority 20). Acts only when they found no account and a password was
+ * submitted: it checks that password against the dummy hash, ignores the
+ * outcome, and returns core's error untouched, so the answer, the
+ * `wp_login_failed` call and any limiter's count are exactly what they were.
+ *
+ * A real account with a wrong password has already paid for its check, and
+ * gets nothing extra. So does every success, every empty field (core answers
+ * those before hashing, for real and unknown accounts alike), and every error
+ * another plugin returned.
+ *
+ * @param WP_User|WP_Error|null $user     What authentication has decided so far.
+ * @param string                $username Submitted username or email. Unused.
+ * @param string|mixed          $password Submitted password.
+ * @return WP_User|WP_Error|null `$user`, unchanged.
+ */
+function keel_defaults_login_dummy_check( $user, $username = '', $password = '' ) {
+	unset( $username );
+
+	if ( ! ( $user instanceof WP_Error ) || ! is_string( $password ) || '' === $password ) {
+		return $user;
+	}
+
+	if ( ! in_array( $user->get_error_code(), array( 'invalid_username', 'invalid_email' ), true ) ) {
+		return $user;
+	}
+
+	wp_check_password( $password, keel_defaults_login_dummy_hash() );
+
+	return $user;
 }

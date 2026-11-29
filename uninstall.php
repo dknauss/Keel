@@ -55,6 +55,9 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
  * - `keel_public_names_old` — user meta: SHA-256 hashes of display names the
  *   Public Names setting replaced, so a cleanup can find that account's old
  *   comments. Hashes, never the names. Network-wide.
+ * - `keel_login_dummy_hash` — a hash of a random password nobody knows, which
+ *   Login Answers checks unknown accounts against so they take as long as real
+ *   ones. A site option on multisite, a plain option on a single site.
  * - `keel_policy_divergence` — which governed settings were last seen not
  *   producing the value they ask for. An observation about this site, and
  *   meaningless once the plugin making it is gone.
@@ -91,6 +94,7 @@ function keel_defaults_uninstall_site() {
 	// Site options on multisite; plain options on a single site, which has no network.
 	delete_option( 'keel_identity_exposure_gen' );
 	delete_option( 'keel_public_names_run' );
+	delete_option( 'keel_login_dummy_hash' );
 	wp_clear_scheduled_hook( 'keel_defaults_cron_collect' );
 	delete_option( 'keel_autoload_scan_lock' );
 	wp_clear_scheduled_hook( 'keel_defaults_autoload_collect' );
@@ -269,6 +273,7 @@ if ( is_multisite() ) {
 	delete_site_option( 'keel_network_settings' );
 	delete_site_option( 'keel_identity_exposure_gen' );
 	delete_site_option( 'keel_public_names_run' );
+	delete_site_option( 'keel_login_dummy_hash' );
 
 	/*
 	 * Options are per site, so every site needs clearing — including ones this

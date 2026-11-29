@@ -231,6 +231,13 @@ function keel_defaults_bootstrap() {
 		 */
 		add_filter( 'wp_login_errors', 'keel_defaults_uniform_login_errors', PHP_INT_MAX, 2 );
 		add_action( 'lost_password', 'keel_defaults_uniform_lostpassword', PHP_INT_MAX );
+
+		/*
+		 * Same time, too (#383): an unknown account pays for one password-hash
+		 * check, as a real one does. Right after core's username and email
+		 * callbacks (20), before anything that might stop authentication.
+		 */
+		add_filter( 'authenticate', 'keel_defaults_login_dummy_check', 21, 3 );
 	}
 
 	if ( keel_defaults_enabled( 'require_strong_passwords' ) ) {
