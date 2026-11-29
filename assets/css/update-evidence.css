@@ -4,12 +4,22 @@
 	outline-offset: 2px;
 }
 
-/* A real heading for screen readers, sized like the bold title it replaced. */
+/*
+ * Same size as core's other h2 headings on this screen ("Current version",
+ * "Plugins", "Themes"), so equal heading levels look equal.
+ */
 .keel-update-policy-notice .keel-update-policy-title {
 	margin: 0.5em 0;
 	padding: 2px;
-	font-size: 1em;
-	line-height: 1.5;
+	font-size: 1.3em;
+	line-height: 1.4;
+}
+
+/* Decorative row icons, matching the admin menu; hidden from screen readers. */
+.keel-update-policy-overview .dashicons {
+	margin-inline-end: 4px;
+	color: #646970;
+	vertical-align: text-bottom;
 }
 
 .keel-update-policy-overview {

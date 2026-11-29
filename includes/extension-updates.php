@@ -196,10 +196,14 @@ function keel_defaults_extension_update_counts_markup( $type ) {
 		$parts[] = sprintf( esc_html__( 'Auto-updates on: %s.', 'keel-defaults' ), esc_html( number_format_i18n( $report['on'] ) ) );
 	}
 	if ( $disabled > 0 ) {
-		/* translators: %s: number of extensions with automatic updates disabled. */
-		$text    = sprintf( esc_html__( 'Auto-updates off: %s.', 'keel-defaults' ), esc_html( number_format_i18n( $disabled ) ) );
-		$url     = keel_defaults_extension_update_list_url( $type, true );
-		$parts[] = '' === $url ? $text : '<a href="' . esc_url( $url ) . '">' . $text . '</a>';
+		$count = esc_html( number_format_i18n( $disabled ) );
+		$url   = keel_defaults_extension_update_list_url( $type, true );
+		// Link only the number; the label stays plain text, like core's list-table view counts.
+		if ( '' !== $url ) {
+			$count = '<a href="' . esc_url( $url ) . '">' . $count . '</a>';
+		}
+		/* translators: %s: number of extensions with automatic updates disabled, linked to the filtered list when one exists. */
+		$parts[] = sprintf( esc_html__( 'Auto-updates off: %s.', 'keel-defaults' ), $count );
 	}
 	if ( $report['unknown'] > 0 ) {
 		/* translators: %s: number of extensions without update metadata. */
