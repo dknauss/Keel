@@ -406,8 +406,14 @@ the WordPress.com settings-save confirmation below passed on 2026-10-27.
   0.10.0 on 2026-11-29 (47 settings, Login Answers, author 404s, PHP 8.1).
 - [ ] **Re-import en_CA** on translate.wordpress.org now that 0.10.0 is the stable tag
   (833 strings, 17 new).
-- [ ] **Find out why `SHA256SUMS` missed the 0.10.0 release** and make the release
-  workflow attach every asset before the release is published.
+- [x] **Attach `SHA256SUMS` in the workflow** — `release.yml` now builds it and
+  attaches it with `keel.zip`, so a release no longer waits on a manual upload that
+  an immutable release refuses once it is published.
+- [x] **Give each GitHub release its own changelog** — 0.9.1, 0.9.2 and 0.10.0 said
+  "see readme.txt", whose Changelog is trimmed for the wordpress.org word limit.
+  `bin/release-notes.sh` builds full notes from the version's readme entry, upgrade
+  notice and merged pull requests; `release.yml` uses it. The three releases' notes
+  are rewritten by hand with `gh release edit --notes-file`.
 
 ## 0.9.2 breach-lookup storage and network-shared settings — released 2026-11-11
 
