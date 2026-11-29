@@ -244,12 +244,32 @@ function keel_defaults_login_dummy_hash_fingerprint() {
 }
 
 /**
+ * A keyed checksum over the stored dummy, so a damaged one is noticed.
+ *
+ * The fingerprint says whether the dummy still matches how the site hashes;
+ * this says whether the stored hash is the one Keel made. A truncated or
+ * hand-edited value (say, the word "garbage") would otherwise be checked as is
+ * and cost nothing, bringing the gap back. `wp_hash()` is an HMAC keyed with the
+ * site's salts: cheap, and not something a database edit can reproduce. If the
+ * salts change, the dummy is simply made once more.
+ *
+ * @param string $hash        The stored dummy hash.
+ * @param string $fingerprint Its fingerprint.
+ * @return string
+ */
+function keel_defaults_login_dummy_hash_sum( $hash, $fingerprint ) {
+	return wp_hash( $hash . '|' . $fingerprint );
+}
+
+/**
  * The dummy password hash, made with the site's own `wp_hash_password()`.
  *
  * Made from a random password nobody knows, once, and stored, so it costs what
  * a real account's hash costs on this site: phpass before 6.8, bcrypt from 6.8,
  * or whatever a plugin's replacement makes. It is never written into the code,
- * where it would be a hash of a password anyone could read.
+ * where it would be a hash of a password anyone could read. A stored value that
+ * is missing, malformed, made for another way of hashing, or fails its checksum
+ * is replaced.
  *
  * @return string
  */
@@ -258,13 +278,22 @@ function keel_defaults_login_dummy_hash() {
 	$fingerprint = keel_defaults_login_dummy_hash_fingerprint();
 	$stored      = is_multisite() ? get_site_option( $option ) : get_option( $option );
 
-	if ( is_array( $stored ) && isset( $stored['hash'], $stored['for'] ) && is_string( $stored['hash'] ) && '' !== $stored['hash'] && $fingerprint === $stored['for'] ) {
+	if (
+		is_array( $stored )
+		&& isset( $stored['hash'], $stored['for'], $stored['sum'] )
+		&& is_string( $stored['hash'] ) && '' !== $stored['hash']
+		&& $fingerprint === $stored['for']
+		&& is_string( $stored['sum'] )
+		&& hash_equals( keel_defaults_login_dummy_hash_sum( $stored['hash'], $fingerprint ), $stored['sum'] )
+	) {
 		return $stored['hash'];
 	}
 
+	$hash  = wp_hash_password( wp_generate_password( 64, true, true ) );
 	$value = array(
-		'hash' => wp_hash_password( wp_generate_password( 64, true, true ) ),
+		'hash' => $hash,
 		'for'  => $fingerprint,
+		'sum'  => keel_defaults_login_dummy_hash_sum( $hash, $fingerprint ),
 	);
 
 	if ( is_multisite() ) {

@@ -73,6 +73,9 @@ function apply_filters( $hook, $value, ...$args ) {
 function wp_json_encode( $value ) {
 	return json_encode( $value ); // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode -- this stub is what stands in for wp_json_encode().
 }
+function wp_hash( $data ) {
+	return hash_hmac( 'md5', $data, 'lab-salt' );
+}
 function wp_generate_password( $length = 12, $special = true, $extra = false ) {
 	return bin2hex( random_bytes( (int) ( $length / 2 ) ) );
 }
@@ -210,7 +213,8 @@ foreach ( $changes as $label => $change ) {
 }
 
 // A stored value of the wrong shape (hand-edited, truncated) is replaced.
-foreach ( array(
+$good    = keel_defaults_login_dummy_hash_fingerprint();
+$damaged = array(
 	'not an array',
 	array(),
 	array( 'hash' => '' ),
@@ -218,11 +222,22 @@ foreach ( array(
 		'hash' => 'x',
 		'for'  => 'stale',
 	),
-) as $bad ) {
+	// The right shape and fingerprint, but the hash itself edited: only the checksum catches it.
+	array(
+		'hash' => 'garbage',
+		'for'  => $good,
+		'sum'  => 'not-the-sum',
+	),
+	array(
+		'hash' => 'garbage',
+		'for'  => $good,
+	),
+);
+foreach ( $damaged as $bad ) {
 	$GLOBALS['keel_lt_store'] = array( 'site:keel_login_dummy_hash' => $bad );
 	keel_lt_reset_calls();
 	$hash = keel_defaults_login_dummy_hash();
-	keel_lt_assert( 1 === $GLOBALS['keel_lt_calls']['hash'] && '' !== $hash && 'x' !== $hash, 'A malformed or stale stored value is replaced with a fresh hash.' );
+	keel_lt_assert( 1 === $GLOBALS['keel_lt_calls']['hash'] && ! in_array( $hash, array( '', 'x', 'garbage' ), true ), 'A malformed or stale stored value is replaced with a fresh hash.' );
 }
 
 // --- Multisite: one network value ---
