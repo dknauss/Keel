@@ -327,7 +327,37 @@ foreach ( $floor_cases as $label => $case ) {
 	keel_lt_assert( $case[0] === $out && 0 === count( $GLOBALS['keel_lt_calls']['check'] ), "Floor, {$label}: result unchanged, no extra check." );
 }
 
+// Lower-cost bcrypt gets exactly the missing rounds; imported $2b$ hashes are bcrypt, not legacy.
+$b2b10 = str_replace( '$wp$2y$', '$2b$', $bcrypt10 );
+$b2b12 = str_replace( '$wp$2y$', '$2b$', $bcrypt12 );
+keel_lt_assert( array( 10, 11 ) === keel_defaults_login_hash_padding( $bcrypt10, $bcrypt12 ), 'Cost 10 under a cost-12 dummy gets one hash at cost 10 and one at 11: 2^10 + 2^10 + 2^11 = 2^12.' );
+keel_lt_assert( array( 8, 9 ) === keel_defaults_login_hash_padding( $bcrypt08, $bcrypt10 ), 'Cost 8 under a cost-10 dummy gets hashes at costs 8 and 9.' );
+keel_lt_assert( array() === keel_defaults_login_hash_padding( $b2b10, $bcrypt10 ), 'An imported $2b$ hash at the dummy\'s cost needs nothing: it is bcrypt, not legacy.' );
+keel_lt_assert( array( 10, 11 ) === keel_defaults_login_hash_padding( $b2b10, $bcrypt12 ), 'An imported $2b$ hash at a lower cost gets the missing rounds, not a whole dummy.' );
+keel_lt_assert( array() === keel_defaults_login_hash_padding( $b2b12, $bcrypt10 ), 'A costlier $2b$ hash needs nothing.' );
+keel_lt_assert( array( 'dummy' ) === keel_defaults_login_hash_padding( $phpass, $bcrypt10 ), 'phpass gets one whole dummy check.' );
+
+// --- An account checked once in a sign-in isn't checked again (logins that are email addresses) ---
+
+$riley = new WP_User( 9 );
+keel_defaults_login_failed_reset( null );
+$first_pass = keel_defaults_login_skip_repeat_check( $riley, 'guess' );
+keel_lt_assert( $riley === $first_pass, 'Before any failed check, the account goes on to its password check.' );
+keel_defaults_login_dummy_floor( false, 'guess', $bcrypt10, 9 );
+$second = keel_defaults_login_skip_repeat_check( $riley, 'guess' );
+keel_lt_assert( $second instanceof WP_Error && 'incorrect_password' === $second->get_error_code(), 'After a failed check, the same account in the same sign-in gets incorrect_password without a second check.' );
+keel_lt_assert( false === strpos( $second->get_error_message(), 'riley' ), 'That answer names no account.' );
+$u10     = new WP_User( 10 );
+$u10_out = keel_defaults_login_skip_repeat_check( $u10, 'guess' );
+keel_lt_assert( $u10 === $u10_out, 'A different account is not affected.' );
+keel_lt_assert( 'x' === keel_defaults_login_failed_reset( 'x' ), 'The reset passes authenticate\'s value through.' );
+$fresh = keel_defaults_login_skip_repeat_check( $riley, 'guess' );
+keel_lt_assert( $riley === $fresh, 'A new sign-in starts clean.' );
+
 $GLOBALS['keel_lt_doing'] = false;
+keel_defaults_login_dummy_floor( false, 'guess', $bcrypt10, 9 );
+$outside = keel_defaults_login_skip_repeat_check( $riley, 'guess' );
+keel_lt_assert( $riley === $outside, 'Outside authentication, nothing is recorded or skipped.' );
 keel_lt_reset_calls();
 keel_defaults_login_dummy_floor( false, 'guess', $phpass, 7 );
 keel_lt_assert( 0 === count( $GLOBALS['keel_lt_calls']['check'] ), 'Outside authentication (a profile screen, say), the floor does nothing.' );

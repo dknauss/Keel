@@ -28,8 +28,9 @@
  *
  * Not covered, and said so in the setting's help and in Site Health:
  * registration, the profile and user-edit screens, the reset-link screens,
- * lost-password response time, attempt limiting, REST Basic auth, XML-RPC
- * messages and third-party login forms' messages.
+ * lost-password response time, attempt limiting, REST application-password
+ * auth (it doesn't go through `authenticate`; XML-RPC's does) and third-party
+ * login forms' messages.
  *
  * @package Keel
  */
@@ -227,7 +228,8 @@ function keel_defaults_login_dummy_hash_slots() {
  * between phpass and bcrypt), the file that defines the pluggable
  * `wp_hash_password()` (a plugin that replaces it), relative to the install so
  * a release-directory deploy or a second server doesn't count as a change, the
- * 6.8+ algorithm and cost filters, and a legacy `$wp_hasher`.
+ * 6.8+ algorithm and cost filters, a legacy `$wp_hasher`, and PHP's own
+ * version and default costs (PHP 8.4 raised bcrypt's default from 10 to 12).
  *
  * Deliberately not `wp_password_needs_rehash()`: a plugin that replaces
  * `wp_hash_password()` without replacing it gets "needs rehash" for every hash,
@@ -265,6 +267,12 @@ function keel_defaults_login_dummy_hash_fingerprint() {
 				$algorithm,
 				$options,
 				is_object( $wp_hasher ) ? get_class( $wp_hasher ) : '',
+				// PHP's own defaults: PHP 8.4 raised bcrypt's default cost from 10
+				// to 12, and servers sharing one database can run different PHPs.
+				PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION,
+				defined( 'PASSWORD_BCRYPT_DEFAULT_COST' ) ? (int) constant( 'PASSWORD_BCRYPT_DEFAULT_COST' ) : 0,
+				defined( 'PASSWORD_ARGON2_DEFAULT_MEMORY_COST' ) ? (int) PASSWORD_ARGON2_DEFAULT_MEMORY_COST : 0,
+				defined( 'PASSWORD_ARGON2_DEFAULT_TIME_COST' ) ? (int) PASSWORD_ARGON2_DEFAULT_TIME_COST : 0,
 			)
 		)
 	);
@@ -385,11 +393,13 @@ function keel_defaults_login_dummy_check( $user, $username = '', $password = '' 
 }
 
 /**
- * What a stored hash costs to check, as far as PHP can tell from the hash.
+ * What a stored hash costs to check, as far as can be told from the hash.
  *
  * Core's 6.8+ hashes carry a `$wp` prefix in front of a standard bcrypt hash;
- * it is set aside so PHP can read the rest. phpass (`$P$`) and plain MD5 hashes
- * are not PHP password hashes, so their algorithm reads as null.
+ * it is set aside first. Every bcrypt variant (`$2a$`, `$2b$`, `$2x$`, `$2y$`)
+ * is read as bcrypt with its cost, because PHP's password_get_info() knows only
+ * `$2y$` and would call an imported `$2b$` hash unknown. Argon2 goes through
+ * password_get_info(). phpass (`$P$`) and plain MD5 hashes read as null.
  *
  * @param string $hash A stored password hash.
  * @return array{algo: string|null, options: array<string, int>}
@@ -399,6 +409,14 @@ function keel_defaults_login_hash_cost( $hash ) {
 	if ( 0 === strpos( $hash, '$wp$' ) ) {
 		$hash = substr( $hash, 3 );
 	}
+
+	if ( preg_match( '/^\$2[abxy]\$(\d{2})\$/', $hash, $m ) ) {
+		return array(
+			'algo'    => '2y',
+			'options' => array( 'cost' => (int) $m[1] ),
+		);
+	}
+
 	$info = password_get_info( $hash );
 
 	return array(
@@ -408,56 +426,111 @@ function keel_defaults_login_hash_cost( $hash ) {
 }
 
 /**
- * Whether a real account's stored hash is cheaper to check than the dummy.
+ * The extra work that brings a failed check of a real account up to the
+ * dummy's cost.
  *
- * True for a phpass or MD5 hash when the dummy is a PHP password hash (bcrypt
- * or argon2), and for a hash of the same algorithm at a lower cost. False when
- * both are of the same kind and cost, when the stored hash costs more (that gap
- * can't be closed by adding work to the unknown side), and when the two are
- * different PHP algorithms, whose costs can't be compared from the hash alone.
+ * - `array( 'dummy' )`: a phpass or MD5 hash when the dummy is a PHP password
+ *   hash. One dummy check on top of the cheap real one; it overshoots by the
+ *   real check's millisecond or so.
+ * - a list of bcrypt costs: a bcrypt hash at cost c under a bcrypt dummy at
+ *   cost d > c. One bcrypt hash at each cost c … d−1 adds 2^d − 2^c rounds, so
+ *   the total is exactly the dummy's 2^d.
+ * - `array()`: nothing to add. The same kind and cost; a hash that costs more
+ *   than the dummy (nothing on the unknown side can even that out); or two
+ *   different PHP algorithms, whose costs can't be compared from the hash.
+ *
+ * @param string $stored The account's stored hash.
+ * @param string $dummy  The dummy hash.
+ * @return array<int, int|string>
+ */
+function keel_defaults_login_hash_padding( $stored, $dummy ) {
+	$real = keel_defaults_login_hash_cost( $stored );
+	$fake = keel_defaults_login_hash_cost( $dummy );
+
+	if ( null === $fake['algo'] ) {
+		return array();
+	}
+	if ( null === $real['algo'] ) {
+		return array( 'dummy' );
+	}
+	if ( $real['algo'] !== $fake['algo'] ) {
+		return array();
+	}
+
+	if ( '2y' === $fake['algo'] && isset( $real['options']['cost'], $fake['options']['cost'] ) ) {
+		$from = max( 4, (int) $real['options']['cost'] );
+		$to   = (int) $fake['options']['cost'];
+		return $from < $to ? range( $from, $to - 1 ) : array();
+	}
+
+	return array();
+}
+
+/**
+ * Whether a real account's stored hash is cheaper to check than the dummy.
  *
  * @param string $stored The account's stored hash.
  * @param string $dummy  The dummy hash.
  * @return bool
  */
 function keel_defaults_login_hash_is_cheaper( $stored, $dummy ) {
-	$real = keel_defaults_login_hash_cost( $stored );
-	$fake = keel_defaults_login_hash_cost( $dummy );
-
-	if ( null === $fake['algo'] ) {
-		return false;
-	}
-	if ( null === $real['algo'] ) {
-		return true;
-	}
-	if ( $real['algo'] !== $fake['algo'] ) {
-		return false;
-	}
-
-	foreach ( array( 'cost', 'memory_cost', 'time_cost' ) as $key ) {
-		if ( isset( $real['options'][ $key ], $fake['options'][ $key ] ) && (int) $real['options'][ $key ] < (int) $fake['options'][ $key ] ) {
-			return true;
-		}
-	}
-
-	return false;
+	return array() !== keel_defaults_login_hash_padding( $stored, $dummy );
 }
 
 /**
- * Make a failed sign-in to an account with an older, cheaper hash cost one
- * dummy check more.
+ * The accounts whose password check has already failed in this sign-in.
+ *
+ * Kept only for the length of one `authenticate` run: cleared at its start by
+ * keel_defaults_login_failed_reset(), so a second sign-in in the same request
+ * (a plugin calling wp_authenticate() twice) starts clean.
+ *
+ * @param int|null $add   An account ID to record, or null to only read.
+ * @param bool     $reset True to forget every recorded ID.
+ * @return array<int, true>
+ */
+function keel_defaults_login_failed_users( $add = null, $reset = false ) {
+	static $failed = array();
+
+	if ( $reset ) {
+		$failed = array();
+	}
+	if ( null !== $add ) {
+		$failed[ (int) $add ] = true;
+	}
+
+	return $failed;
+}
+
+/**
+ * Forget the accounts recorded by the last sign-in.
+ *
+ * Hooked to `authenticate` at priority 0, before any account is looked up.
+ *
+ * @param WP_User|WP_Error|null $user Passed through.
+ * @return WP_User|WP_Error|null `$user`, unchanged.
+ */
+function keel_defaults_login_failed_reset( $user ) {
+	keel_defaults_login_failed_users( null, true );
+	return $user;
+}
+
+/**
+ * Make a failed sign-in to an account with an older, cheaper hash cost what
+ * the dummy costs.
  *
  * Core rehashes a password only when its owner signs in. So after the 6.8
  * update every account nobody has signed in to since still holds a phpass
  * hash, checked in about a millisecond, while an unknown account now pays for
  * a bcrypt check. Without this, the dummy would make dormant accounts, the ones
- * an attacker most wants to find, stand out. The same goes, more mildly, for a
- * bcrypt hash made before the site raised its cost.
+ * an attacker most wants to find, stand out. The same goes for a bcrypt hash
+ * made before the site, or PHP, raised its cost: it gets exactly the missing
+ * rounds (keel_defaults_login_hash_padding()).
  *
  * Hooked to `check_password` and acts only while `authenticate` runs, only on a
  * failed check of a real account (core passes its user ID; the dummy's own
- * check passes none, so this can't recurse), and only when that account's
- * hash is cheaper than the dummy. It returns the result it was given.
+ * check passes none, so this can't recurse). It also records the account, so
+ * keel_defaults_login_skip_repeat_check() can spare it a second check. It
+ * returns the result it was given.
  *
  * @param bool       $check    Whether the password matched.
  * @param string     $password The submitted password.
@@ -470,10 +543,48 @@ function keel_defaults_login_dummy_floor( $check, $password = '', $hash = '', $u
 		return $check;
 	}
 
+	keel_defaults_login_failed_users( (int) $user_id );
+
 	$dummy = keel_defaults_login_dummy_hash();
-	if ( keel_defaults_login_hash_is_cheaper( (string) $hash, $dummy ) ) {
-		wp_check_password( $password, $dummy );
+	foreach ( keel_defaults_login_hash_padding( (string) $hash, $dummy ) as $pad ) {
+		if ( 'dummy' === $pad ) {
+			wp_check_password( $password, $dummy );
+		} else {
+			password_hash( bin2hex( random_bytes( 16 ) ), PASSWORD_BCRYPT, array( 'cost' => (int) $pad ) );
+		}
 	}
 
 	return $check;
+}
+
+/**
+ * Don't check the same account's password twice in one sign-in.
+ *
+ * When a login is itself an email address, core looks it up twice: first by
+ * login, which finds the account and fails the password, then by email, which
+ * finds the same account and checks the same password again. Such an account
+ * cost two hash checks while an unknown email cost one, so sites with
+ * email-address logins could still be told apart.
+ *
+ * Hooked to `wp_authenticate_user`, which both of core's callbacks apply just
+ * before they check the password. When this sign-in has already failed a check
+ * for this account, it answers with the same `incorrect_password` error code
+ * straight away, and Keel's one message.
+ *
+ * @param WP_User|WP_Error $user     The account found, or an error.
+ * @param string           $password Unused.
+ * @return WP_User|WP_Error
+ */
+function keel_defaults_login_skip_repeat_check( $user, $password = '' ) {
+	unset( $password );
+
+	if ( ! ( $user instanceof WP_User ) || ! doing_filter( 'authenticate' ) ) {
+		return $user;
+	}
+
+	if ( isset( keel_defaults_login_failed_users()[ (int) $user->ID ] ) ) {
+		return new WP_Error( 'incorrect_password', keel_defaults_uniform_login_message() );
+	}
+
+	return $user;
 }

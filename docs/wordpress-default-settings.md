@@ -71,10 +71,27 @@ add_filter( 'rest_endpoints', function ( $endpoints ) {
   dormant accounts don't stand out instead. A stored hash that costs *more* than the dummy
   (after a cost decrease) can't be evened out this way, and a replaced `wp_hash_password()`
   that reads its cost from its own setting keeps its old dummy until something above changes.
+- **Bcrypt at a lower cost** (a hash made before the site, or PHP 8.4, raised the cost) gets
+  exactly the missing rounds: one throwaway bcrypt hash at each cost from its own up to the
+  dummy's, so 2^c + (2^d − 2^c) = 2^d. Imported `$2a$`/`$2b$` hashes are read as bcrypt. PHP's
+  version and default costs are part of the dummy's fingerprint, so a PHP upgrade remakes it.
+- **Logins that are email addresses:** core looks such a login up twice (by login, then by
+  email) and checked the same password twice. A `wp_authenticate_user` callback answers the
+  second lookup with `incorrect_password` straight away when that account already failed in
+  this sign-in, so it costs one check, like an unknown email.
 - **Other callers:** because it is on `authenticate`, sign-in time is evened out for XML-RPC
-  and for forms that call `wp_signon()` (WooCommerce My Account) too. Their messages are left
-  alone, so those forms can still tell accounts apart by what they say. REST requests signed
-  with an application password don't go through `authenticate` and are not covered.
+  (including application-password logins there, which also go through `authenticate`) and for
+  forms that call `wp_signon()` (WooCommerce My Account). XML-RPC already answers every failure
+  with "Incorrect username or password."; `wp_signon()` forms keep their own messages, so they
+  can still tell accounts apart by what they say. REST requests signed with an application
+  password don't go through `authenticate` and are not covered.
+- **Known small gaps:** on XML-RPC with pre-6.8 `$P$` application passwords, a real account
+  pays about 1 ms per application password that an unknown one doesn't. A plugin that refuses
+  an account in `wp_authenticate_user` answers before any hash check. On multisite, one
+  subsite with Login Answers off can still be used to tell which network accounts exist,
+  because the users table is shared; use network policy to turn it on everywhere.
+- **Hosts:** a flood of unknown usernames now costs one password hash per request, the same as
+  a flood of real ones.
 - **Left alone:** empty-field errors (they say nothing about an account), errors other plugins
   add (lockouts, CAPTCHA, two-factor; a CAPTCHA error beside core's "no account" error is shown
   alone), successful sign-in and reset, and `wp_login_failed`, which still fires once per
@@ -82,8 +99,8 @@ add_filter( 'rest_endpoints', function ( $endpoints ) {
 - **Not covered:** registration ("already registered"), the profile and user-edit screens,
   the reset-link screens, lost-password response time (a real account takes longer: WordPress
   stores a reset key and sends mail), login attempt limiting, REST requests
-  signed with an application password, and the messages of XML-RPC and of login forms that
-  call `wp_signon()` themselves, such as WooCommerce My Account.
+  signed with an application password, and the messages of login forms that call
+  `wp_signon()` themselves, such as WooCommerce My Account.
 - **Multisite:** the usual rule, network policy first, then each site's own setting. Whichever
   site serves the lost-password form decides its answer. `wp_lostpassword_url()` builds the link
   from the network's domain and the site's path. A site whose address has no path of its own

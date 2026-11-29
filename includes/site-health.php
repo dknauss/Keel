@@ -93,7 +93,7 @@ function keel_defaults_site_health_login_answers() {
 	$on = keel_defaults_enabled( 'uniform_login_answers' );
 
 	$covered = '<p>' . esc_html__( 'Covered: failed sign-ins on the login form at wp-login.php (including the session-expired re-login and forms that post to it) and requests on its lost-password form.', 'keel-defaults' ) . '</p>';
-	$not     = '<p>' . esc_html__( 'Not covered: registration, the profile and user-edit screens, the reset-link screens, lost-password response time (a real account still takes a little longer), login attempt limiting, REST requests signed with an application password, and the messages of XML-RPC and of login forms other plugins render themselves, such as WooCommerce My Account (their sign-in time is evened out too).', 'keel-defaults' ) . '</p>';
+	$not     = '<p>' . esc_html__( 'Not covered: registration, the profile and user-edit screens, the reset-link screens, lost-password response time (a real account still takes a little longer), login attempt limiting, REST requests signed with an application password, and the messages of login forms other plugins render themselves, such as WooCommerce My Account (their sign-in time is evened out too; XML-RPC already gives one message).', 'keel-defaults' ) . '</p>';
 	$link    = keel_defaults_setting_link( 'uniform_login_answers', __( 'Login Answers', 'keel-defaults' ) );
 
 	if ( $on ) {

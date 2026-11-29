@@ -242,6 +242,10 @@ function keel_defaults_bootstrap() {
 		// the 6.8 update) pays for one dummy check more, so dormant accounts
 		// don't stand out instead. Late, so it sees the final result.
 		add_filter( 'check_password', 'keel_defaults_login_dummy_floor', 999, 4 );
+		// A login that is itself an email address is looked up twice by core;
+		// don't check the same account's password twice (#383).
+		add_filter( 'authenticate', 'keel_defaults_login_failed_reset', 0 );
+		add_filter( 'wp_authenticate_user', 'keel_defaults_login_skip_repeat_check', PHP_INT_MAX, 2 );
 	}
 
 	if ( keel_defaults_enabled( 'require_strong_passwords' ) ) {
