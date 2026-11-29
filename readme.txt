@@ -41,9 +41,38 @@ Keel is free, with no paid version, no account to create and no upsells in your 
 
 Each setting has a control and an explanation under **Settings → Site Defaults**. Some settings depend on others or are managed by configuration or network policy. Keel does not edit or delete your existing posts, pages, media, or comments. The one change it makes to files by default is giving new uploads lowercase filenames. Turn a setting off and that behavior returns to WordPress; uninstall Keel and its settings are removed.
 
-= Good to know before you activate =
+= What Keel switches off, and what it leaves to you =
 
-Out of the box, Keel turns off comments, trackbacks, and pingbacks, hides public author archives, gives failed logins and password-reset requests one answer whether or not the account exists, and stops other sites displaying yours inside a frame. Nothing is deleted, and each of these is a switch you can turn back. The FAQ below explains each one.
+**Off from the start.** Keel turns these off the moment you activate it. Nothing is deleted, and each one is a single switch to turn back on.
+
+* **Random post links, new in WordPress 7.2.** WordPress 7.2 adds `/random/` addresses that send visitors to a random post. Keel turns them off, so your site does not gain public addresses you never asked for.
+* **Comments, trackbacks and pingbacks**, including pingbacks between your own posts. Existing comments are hidden, never deleted.
+* **Author archive pages**, which can reveal usernames. They now show "not found".
+* **Login messages that give accounts away.** Every failed login and password-reset request gets the same answer, whether or not the account exists.
+* **Listing your users to anyone who asks** through the REST API.
+* **The XML-RPC features attackers abuse most**: pingbacks, remote publishing and multicall.
+* **Big WordPress upgrades installing by themselves.** Security and maintenance releases still install automatically.
+* **Raw HTML and scripts for Editors.** Administrators keep them.
+* **WordPress's AI connectors**, on WordPress 7.0 and later.
+* **Other sites showing yours inside a frame.**
+* **Attachment pages.** Visitors go to the post the image or file belongs to.
+* **Password-protected posts in search results** for people who cannot open them.
+* **Leftover shortcode tags** from plugins you have removed.
+* **The emoji script** WordPress loads on every page.
+* **Email from staging and local copies** of your site.
+
+**Off only if you choose.** Keel can switch these off too, but leaves them exactly as WordPress has them until you decide:
+
+* The REST API for visitors who are not logged in
+* XML-RPC as a whole
+* Application passwords
+* The WordPress version number in your page source
+* "Remember me" on the login screen
+* Password protection in the editor
+* The block editor, in favor of the Classic editor
+* Frequent background checks in the admin (the Heartbeat API), which can be slowed
+
+The FAQ below explains the ones most likely to matter on your site.
 
 == External services ==
 
