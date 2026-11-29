@@ -68,6 +68,15 @@ function keel_defaults_site_health_tests( $tests ) {
 		);
 	}
 
+	// One answer per installation: on a network the updater and its policy are
+	// network-wide, so only the main site reports them.
+	if ( ! is_multisite() || is_main_site() ) {
+		$tests['direct']['keel_defaults_auto_updates'] = array(
+			'label' => __( 'Automatic security releases', 'keel-defaults' ),
+			'test'  => 'keel_defaults_site_health_auto_updates',
+		);
+	}
+
 	return $tests;
 }
 
@@ -84,12 +93,12 @@ function keel_defaults_site_health_login_answers() {
 	$on = keel_defaults_enabled( 'uniform_login_answers' );
 
 	$covered = '<p>' . esc_html__( 'Covered: failed sign-ins on the login form at wp-login.php (including the session-expired re-login and forms that post to it) and requests on its lost-password form.', 'keel-defaults' ) . '</p>';
-	$not     = '<p>' . esc_html__( 'Not covered: registration, the profile and user-edit screens, the reset-link screens, response time (a real account still takes longer to answer), login attempt limiting, REST requests signed with an application password, XML-RPC, and login forms other plugins render themselves, such as WooCommerce My Account.', 'keel-defaults' ) . '</p>';
+	$not     = '<p>' . esc_html__( 'Not covered: registration, the profile and user-edit screens, the reset-link screens, lost-password response time (a real account still takes a little longer), login attempt limiting, REST requests signed with an application password, and the messages of login forms other plugins render themselves, such as WooCommerce My Account (their sign-in time is evened out too; XML-RPC already gives one message).', 'keel-defaults' ) . '</p>';
 	$link    = keel_defaults_setting_link( 'uniform_login_answers', __( 'Login Answers', 'keel-defaults' ) );
 
 	if ( $on ) {
 		$label       = __( 'The login forms don’t confirm which accounts exist', 'keel-defaults' );
-		$description = '<p>' . esc_html__( 'Every failed sign-in gets the same message, and every password reset request is answered "Check your email", whether or not the account exists.', 'keel-defaults' ) . '</p>';
+		$description = '<p>' . esc_html__( 'Every failed sign-in gets the same message and takes about as long for an unknown account as for a real one, and every password reset request is answered "Check your email", whether or not the account exists.', 'keel-defaults' ) . '</p>';
 	} else {
 		$label       = __( 'The login forms confirm which accounts exist', 'keel-defaults' );
 		$description = '<p>' . sprintf(

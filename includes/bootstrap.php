@@ -231,6 +231,21 @@ function keel_defaults_bootstrap() {
 		 */
 		add_filter( 'wp_login_errors', 'keel_defaults_uniform_login_errors', PHP_INT_MAX, 2 );
 		add_action( 'lost_password', 'keel_defaults_uniform_lostpassword', PHP_INT_MAX );
+
+		/*
+		 * Same time, too (#383): an unknown account pays for one password-hash
+		 * check, as a real one does. Right after core's username and email
+		 * callbacks (20), before anything that might stop authentication.
+		 */
+		add_filter( 'authenticate', 'keel_defaults_login_dummy_check', 21, 3 );
+		// And an account whose stored hash is older and cheaper (phpass after
+		// the 6.8 update) pays for one dummy check more, so dormant accounts
+		// don't stand out instead. Late, so it sees the final result.
+		add_filter( 'check_password', 'keel_defaults_login_dummy_floor', 999, 4 );
+		// A login that is itself an email address is looked up twice by core;
+		// don't check the same account's password twice (#383).
+		add_filter( 'authenticate', 'keel_defaults_login_failed_reset', 0 );
+		add_filter( 'wp_authenticate_user', 'keel_defaults_login_skip_repeat_check', PHP_INT_MAX, 2 );
 	}
 
 	if ( keel_defaults_enabled( 'require_strong_passwords' ) ) {

@@ -9,30 +9,30 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-24T23:23:10+00:00\n"
+"POT-Creation-Date: 2026-11-29T23:53:10+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: keel-defaults\n"
 
 #. Plugin Name of the plugin
-#: keel.php
+#: keel.php:3
 #: includes/site-health.php:25
-#: includes/site-health.php:456
+#: includes/site-health.php:465
 msgid "Keel Defaults"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: keel.php
+#: keel.php:4
 msgid "https://github.com/dknauss/keel"
 msgstr ""
 
 #. Description of the plugin
-#: keel.php
+#: keel.php:5
 msgid "47 sane WordPress defaults, a warning when your core version is vulnerable, and the option to install the same-branch secure fix."
 msgstr ""
 
 #. Author of the plugin
-#: keel.php
+#: keel.php:9
 msgid "Dan Knauss"
 msgstr ""
 
@@ -48,8 +48,9 @@ msgstr ""
 #: includes/backport-presentation.php:186
 #: includes/identity-exposure.php:418
 #: includes/registration-audit.php:207
-#: includes/site-health.php:106
-#: includes/site-health.php:515
+#: includes/site-health.php:115
+#: includes/site-health.php:524
+#: includes/update-blocking.php:368
 msgid "Security"
 msgstr ""
 
@@ -186,7 +187,7 @@ msgstr ""
 #: includes/autoload-diagnostics.php:418
 #: includes/cron-diagnostics.php:140
 #: includes/cron-presentation.php:31
-#: includes/extension-updates.php:243
+#: includes/extension-updates.php:247
 #: includes/update-timeline.php:133
 #: includes/update-timeline.php:141
 #: includes/update-timeline.php:164
@@ -232,19 +233,19 @@ msgid "If this is the live site, change the %3$s line in %1$s to production. A l
 msgstr ""
 
 #: includes/admin-ux.php:1139
-#: includes/site-health.php:132
+#: includes/site-health.php:141
 #: includes/strings.php:295
 msgid "Environment"
 msgstr ""
 
 #: includes/admin-ux.php:1146
-#: includes/site-health.php:169
+#: includes/site-health.php:178
 msgid "Keel’s environment override is being ignored on this site."
 msgstr ""
 
 #. translators: 1: environment name, such as production. 2: the host the override was chosen on. 3: this site's host. 4: link to the Environment setting.
 #: includes/admin-ux.php:1150
-#: includes/site-health.php:137
+#: includes/site-health.php:146
 #, php-format
 msgid "It says %1$s, but it was chosen on %2$s and this site is %3$s — most likely a copy of that site’s database. Keel is using the automatic environment instead, so a copy does not send real mail as if it were the live site. Choose the %4$s again here if this site needs one."
 msgstr ""
@@ -255,7 +256,7 @@ msgstr ""
 
 #. translators: 1: environment name, such as local. 2: the site's address. 3: WP_ENVIRONMENT_TYPE.
 #: includes/admin-ux.php:1170
-#: includes/site-health.php:161
+#: includes/site-health.php:170
 #, php-format
 msgid "%3$s is set to %1$s, but this site is served from %2$s. Keel treats the site as %1$s, which can hold back its email, and other plugins may turn features off on a site they think is local."
 msgstr ""
@@ -272,21 +273,21 @@ msgstr ""
 
 #. translators: 1: environment Keel uses, such as production. 2: environment WordPress reports, such as local.
 #: includes/admin-ux.php:1201
-#: includes/site-health.php:180
+#: includes/site-health.php:189
 #, php-format
 msgid "Keel treats this site as %1$s, but WordPress still says %2$s. The setting changes only Keel: WordPress, Jetpack and other plugins still read the label, so they may keep features off — on WordPress.com, for one, a site labeled local stops accepting pingbacks."
 msgstr ""
 
 #. translators: %s: link to the Environment setting.
 #: includes/admin-ux.php:1212
-#: includes/site-health.php:185
+#: includes/site-health.php:194
 #, php-format
 msgid "Once it is fixed, set Keel’s %s back to Automatic."
 msgstr ""
 
 #. translators: 1: environment name, such as production. 2: link to the Environment setting.
 #: includes/admin-ux.php:1229
-#: includes/site-health.php:203
+#: includes/site-health.php:212
 #, php-format
 msgid "Keel’s %2$s is set to %1$s, which is what this site reports anyway. Consider setting it back to Automatic, so Keel follows the site if it ever changes — a leftover Production, for example, would go on sending mail from a copy that is meant to be staging."
 msgstr ""
@@ -316,10 +317,10 @@ msgstr ""
 #: includes/settings-page.php:24
 #: includes/settings-page.php:699
 #: includes/shortcodes.php:229
-#: includes/site-health.php:148
-#: includes/site-health.php:252
-#: includes/site-health.php:632
-#: includes/site-health.php:767
+#: includes/site-health.php:157
+#: includes/site-health.php:261
+#: includes/site-health.php:641
+#: includes/site-health.php:776
 #: includes/update-timeline.php:20
 msgid "Keel"
 msgstr ""
@@ -847,7 +848,7 @@ msgstr ""
 msgid "WordPress.org is offering this site %d releases. It will install at most one of them, and it picks the highest your settings allow rather than the nearest:"
 msgstr ""
 
-#: includes/bootstrap.php:306
+#: includes/bootstrap.php:321
 msgid "AI connectors are disabled on this site."
 msgstr ""
 
@@ -898,12 +899,12 @@ msgid "Your theme may influence some of the same settings as Keel: %s"
 msgstr ""
 
 #: includes/conflict-notices.php:197
-#: includes/site-health.php:918
+#: includes/site-health.php:927
 msgid "These plugins add filters on the same WordPress hooks as some Keel settings, where the last plugin to run can override the others. Although sharing a hook is not definitive evidence of a conflict, you should check that their settings and Keel's are set up to achieve complementary outcomes."
 msgstr ""
 
 #: includes/conflict-notices.php:201
-#: includes/site-health.php:902
+#: includes/site-health.php:911
 msgid "Your theme adds filters on the same WordPress hooks as some Keel settings, where whichever runs last can override the other. Although sharing a hook is not definitive evidence of a conflict, you should check that your theme's settings and Keel's are set up to achieve complementary outcomes."
 msgstr ""
 
@@ -1109,105 +1110,105 @@ msgstr ""
 msgid "Auto-updates on: %s."
 msgstr ""
 
-#. translators: %s: number of extensions with automatic updates disabled.
-#: includes/extension-updates.php:200
+#. translators: %s: number of extensions with automatic updates disabled, linked to the filtered list when one exists.
+#: includes/extension-updates.php:206
 #, php-format
 msgid "Auto-updates off: %s."
 msgstr ""
 
 #. translators: %s: number of extensions without update metadata.
-#: includes/extension-updates.php:206
+#: includes/extension-updates.php:210
 #, php-format
 msgid "No update data: %s."
 msgstr ""
 
 #. translators: %s: number of automatic-update decisions changed by code.
-#: includes/extension-updates.php:210
+#: includes/extension-updates.php:214
 #, php-format
 msgid "Changed by code: %s."
 msgstr ""
 
 #. translators: %s: number of examined items in a partial report.
-#: includes/extension-updates.php:215
+#: includes/extension-updates.php:219
 #, php-format
 msgid "First %s items only; counts are partial."
 msgstr ""
 
-#: includes/extension-updates.php:232
+#: includes/extension-updates.php:236
 #: includes/update-policy-notice.php:107
 msgid "Plugins"
 msgstr ""
 
-#: includes/extension-updates.php:232
+#: includes/extension-updates.php:236
 #: includes/update-policy-notice.php:108
 msgid "Themes"
 msgstr ""
 
-#: includes/extension-updates.php:239
+#: includes/extension-updates.php:243
 msgid "Turned on by code"
 msgstr ""
 
-#: includes/extension-updates.php:239
+#: includes/extension-updates.php:243
 msgid "Turned off by code"
 msgstr ""
 
-#: includes/extension-updates.php:242
-#: includes/extension-updates.php:243
+#: includes/extension-updates.php:246
+#: includes/extension-updates.php:247
 msgid "Automatic plugin and theme updates"
 msgstr ""
 
-#: includes/extension-updates.php:243
+#: includes/extension-updates.php:247
 msgid "Type"
 msgstr ""
 
-#: includes/extension-updates.php:243
+#: includes/extension-updates.php:247
 msgid "Auto-updates on"
 msgstr ""
 
-#: includes/extension-updates.php:243
-#: includes/site-health.php:304
+#: includes/extension-updates.php:247
+#: includes/site-health.php:313
 msgid "Off"
 msgstr ""
 
-#: includes/extension-updates.php:243
-#: includes/extension-updates.php:245
-#: includes/extension-updates.php:246
+#: includes/extension-updates.php:247
+#: includes/extension-updates.php:249
+#: includes/extension-updates.php:250
 msgid "Changed by code"
 msgstr ""
 
-#: includes/extension-updates.php:246
+#: includes/extension-updates.php:250
 msgid "Item"
 msgstr ""
 
-#: includes/extension-updates.php:246
+#: includes/extension-updates.php:250
 msgid "Result"
 msgstr ""
 
-#: includes/extension-updates.php:248
+#: includes/extension-updates.php:252
 msgid "Unknown:"
 msgstr ""
 
-#: includes/extension-updates.php:248
+#: includes/extension-updates.php:252
 msgid "WordPress has no update data for one or more installed plugins or themes yet."
 msgstr ""
 
-#: includes/extension-updates.php:249
+#: includes/extension-updates.php:253
 msgid "Changed by code:"
 msgstr ""
 
-#: includes/extension-updates.php:249
+#: includes/extension-updates.php:253
 msgid "a plugin, theme or Keel setting is overriding WordPress’s baseline auto-update decision; up to ten changed decisions per type are listed."
 msgstr ""
 
-#: includes/extension-updates.php:250
+#: includes/extension-updates.php:254
 msgid "Enabling auto-updates doesn’t guarantee they will be installed. File permissions, version control, or a disabled updater can prevent auto-updates from succeeding."
 msgstr ""
 
-#: includes/extension-updates.php:252
+#: includes/extension-updates.php:256
 msgid "Partial coverage: only the first 200 items of each type are counted."
 msgstr ""
 
-#: includes/extension-updates.php:256
+#: includes/extension-updates.php:260
 msgid "Plugin/theme files and opt-ins are network-wide. Network policy wins; otherwise the main site’s Keel setting decides, including on subsite requests."
 msgstr ""
 
@@ -1372,11 +1373,11 @@ msgstr ""
 msgid "Not published"
 msgstr ""
 
-#: includes/login-answers.php:69
+#: includes/login-answers.php:76
 msgid "<strong>Error:</strong> The username, email address or password is incorrect."
 msgstr ""
 
-#: includes/login-answers.php:71
+#: includes/login-answers.php:78
 msgid "Lost your password?"
 msgstr ""
 
@@ -2091,407 +2092,411 @@ msgstr ""
 msgid "Jetpack and XML-RPC"
 msgstr ""
 
-#: includes/site-health.php:86
+#: includes/site-health.php:75
+msgid "Automatic security releases"
+msgstr ""
+
+#: includes/site-health.php:95
 msgid "Covered: failed sign-ins on the login form at wp-login.php (including the session-expired re-login and forms that post to it) and requests on its lost-password form."
 msgstr ""
 
-#: includes/site-health.php:87
-msgid "Not covered: registration, the profile and user-edit screens, the reset-link screens, response time (a real account still takes longer to answer), login attempt limiting, REST requests signed with an application password, XML-RPC, and login forms other plugins render themselves, such as WooCommerce My Account."
+#: includes/site-health.php:96
+msgid "Not covered: registration, the profile and user-edit screens, the reset-link screens, lost-password response time (a real account still takes a little longer), login attempt limiting, REST requests signed with an application password, and the messages of login forms other plugins render themselves, such as WooCommerce My Account (their sign-in time is evened out too; XML-RPC already gives one message)."
 msgstr ""
 
-#: includes/site-health.php:88
+#: includes/site-health.php:97
 #: includes/strings.php:65
 msgid "Login Answers"
 msgstr ""
 
-#: includes/site-health.php:91
+#: includes/site-health.php:100
 msgid "The login forms don’t confirm which accounts exist"
 msgstr ""
 
-#: includes/site-health.php:92
-msgid "Every failed sign-in gets the same message, and every password reset request is answered \"Check your email\", whether or not the account exists."
+#: includes/site-health.php:101
+msgid "Every failed sign-in gets the same message and takes about as long for an unknown account as for a real one, and every password reset request is answered \"Check your email\", whether or not the account exists."
 msgstr ""
 
-#: includes/site-health.php:94
+#: includes/site-health.php:103
 msgid "The login forms confirm which accounts exist"
 msgstr ""
 
 #. translators: %s: link to the Login Answers setting.
-#: includes/site-health.php:97
+#: includes/site-health.php:106
 #, php-format
 msgid "The login form answers an unknown username, an unknown email address and a wrong password differently, and the lost-password form answers differently for real and unknown accounts. Turning on %s gives them one answer."
 msgstr ""
 
-#: includes/site-health.php:113
-#: includes/site-health.php:522
+#: includes/site-health.php:122
+#: includes/site-health.php:531
 msgid "Review Keel settings"
 msgstr ""
 
 #. translators: %s: environment name, such as production.
-#: includes/site-health.php:145
+#: includes/site-health.php:154
 #, php-format
 msgid "WordPress and Keel agree that this is a %s site"
 msgstr ""
 
-#: includes/site-health.php:151
+#: includes/site-health.php:160
 msgid "Keel’s environment indicator and its non-production email handling use the same environment WordPress reports, so the label you see and what Keel does with email match what other plugins see."
 msgstr ""
 
 #. translators: %s: environment name, such as local.
-#: includes/site-health.php:158
+#: includes/site-health.php:167
 #, php-format
 msgid "This site looks live, but WordPress says it is %s"
 msgstr ""
 
-#: includes/site-health.php:177
+#: includes/site-health.php:186
 msgid "Keel’s Environment setting is covering for a wrong WordPress label"
 msgstr ""
 
-#: includes/site-health.php:194
+#: includes/site-health.php:203
 msgid "Keel’s environment override is being ignored on this site"
 msgstr ""
 
 #. translators: %s: environment Keel uses, such as staging.
-#: includes/site-health.php:215
+#: includes/site-health.php:224
 #, php-format
 msgid "Keel treats this production site as %s and is holding back its email"
 msgstr ""
 
 #. translators: 1: environment Keel uses, such as staging. 2: link to the Environment setting.
-#: includes/site-health.php:218
+#: includes/site-health.php:227
 #, php-format
 msgid "WordPress reports this site as production, but Keel’s %2$s is set to %1$s, and Keel holds back outgoing email on non-production sites. If this is the live site, its password resets, notifications and other email are not being sent. Set the Environment to Automatic or Production if that is not intended."
 msgstr ""
 
 #. translators: 1: environment WordPress reports. 2: environment Keel uses.
-#: includes/site-health.php:228
+#: includes/site-health.php:237
 #, php-format
 msgid "Keel treats this %1$s site as %2$s"
 msgstr ""
 
-#: includes/site-health.php:229
+#: includes/site-health.php:238
 msgid "Keel’s environment indicator and non-production email handling follow Keel’s environment, either because of the Environment setting or because the site is served from a local development address and declares no environment of its own. WordPress core and other plugins still see the environment WordPress reports."
 msgstr ""
 
-#: includes/site-health.php:249
+#: includes/site-health.php:258
 msgid "Jetpack can reach this site over XML-RPC"
 msgstr ""
 
-#: includes/site-health.php:255
+#: includes/site-health.php:264
 msgid "Keel refuses batched XML-RPC requests (system.multicall), which is how WordPress.com manages this site through Jetpack. Requests that Jetpack verifies as signed by WordPress.com are let through, so the connection keeps working. Every other multicall is still refused."
 msgstr ""
 
-#: includes/site-health.php:260
+#: includes/site-health.php:269
 msgid "Batched XML-RPC requests (system.multicall) are allowed on this site, so the requests WordPress.com sends through Jetpack are not affected."
 msgstr ""
 
-#: includes/site-health.php:265
+#: includes/site-health.php:274
 msgid "Jetpack can still report itself as connected while this is happening, because it checks the connection from this site outwards. On WordPress.com, the plugin list, settings changes and other actions on this site will fail."
 msgstr ""
 
-#: includes/site-health.php:269
+#: includes/site-health.php:278
 msgid "Jetpack is connected, but the XML-RPC endpoint is blocked"
 msgstr ""
 
 #. translators: %s: link to the XML-RPC Endpoint setting.
-#: includes/site-health.php:272
+#: includes/site-health.php:281
 #, php-format
 msgid "WordPress.com reaches this site through XML-RPC, and Keel is set to refuse every XML-RPC request. Turn off the block under %s, or disconnect Jetpack if it is not needed."
 msgstr ""
 
-#: includes/site-health.php:273
+#: includes/site-health.php:282
 #: includes/strings.php:53
 msgid "XML-RPC Endpoint"
 msgstr ""
 
-#: includes/site-health.php:281
+#: includes/site-health.php:290
 msgid "Requests from WordPress.com to Jetpack are being refused"
 msgstr ""
 
 #. translators: %s: link to the XML-RPC Multicall setting.
-#: includes/site-health.php:284
+#: includes/site-health.php:293
 #, php-format
 msgid "Keel refuses batched XML-RPC requests (system.multicall), which is how WordPress.com manages this site through Jetpack. This version of Jetpack does not offer the check Keel uses to recognize requests signed by WordPress.com, so Keel cannot let them through. Update Jetpack, or allow multicall under %s."
 msgstr ""
 
-#: includes/site-health.php:285
+#: includes/site-health.php:294
 #: includes/strings.php:47
 msgid "XML-RPC Multicall"
 msgstr ""
 
-#: includes/site-health.php:304
+#: includes/site-health.php:313
 msgid "On"
 msgstr ""
 
-#: includes/site-health.php:308
+#: includes/site-health.php:317
 msgid "Unchanged"
 msgstr ""
 
-#: includes/site-health.php:314
+#: includes/site-health.php:323
 msgid "None"
 msgstr ""
 
 #. translators: %s: the setting's current state, such as "Leave unchanged".
-#: includes/site-health.php:391
+#: includes/site-health.php:400
 #, php-format
 msgid "%s (Jetpack's WordPress.com menu styling sets 272px)"
 msgstr ""
 
 #. translators: %s: link to the Keel settings screen.
-#: includes/site-health.php:459
+#: includes/site-health.php:468
 #, php-format
 msgid "Every default Keel manages and its current state on this site. Read-only — change them under %s."
 msgstr ""
 
-#: includes/site-health.php:460
-#: includes/site-health.php:484
+#: includes/site-health.php:469
+#: includes/site-health.php:493
 msgid "Settings → Site Defaults"
 msgstr ""
 
 #. translators: %s: link to the Keel settings screen.
-#: includes/site-health.php:483
+#: includes/site-health.php:492
 #, php-format
 msgid "Current state of the defaults Keel manages on this site — a read-only summary of your choices under %s, not a warning."
 msgstr ""
 
-#: includes/site-health.php:501
+#: includes/site-health.php:510
 msgid "Strong passwords are off, so privileged accounts can set weak or breached passwords."
 msgstr ""
 
-#: includes/site-health.php:504
+#: includes/site-health.php:513
 msgid "REST user discovery is open, so anonymous visitors can enumerate usernames."
 msgstr ""
 
-#: includes/site-health.php:506
+#: includes/site-health.php:515
 msgid "Worth a look:"
 msgstr ""
 
-#: includes/site-health.php:511
+#: includes/site-health.php:520
 msgid "Keel defaults are in place"
 msgstr ""
 
-#: includes/site-health.php:512
+#: includes/site-health.php:521
 msgid "Some Keel security defaults are off"
 msgstr ""
 
 #. translators: %s: comma-separated plugin names.
-#: includes/site-health.php:588
+#: includes/site-health.php:597
 #, php-format
 msgid "used by %s, and by code Keel cannot trace to a plugin"
 msgstr ""
 
 #. translators: %s: comma-separated plugin names.
-#: includes/site-health.php:594
+#: includes/site-health.php:603
 #, php-format
 msgid "used by %s"
 msgstr ""
 
-#: includes/site-health.php:598
+#: includes/site-health.php:607
 msgid "used by code Keel cannot trace to a plugin"
 msgstr ""
 
 #. translators: 1: what Keel uses the hook for, such as "Limit raw HTML and JavaScript to Administrators". 2: what else uses it, such as "used by gravityforms".
-#: includes/site-health.php:606
+#: includes/site-health.php:615
 #, php-format
 msgid "Keel setting: %1$s; also %2$s"
 msgstr ""
 
-#: includes/site-health.php:629
+#: includes/site-health.php:638
 msgid "No breach-screening failures recorded"
 msgstr ""
 
-#: includes/site-health.php:635
+#: includes/site-health.php:644
 msgid "New passwords are screened against the Have I Been Pwned corpus, and nothing has reported a failure."
 msgstr ""
 
-#: includes/site-health.php:647
+#: includes/site-health.php:656
 msgid "Password breach screening is switched off"
 msgstr ""
 
 #. translators: %s: link to the Password Strength setting.
-#: includes/site-health.php:650
+#: includes/site-health.php:659
 #, php-format
 msgid "Strong passwords are not being required, so nothing is screened against known breaches. Turn on %s to enable it."
 msgstr ""
 
-#: includes/site-health.php:651
+#: includes/site-health.php:660
 #: includes/strings.php:71
 msgid "Password Strength"
 msgstr ""
 
-#: includes/site-health.php:669
+#: includes/site-health.php:678
 msgid "Password breach screening is switched off in code"
 msgstr ""
 
-#: includes/site-health.php:671
+#: includes/site-health.php:680
 msgid "Length and the other password rules still apply, but the <code>KEEL_DISABLE_HIBP</code> constant or the <code>keel_disable_hibp</code> filter is stopping the breach lookup. This is deliberate configuration, not a fault."
 msgstr ""
 
-#: includes/site-health.php:688
+#: includes/site-health.php:697
 msgid "Password breach-screening coverage is unknown"
 msgstr ""
 
-#: includes/site-health.php:689
+#: includes/site-health.php:698
 msgid "Screening is configured, but its coverage for a particular password is unknown. Transport evidence is shared across the network; a network manager can review it."
 msgstr ""
 
-#: includes/site-health.php:693
+#: includes/site-health.php:702
 msgid "Password breach screening has no sampled failures"
 msgstr ""
 
-#: includes/site-health.php:695
+#: includes/site-health.php:704
 msgid "This is network-shared screening transport evidence, not proof that a particular site’s last password was checked."
 msgstr ""
 
-#: includes/site-health.php:696
+#: includes/site-health.php:705
 msgid "This is screening transport evidence, not proof that every password was checked."
 msgstr ""
 
-#: includes/site-health.php:700
+#: includes/site-health.php:709
 msgid "Password breach-screening transport evidence is unavailable"
 msgstr ""
 
-#: includes/site-health.php:701
+#: includes/site-health.php:710
 msgid "The shared lookup budget could not be read. Fresh lookup coverage is unknown; this does not establish a Have I Been Pwned outage."
 msgstr ""
 
-#: includes/site-health.php:704
+#: includes/site-health.php:713
 msgid "the shared allowance for lookups was used up, or only the share kept for privileged accounts was left"
 msgstr ""
 
-#: includes/site-health.php:705
+#: includes/site-health.php:714
 msgid "the shared lookup slots were busy"
 msgstr ""
 
-#: includes/site-health.php:706
+#: includes/site-health.php:715
 msgid "the shared lookup budget was unavailable"
 msgstr ""
 
-#: includes/site-health.php:707
+#: includes/site-health.php:716
 msgid "the service could not be reached"
 msgstr ""
 
-#: includes/site-health.php:708
+#: includes/site-health.php:717
 msgid "the reply was cut short before it could be read"
 msgstr ""
 
-#: includes/site-health.php:709
+#: includes/site-health.php:718
 msgid "the reply did not contain a valid complete range response"
 msgstr ""
 
 #. translators: %s: HTTP response status code.
-#: includes/site-health.php:716
+#: includes/site-health.php:725
 #, php-format
 msgid "the service answered with HTTP %s"
 msgstr ""
 
-#: includes/site-health.php:718
+#: includes/site-health.php:727
 msgid "the lookup could not complete"
 msgstr ""
 
-#: includes/site-health.php:721
+#: includes/site-health.php:730
 msgid "Password breach screening has sampled unavailability"
 msgstr ""
 
 #. translators: 1: sampled lookup failure reason, 2: elapsed time since the sample.
-#: includes/site-health.php:724
+#: includes/site-health.php:733
 #, php-format
 msgid "A sampled fresh lookup was skipped or could not complete: %1$s. The sample was recorded %2$s ago. Samples are rate-limited, not counts of all skipped or failed checks."
 msgstr ""
 
-#: includes/site-health.php:729
+#: includes/site-health.php:738
 msgid "No unavailability sample is retained. This does not establish that screening has run or that every lookup succeeded."
 msgstr ""
 
 #. translators: %s: elapsed time since a validated live response.
-#: includes/site-health.php:735
+#: includes/site-health.php:744
 #, php-format
 msgid "The last recorded validated live response completed %s ago. This is historical transport evidence, not a guarantee of current availability."
 msgstr ""
 
-#: includes/site-health.php:739
+#: includes/site-health.php:748
 msgid "A later live response does not erase the earlier sampled unknown verdict or establish that every intervening check completed. The sample remains subject to the shared diagnostic sampling interval."
 msgstr ""
 
-#: includes/site-health.php:742
+#: includes/site-health.php:751
 msgid "No validated live response is recorded. Locally filtered verdicts do not establish live service recovery."
 msgstr ""
 
-#: includes/site-health.php:744
+#: includes/site-health.php:753
 msgid "An unknown breach verdict does not block a password change; the other password rules and their role exemptions still apply. This evidence does not establish that all passwords set after a failure went unchecked."
 msgstr ""
 
-#: includes/site-health.php:770
+#: includes/site-health.php:779
 msgid "Some Keel settings work by adding a filter to a WordPress hook. Other plugins can add filters to the same hook. When they do, WordPress runs all the filters, and together they decide the result. Sharing a hook does not mean there's a conflict between Keel and the other plugins listed. That may be the case, but often each one has an isolated function and purpose."
 msgstr ""
 
-#: includes/site-health.php:770
+#: includes/site-health.php:779
 msgid "Each item shows the hook name, the Keel setting that uses it, and the other plugins that use it too."
 msgstr ""
 
 #. translators: %s: comma-separated setting names, each followed by its hook.
-#: includes/site-health.php:786
+#: includes/site-health.php:795
 #, php-format
 msgid "Not taking effect: %s"
 msgstr ""
 
-#: includes/site-health.php:788
+#: includes/site-health.php:797
 msgid "These settings were last seen producing a different value from the one configured here, so something else on this site is deciding them."
 msgstr ""
 
-#: includes/site-health.php:801
+#: includes/site-health.php:810
 msgid "The plugins listed below for the same hooks are the place to look."
 msgstr ""
 
-#: includes/site-health.php:803
+#: includes/site-health.php:812
 msgid "Keel cannot always say what: a plugin that turns a feature on or off using one of WordPress's own helper functions leaves nothing to trace it back by. Your active plugins are the place to look."
 msgstr ""
 
-#: includes/site-health.php:809
+#: includes/site-health.php:818
 msgid "Shared, for information only"
 msgstr ""
 
-#: includes/site-health.php:809
+#: includes/site-health.php:818
 msgid "Keel has not confirmed a conflict on any of these. On these hooks, each plugin usually adds its own part without undoing the others — for example, several plugins each granting their own permissions. Or Keel could not tell which plugin the code belongs to. No action is needed unless one of these Keel settings is not working as expected."
 msgstr ""
 
-#: includes/site-health.php:813
+#: includes/site-health.php:822
 msgid "Must-use plugins are installed by a host or a developer and cannot be turned off from the Plugins screen, so Keel lists them here and shows no notice about them."
 msgstr ""
 
-#: includes/site-health.php:832
-#: includes/site-health.php:906
-#: includes/site-health.php:930
+#: includes/site-health.php:841
+#: includes/site-health.php:915
+#: includes/site-health.php:939
 msgid "A setting is not taking effect"
 msgstr ""
 
-#: includes/site-health.php:862
+#: includes/site-health.php:871
 msgid "A Keel setting is also affected by code Keel cannot identify"
 msgid_plural "Some Keel settings are also affected by code Keel cannot identify"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/site-health.php:876
+#: includes/site-health.php:885
 msgid "No other plugin was found changing Keel's settings"
 msgstr ""
 
 #. translators: %s: theme name, or a child theme and its parent, comma-separated.
-#: includes/site-health.php:900
+#: includes/site-health.php:909
 #, php-format
 msgid "Your theme may change the same settings as Keel: %s"
 msgstr ""
 
-#: includes/site-health.php:906
+#: includes/site-health.php:915
 msgid "Your theme may influence the same settings as Keel"
 msgstr ""
 
 #. translators: %s: comma-separated plugin names.
-#: includes/site-health.php:916
+#: includes/site-health.php:925
 #, php-format
 msgid "Plugins that may change the same settings as Keel: %s"
 msgstr ""
 
-#: includes/site-health.php:930
+#: includes/site-health.php:939
 msgid "More than one plugin may influence the same settings"
 msgstr ""
 
@@ -2608,7 +2613,7 @@ msgid "Stops the login and lost-password forms from telling visitors which usern
 msgstr ""
 
 #: includes/strings.php:68
-msgid "WordPress tells visitors whether an account exists: the login form gives an unknown username, an unknown email address and a wrong password three different messages, and the lost-password form answers \"Check your email\" only for a real account. With this on, every failed sign-in gets one message that repeats nothing typed, and every reset request is sent to \"Check your email\", whether or not an account exists. Mail still goes only to real accounts, so a mistyped address gets no mail and no error. Covered: the login form at <code>wp-login.php</code> (including the session-expired re-login and forms that post to it) and its lost-password form. Not covered: registration, the profile and user-edit screens, the reset-link screens, response time (a real account still takes longer, because WordPress checks its password, or stores a reset key and sends mail), login attempt limiting, REST requests signed with an application password, XML-RPC, and login forms other plugins render themselves, such as WooCommerce My Account. On multisite, a site’s lost-password link leads to the main site’s form when the site’s address has no path of its own (every site on a subdomain network, and any site with its own domain), so the main site’s setting, or network policy, decides it. A site at a path such as <code>/blog/</code> serves its own form."
+msgid "WordPress tells visitors whether an account exists: the login form gives an unknown username, an unknown email address and a wrong password three different messages, and the lost-password form answers \"Check your email\" only for a real account. With this on, every failed sign-in gets one message that repeats nothing typed and takes about as long for an unknown account as for a real one, and every reset request is sent to \"Check your email\", whether or not an account exists. Mail still goes only to real accounts, so a mistyped address gets no mail and no error. Covered: the login form at <code>wp-login.php</code> (including the session-expired re-login and forms that post to it) and its lost-password form. Not covered: registration, the profile and user-edit screens, the reset-link screens, lost-password response time (a real account still takes a little longer, because WordPress stores a reset key and sends mail), login attempt limiting, REST requests signed with an application password, and the messages of login forms other plugins render themselves, such as WooCommerce My Account (their sign-in time is evened out too; XML-RPC already gives one message). On multisite, a site’s lost-password link leads to the main site’s form when the site’s address has no path of its own (every site on a subdomain network, and any site with its own domain), so the main site’s setting, or network policy, decides it. A site at a path such as <code>/blog/</code> serves its own form."
 msgstr ""
 
 #: includes/strings.php:72
@@ -2736,6 +2741,7 @@ msgid "Turns off WordPress 7.0 AI provider connectors via the <code>wp_supports_
 msgstr ""
 
 #: includes/strings.php:122
+#: includes/update-blocking.php:382
 msgid "Core Auto-Updates"
 msgstr ""
 
@@ -3316,6 +3322,104 @@ msgstr ""
 msgid "REST API"
 msgstr ""
 
+#. translators: %s: comma-separated plugin, theme or must-use plugin names.
+#: includes/update-blocking.php:153
+#, php-format
+msgid "(from %s)"
+msgstr ""
+
+#. translators: %s: Installatron's must-use plugin file name.
+#: includes/update-blocking.php:164
+#, php-format
+msgid "(most likely from %s)"
+msgstr ""
+
+#: includes/update-blocking.php:170
+msgid "(from code Keel cannot trace to a plugin)"
+msgstr ""
+
+#: includes/update-blocking.php:308
+msgid "<code>WP_AUTO_UPDATE_CORE</code> is set to <code>false</code> in <code>wp-config.php</code>"
+msgstr ""
+
+#: includes/update-blocking.php:312
+msgid "a filter on <code>allow_minor_auto_core_updates</code> turns them off"
+msgstr ""
+
+#: includes/update-blocking.php:316
+msgid "the <code>auto_update_core_minor</code> option is set to something other than <code>enabled</code>"
+msgstr ""
+
+#: includes/update-blocking.php:331
+msgid "a filter on <code>auto_update_core</code> refuses every WordPress update"
+msgstr ""
+
+#: includes/update-blocking.php:365
+msgid "WordPress can install security releases on its own"
+msgstr ""
+
+#: includes/update-blocking.php:371
+msgid "Nothing Keel can see stops WordPress from installing maintenance and security releases for your version by itself."
+msgstr ""
+
+#: includes/update-blocking.php:378
+msgid "You install WordPress security releases yourself"
+msgstr ""
+
+#. translators: %s: link to the Core Updates setting.
+#: includes/update-blocking.php:381
+#, php-format
+msgid "Keel’s %s setting is set so that WordPress installs no releases by itself. That is your choice to make. The Security patch status check tells you when a security release is waiting."
+msgstr ""
+
+#: includes/update-blocking.php:392
+msgid "What Keel found:"
+msgstr ""
+
+#. translators: 1: running version, 2: patched version on the same line.
+#: includes/update-blocking.php:402
+#, php-format
+msgid "This site runs %1$s, and %2$s is already out."
+msgstr ""
+
+#. translators: %s: hosting company, such as GoDaddy.
+#: includes/update-blocking.php:411
+#, php-format
+msgid "%s installs WordPress updates on this site"
+msgstr ""
+
+#. translators: %s: hosting company, such as GoDaddy.
+#: includes/update-blocking.php:417
+#, php-format
+msgid "WordPress’s own updater is blocked here, which is normal on %s: the host installs WordPress releases on its own schedule. Keel can’t see that schedule. If a release seems late, check your hosting dashboard."
+msgstr ""
+
+#: includes/update-blocking.php:424
+msgid "WordPress can’t install security releases on its own"
+msgstr ""
+
+#: includes/update-blocking.php:427
+msgid "Security fixes ship in maintenance releases. Something on this site stops WordPress from installing those by itself, so each one waits until someone installs it by hand."
+msgstr ""
+
+#. translators: 1: Installatron's must-use plugin file name, 2: the opt-out file name.
+#: includes/update-blocking.php:432
+#, php-format
+msgid "%1$s comes from Installatron, the installer your host uses. It switches off WordPress’s updates because Installatron says it manages them. Check that automatic updates are turned on for this site in your host’s Installatron panel. To hand updates back to WordPress, Installatron’s own opt-out is an empty file named %2$s in the same folder. Keel doesn’t change host files."
+msgstr ""
+
+#: includes/update-blocking.php:439
+msgid "WordPress’s own Background updates check has also been removed from Site Health, so this is the only place that reports it."
+msgstr ""
+
+#: includes/update-blocking.php:443
+msgid "Translation updates are blocked too, even though Keel’s Translations setting allows them."
+msgstr ""
+
+#: includes/update-blocking.php:449
+msgid "Go to WordPress Updates"
+msgstr ""
+
 #: includes/update-disclosure.php:31
 msgid "Coverage"
 msgstr ""
@@ -3506,19 +3610,19 @@ msgstr ""
 msgid "Translation updates do not install automatically."
 msgstr ""
 
-#: includes/update-policy-notice.php:144
+#: includes/update-policy-notice.php:151
 msgid "Disabled in configuration."
 msgstr ""
 
-#: includes/update-policy-notice.php:153
+#: includes/update-policy-notice.php:161
 msgid "View update diagnostics"
 msgstr ""
 
-#: includes/update-policy-notice.php:155
+#: includes/update-policy-notice.php:163
 msgid "Keel update policy"
 msgstr ""
 
-#: includes/update-policy-notice.php:159
+#: includes/update-policy-notice.php:167
 msgid "An update policy describes but does not guarantee the intended outcome. Cron, hosting restrictions, and other plugins can affect update delivery."
 msgstr ""
 
