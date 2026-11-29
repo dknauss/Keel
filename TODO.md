@@ -387,15 +387,27 @@ the WordPress.com settings-save confirmation below passed on 2026-10-27.
   - Add offer freshness, next scheduled core check and recent update failures.
   - Distinguish an unknown external scheduler from a broken WP-Cron configuration.
 
-## 0.10.0 Login Answers — prepared 2026-11-17
+## 0.10.0 Login Answers — released 2026-11-29
 
 - [x] **Prepare 0.10.0** — version metadata, changelog, upgrade notice and `.pot`
   (#380 Login Answers, plus #388 roadmap and #390 readme preview since 0.9.2; schema 47).
 - [ ] **Run the manual release checks** — the Keel half (K1–K8) of the Login Answers
   manual list, on a real hostname, before tagging.
-- [ ] **Tag and publish 0.10.0** — tag after the release PR merges, dry run, then deploy.
-- [ ] **Verify the public 0.10.0 ZIP** against the GitHub ZIP.
-- [ ] **Re-import en_CA** on translate.wordpress.org once 0.10.0 is the stable tag.
+- [x] **Tag and publish 0.10.0** — tagged on `71e3cda` (the merge of #397, the readme
+  rewrite) and the GitHub release published on 2026-11-29. The first deploy attempt in
+  Release run 46297223859 failed at the SVN commit (`E215004`): the `wordpress-org`
+  environment's `WP_ORG_SVN_USERNAME` was not the wordpress.org login `dpknauss`. With
+  that corrected, the re-run deployed 0.10.0 to WordPress.org the same day. The release
+  went public before `SHA256SUMS` was uploaded, and an immutable release cannot take it
+  afterwards; GitHub's own asset digest for `keel.zip` is SHA256 `a35a0172…9bbb`.
+- [x] **Verify the public 0.10.0 ZIP** — the WordPress.org API reports 0.10.0; the
+  public ZIP has the same 63 files as the GitHub ZIP, with identical contents.
+- [x] **Refresh the keel-defaults post** — badsector.blog/keel-defaults/ updated for
+  0.10.0 on 2026-11-29 (47 settings, Login Answers, author 404s, PHP 8.1).
+- [ ] **Re-import en_CA** on translate.wordpress.org now that 0.10.0 is the stable tag
+  (833 strings, 17 new).
+- [ ] **Find out why `SHA256SUMS` missed the 0.10.0 release** and make the release
+  workflow attach every asset before the release is published.
 
 ## 0.9.2 breach-lookup storage and network-shared settings — released 2026-11-11
 
@@ -417,7 +429,8 @@ the WordPress.com settings-save confirmation below passed on 2026-10-27.
 - [x] **Verify the public 0.9.2 ZIP** — the WordPress.org API reports 0.9.2; the
   public ZIP has the same 68 entries as the GitHub ZIP (SHA256 `a366a216…b15e`) with
   identical file contents.
-- [ ] **Re-import en_CA** on translate.wordpress.org now that 0.9.2 is the stable tag.
+- [x] **Re-import en_CA** on translate.wordpress.org — imported 2026-11-11, Stable and
+  Development both 820/820.
 
 ## 0.9.1 public names and random redirects — released 2026-11-09
 
