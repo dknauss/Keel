@@ -2,13 +2,14 @@
 
 Probes: `docs/review/probes/383-login-timing.md` (P1–P34), committed first by a
 separate tester session (adb2cd0, `Lab-Role: tester`), with the lab changes in
-db7427a. Build: 239749d, 1ca5878, 8643e99. Lab run on 8643e99, 2026-11-29.
+db7427a and a P26 lab-order fix in 3a6a2a4 (cherry-picked as 65f1701). Build: 239749d, 1ca5878, 8643e99. Lab run on 8643e99, 2026-11-29.
 
 - **Implementer:** Claude (Anthropic), builder thread.
 - **Tester:** Claude (Anthropic), separate tester thread, same model family.
-  The tester wrote and pushed the probes without seeing the build. After the
-  push it saw the builder's notes in shared project memory; the probe file was
-  not changed after that (bin/check-lab-probes passes on the branch).
+- **Tester independence:** the tester wrote and pushed the probes (adb2cd0)
+  blind. Afterwards it saw the builder's memory notes, and later the
+  independent review, so its lab re-runs (including P26) are not blind. The
+  probe file was not changed after the push (bin/check-lab-probes passes).
 - **Independent review:** a third session reviewed the first build (239749d).
   Its findings (dormant phpass accounts, fingerprint churn, copy, autoload)
   were fixed in 8643e99 before this run.
@@ -52,7 +53,7 @@ db7427a. Build: 239749d, 1ca5878, 8643e99. Lab run on 8643e99, 2026-11-29.
 | P23 | PASS | all four | Lab lockout message unchanged; same check count for all four inputs |
 | P24 | PASS | ms | One stored hash in `wp_sitemeta`; the same fingerprint checked on main, `site2` and mapped `site3` |
 | P25 | PASS | ms | `netonly`, `spammy`, `pendingone` one check each on `site2`; `pendingone` 79.9 vs R1 81.0 |
-| P26 | DISPUTED | ms | Lab sequence, not the build: the probe saves `site2` off while network policy is on, a save Keel refuses (locked, #378 P4/P26), so after the policy is unset `site2` still resolves on and 1 check is right. Re-run as I1 below |
+| P26 | PASS after a tester lab-order fix (3a6a2a4) | ms | First run on 85d52e7: DISPUTED. The runner saved `site2` off while network policy had it locked, a save Keel refuses (#378 P4/P26), so `site2` still resolved on. The tester's fix saves first, then sets the policy. Re-run on 65f1701: policy on, `site2` own value `no`, resolved `yes`, 1 check; no policy, `site2` resolves `no`, 0 checks; main 1 check. P24, P25, P28 re-run PASS too |
 | P27 | PASS | all four | Deleted dummy: 10 simultaneous U1 leave one row, uniform answers. Damaged to `garbage`: U1 checks a fresh hash with the site's prefix. No PHP message. (Failed on 239749d; fixed in 1ca5878) |
 | P28 | PASS | all four, ms | No stored hash and no `keel%` row after uninstall |
 | P29 | PASS | s71 | Mechanical check passes (failed on 239749d; wording fixed in 1ca5878). Human read below |
@@ -87,7 +88,7 @@ dummy until something the fingerprint covers changes.
 - **P15:** decided in the build rather than left as a report: both the tester
   and the independent reviewer recommended padding dormant accounts, and the
   lab shows it works (79.4 vs 81.0 ms). Say if you'd rather not.
-- **P26:** DISPUTED, lab sequence. I1 shows the policy behaviour is right.
+- **P26:** passes after the tester's lab-order fix, which agrees with I1.
 - **P30/P31 scope:** the build covers every `authenticate` caller. XML-RPC
   and `wp_signon()` forms now match within 2%; with the setting off, XML-RPC
   showed the full 58 ms gap, and its message is already uniform there.
