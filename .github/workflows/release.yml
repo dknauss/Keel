@@ -16,6 +16,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # bin/release-notes.sh lists the pull requests since the previous tag.
+          fetch-depth: 0
 
       # The same gate a pull request passes in ci.yml, step for step. A tag
       # publishes a Release and hands off to the WordPress.org deploy, so this is
@@ -57,12 +60,19 @@ jobs:
           set -e
           PRE=""
           echo "$GITHUB_REF_NAME" | grep -qiE -- '-(dev|alpha|beta|rc)' && PRE="--prerelease"
+          # The release carries its own full changelog, never "see readme.txt":
+          # the readme's Changelog is trimmed for WordPress.org's word limit.
+          bash bin/release-notes.sh "$GITHUB_REF_NAME" > build/release-notes.md
+          (cd build && sha256sum keel.zip > SHA256SUMS)
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" build/keel.zip --clobber
+            # A drafted release: attach both assets and the notes before anyone
+            # publishes it. Once published, an immutable release takes no assets.
+            gh release upload "$GITHUB_REF_NAME" build/keel.zip build/SHA256SUMS --clobber
+            gh release edit "$GITHUB_REF_NAME" --notes-file build/release-notes.md
           else
-            gh release create "$GITHUB_REF_NAME" build/keel.zip \
+            gh release create "$GITHUB_REF_NAME" build/keel.zip build/SHA256SUMS \
               --title "Keel ${GITHUB_REF_NAME#v}" \
-              --generate-notes $PRE
+              --notes-file build/release-notes.md $PRE
           fi
 
       # The rolling `latest` asset is deliberately NOT written here.

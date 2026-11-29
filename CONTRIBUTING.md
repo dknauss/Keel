@@ -349,7 +349,11 @@ commit that does not build:
 2. Open it as a pull request and let CI go green.
 3. Run `bin/counterpart-sweep`. It must report no pending counterparts: deliver each
    port that was promised, or change its line to `not applicable` with the reason.
-4. Merge, and only then push the `v*` tag.
+4. Merge, and only then push the `v*` tag. If you draft the GitHub release first,
+   draft it with `--notes-file` from `bash bin/release-notes.sh X.Y.Z`, never a
+   "see readme.txt" line. `release.yml` writes those notes and attaches `keel.zip`
+   and `SHA256SUMS` either way. The readme's Changelog is trimmed for the
+   wordpress.org word limit, so each release has to carry its own full changelog.
 5. Once the release is live on wordpress.org, bring the Bad Sector post
    [Keel Defaults](https://badsector.blog/keel-defaults/) up to date with it:
    the setting count (body, excerpt and SEO description), the activation table,
