@@ -68,6 +68,15 @@ function keel_defaults_site_health_tests( $tests ) {
 		);
 	}
 
+	// One answer per installation: on a network the updater and its policy are
+	// network-wide, so only the main site reports them.
+	if ( ! is_multisite() || is_main_site() ) {
+		$tests['direct']['keel_defaults_auto_updates'] = array(
+			'label' => __( 'Automatic security releases', 'keel-defaults' ),
+			'test'  => 'keel_defaults_site_health_auto_updates',
+		);
+	}
+
 	return $tests;
 }
 
