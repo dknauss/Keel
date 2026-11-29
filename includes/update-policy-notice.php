@@ -122,6 +122,13 @@ function keel_defaults_update_policy_notice_markup( $settings ) {
 	$translations                      = keel_defaults_config_locked_value( 'auto_update_translations', keel_defaults_get( 'auto_update_translations' ) );
 	$items['auto_update_translations'] = array( __( 'Translations', 'keel-defaults' ), 'yes' === $translations ? __( 'Translation updates install automatically.', 'keel-defaults' ) : __( 'Translation updates do not install automatically.', 'keel-defaults' ) );
 	$list                              = '';
+	// Decorative: the same icons as the admin menu, hidden from assistive technology.
+	$icons = array(
+		'core_update_policy'        => 'dashicons-wordpress',
+		'plugin_auto_update_policy' => 'dashicons-admin-plugins',
+		'theme_auto_update_policy'  => 'dashicons-admin-appearance',
+		'auto_update_translations'  => 'dashicons-translation',
+	);
 	foreach ( $items as $key => $item ) {
 		$label = esc_html( $item[0] );
 		$url   = '';
@@ -147,7 +154,8 @@ function keel_defaults_update_policy_notice_markup( $settings ) {
 		if ( in_array( $key, array( 'plugin_auto_update_policy', 'theme_auto_update_policy' ), true ) ) {
 			$counts = keel_defaults_extension_update_counts_markup( 'plugin_auto_update_policy' === $key ? 'plugin' : 'theme' );
 		}
-		$list .= '<li><strong>' . $label . ':</strong> ' . ( $html ? $text : esc_html( $text ) ) . ( '' !== $counts ? ' ' . $counts : '' ) . '</li>';
+		$icon  = isset( $icons[ $key ] ) ? '<span class="dashicons ' . $icons[ $key ] . '" aria-hidden="true"></span>' : '';
+		$list .= '<li>' . $icon . '<strong>' . $label . ':</strong> ' . ( $html ? $text : esc_html( $text ) ) . ( '' !== $counts ? ' ' . $counts : '' ) . '</li>';
 	}
 	$diagnostics = current_user_can( 'view_site_health_checks' ) && ( ! is_multisite() || current_user_can( 'manage_network_options' ) )
 		? ' <a href="' . esc_url( admin_url( 'site-health.php?keel-update-diagnostics=1' ) ) . '">' . esc_html__( 'View update diagnostics', 'keel-defaults' ) . '</a>' : '';
