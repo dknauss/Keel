@@ -19,7 +19,7 @@ from http.cookies import SimpleCookie
 
 LAB = os.environ.get('KEEL_LA_LAB', '/tmp/keel-login-answers-lab')
 KEEL = os.environ.get('KEEL_LA_KEEL', os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')))
-PORT = {'s71': 8871, 's64': 8864, 'ms': 8872, 'sq': 8873}
+PORT = {'s71': 8871, 's64': 8864, 'ms': 8872, 'sq': 8873, 'sq64': 8874, 'up': 8875}
 WPCLI = [os.environ.get('KEEL_LA_WPCLI', 'wp'), '--allow-root']
 PW = open(f'{LAB}/state/.pw').read().strip()
 os.makedirs(f'{LAB}/results', exist_ok=True)
