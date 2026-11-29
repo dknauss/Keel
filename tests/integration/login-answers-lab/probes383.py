@@ -599,15 +599,23 @@ def phase_multisite(site='ms'):
     record('P25', 'ms', graded(set(p25.values()) == {1} and close(t['stats'], 'pendingone', 'R1')), dict(t, checks=p25))
 
     # P26: the network policy decides.
-    print(network(site, 'yes'))
+    # Site2's own choice is saved before the policy locks it: a save while locked doesn't take, by design.
+    stored_s2 = lambda: wp(site, 'eval', 'echo ( get_option( KEEL_DEFAULTS_OPTION ) ?: array() )["uniform_login_answers"] ?? "(absent)";', url=s2)
+    resolved = lambda url=None: wp(site, 'eval', 'echo keel_defaults_get( "uniform_login_answers" );', url=url)
     setting(site, 'no', url=s2)
-    pol_on = len(checks(site, attempt(site, U1, path='/site2/wp-login.php')['rid']))
-    network(site, 'unset')
     setting(site, 'yes')
-    no_pol_site2 = len(checks(site, attempt(site, U1, path='/site2/wp-login.php')['rid']))
-    no_pol_main = len(checks(site, attempt(site, U1)['rid']))
-    ok26 = pol_on == 1 and no_pol_site2 == 0 and no_pol_main == 1
-    record('P26', 'ms', 'PASS' if ok26 else 'FAIL', {'policy_on_site2_off': pol_on, 'no_policy_site2_off': no_pol_site2, 'no_policy_main_on': no_pol_main})
+    print(network(site, 'yes'))
+    ev = {'site2_own_value_under_policy': stored_s2(), 'site2_resolved_under_policy': resolved(s2)}
+    ev['policy_on_site2_off'] = len(checks(site, attempt(site, U1, path='/site2/wp-login.php')['rid']))
+    network(site, 'unset')
+    ev['site2_own_value_no_policy'] = stored_s2()
+    ev['site2_resolved_no_policy'] = resolved(s2)
+    ev['main_resolved_no_policy'] = resolved()
+    ev['no_policy_site2_off'] = len(checks(site, attempt(site, U1, path='/site2/wp-login.php')['rid']))
+    ev['no_policy_main_on'] = len(checks(site, attempt(site, U1)['rid']))
+    ok26 = ev['site2_own_value_under_policy'] != 'yes' and ev['site2_resolved_under_policy'] == 'yes' and ev['policy_on_site2_off'] == 1 \
+        and ev['site2_resolved_no_policy'] == 'no' and ev['main_resolved_no_policy'] == 'yes' and ev['no_policy_site2_off'] == 0 and ev['no_policy_main_on'] == 1
+    record('P26', 'ms', 'PASS' if ok26 else 'FAIL', ev)
     setting(site, 'yes', url=s2)
 
     # P28 network: uninstall leaves no stored hash and no Keel rows anywhere.
