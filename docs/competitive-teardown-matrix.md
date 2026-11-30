@@ -452,6 +452,23 @@ Item 1 is on the roadmap as an open question. The raw output below is from
    listed below for the same hooks are the place to look" and no longer claims
    nothing can be named. The Dashboard notice follows the same rule.
 
+### Vendor follow-up, 2026-11-30
+
+Each vendor got its findings on 2026-10-27, before the blog post went up. This is
+where each finding stands five weeks later, checked against the WordPress.org
+changelog of the current release (read through the plugin API on 2026-11-30). No
+newer release has been re-tested, so a fix that a changelog doesn't mention would
+not show up here.
+
+| Finding | Vendor response | Current release | Status |
+|---|---|---|---|
+| A. Sucuri's "Disable XML-RPC" leaves pingbacks working | No reply | 2.8.1 (2026-10-14), unchanged | Open. A misleading message, not a vulnerability: pingbacks are core behaviour that `xmlrpc_enabled` was never meant to control. |
+| D. Disable Comments reports "Everywhere" while a later `comments_open` filter reopens comments | WPDeveloper confirmed all three points on 2026-10-28 and described a late guard, plus a Site Health check that compares `comments_open()` with the settings | 2.9.2 (2026-11-19): "Improved: WPML compatibility" and "Minor bug fixes and improvements" | Fix planned, not in any changelog. Not a vulnerability: it needs another plugin to reopen comments. |
+| B. AIOS returns the author record for `/wp/v2/posts?_embed=author` with REST user protection on | TeamUpdraft confirmed it on 2026-10-28 and offered a patch "in a couple of days". The support ticket closed itself on 2026-11-06. | 5.5.1 (2026-10-30), with no mention of it | Open. A bypass of an advertised protection, low severity because WordPress doesn't treat usernames as private. Next: ask TeamUpdraft for a release date, and if no fix ships by mid-December, report it to their security contact. |
+| B, C. Really Simple Security: lost-password answers differ for real and unknown accounts; the oEmbed author URL stays; blocked author queries return HTTP 500 | Passed to its developers as three hardening items | 9.8.5 (2026-11-24): stricter REST API checks, and user roles no longer exposed through the REST API | None of the three items is in the changelog. Hardening gaps, not vulnerabilities. |
+| B. Wordfence keeps public display names in feeds | Deliberate: "We don't consider this a leak, since the display name is intended to be public." Open to an option to hide display names and to warning users whose display name matches their username. | 9.1.1 (2026-11-10) | Design choice. Nothing promised. |
+| B. Stop User Enumeration keeps display names in feeds and oEmbed, and removes the oEmbed `author_url` | Deliberate. Would consider adding a warning about matching names. | 1.7.10 (2026-10-23), unchanged | Design choice. Nothing promised. |
+
 ### Raw output for this pass
 
 Produced by the committed harnesses on the 7.1.3 lab, 2026-10-24. Stock is the
