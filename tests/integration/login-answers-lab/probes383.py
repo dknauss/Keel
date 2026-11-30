@@ -12,6 +12,7 @@ Usage (through run.sh, which starts MariaDB and php -S):
   run.sh s71  -- 383 scope s71           P30, P31
   run.sh s71  -- 383 php s71             P34 (reads every site's debug log)
   run.sh s71  -- 383 email s71           I2: a login that is an email address (implementer probe, review SF3)
+  run.sh s71  -- 383 oldemail s71        docs/review/probes/383-login-timing-old-email.md (KEEL_LA_OPCACHE=1)
 Writes $KEEL_LA_LAB/results/383-<phase>-<site>.json. Only counts, statement types, timings and hash
 prefixes or 8-character fingerprints are recorded: no password, full hash or mail body.
 """
@@ -727,6 +728,138 @@ def phase_email(site):
     record('I2', cell, graded(ok), ev)
 
 
+MOVED, NEW = 'old@example.test', 'new@example.test'
+M, E, LG = (MOVED, 'x-wrong'), (ELLA, 'x-wrong'), ('legacy', 'x-wrong')
+SEVEN = dict(FOUR, E=E, L=LG, M=M)
+
+
+def ensure_old_email_fixture(site):
+    """moved (login old@example.test, email now new@example.test) and legacy (a dormant phpass hash), if missing."""
+    wp(site, 'eval', r"""
+$pw = trim( file_get_contents( getenv( 'KEEL_LA_STATE' ) . '/.pw' ) );
+global $wpdb;
+if ( ! get_user_by( 'login', 'old@example.test' ) ) {
+	$id = wp_insert_user( array( 'user_login' => 'old@example.test', 'user_email' => 'old@example.test', 'user_pass' => $pw, 'role' => 'author' ) );
+	$wpdb->update( $wpdb->users, array( 'user_email' => 'new@example.test' ), array( 'ID' => $id ) );
+	clean_user_cache( $id );
+}
+if ( ! get_user_by( 'login', 'legacy' ) ) {
+	wp_insert_user( array( 'user_login' => 'legacy', 'user_email' => 'legacy@example.test', 'user_pass' => $pw, 'role' => 'subscriber' ) );
+}
+$u = get_user_by( 'login', 'legacy' );
+if ( 0 !== strpos( $u->user_pass, '$P$' ) ) {
+	require_once ABSPATH . WPINC . '/class-phpass.php';
+	$wpdb->update( $wpdb->users, array( 'user_pass' => ( new PasswordHash( 8, true ) )->HashPassword( $pw ) ), array( 'ID' => $u->ID ) );
+	clean_user_cache( $u );
+}
+""")
+    wp(site, 'user', 'create', ELLA, ELLA, '--role=author', f'--user_pass={PW}', check=False)
+
+
+def multi(site, pairs):
+    """Several wp_authenticate() calls in one request (lab-mu.php lab_multi); a list of {code, checks}."""
+    return json.loads(req(site, 'POST', '/', {'lab_multi': '1', 'log[]': [p[0] for p in pairs], 'pwd[]': [p[1] for p in pairs]})['body'])
+
+
+def phase_oldemail(site):
+    """docs/review/probes/383-login-timing-old-email.md: a login that is an email address the account no longer holds."""
+    cell = site
+    debug_on(site)
+    all_off(site)
+    keel(site, True)
+    setting(site, 'yes')
+    ensure_old_email_fixture(site)
+    lines0 = len(keel_lines(site))
+    graded = graded_for(site)
+    cnt = lambda p: len(checks(site, attempt(site, p)['rid']))
+
+    # P1: the fixture.
+    fx = json.loads(wp(site, 'eval', 'echo wp_json_encode( array( "by_login" => ( $u = get_user_by( "login", "old@example.test" ) ) ? $u->user_email : null, '
+                                     '"old_as_email" => (bool) get_user_by( "email", "old@example.test" ), '
+                                     '"new_as_email" => ( $n = get_user_by( "email", "new@example.test" ) ) ? $n->user_login : null ) );'))
+    fx['legacy_prefix'] = user_prefix(site, 'legacy')
+    p1 = fx == {'by_login': NEW, 'old_as_email': False, 'new_as_email': MOVED, 'legacy_prefix': '$P$B'}
+    record('P1', cell, 'PASS' if p1 else 'FAIL', fx)
+    prime(site, (U1, U2))
+
+    # P2: M does one check, as U2 does, at the same prefix.
+    seen = {k: [checks(site, attempt(site, SEVEN[k])['rid']) for _ in range(3)] for k in ('M', 'U2')}
+    counts = {k: [len(x) for x in v] for k, v in seen.items()}
+    prefixes = {k: sorted({c['prefix'] for x in v for c in x}) for k, v in seen.items()}
+    p2 = counts == {'M': [1, 1, 1], 'U2': [1, 1, 1]} and prefixes['M'] == prefixes['U2']
+    record('P2', cell, 'PASS' if p2 else 'FAIL', {'checks_per_request': counts, 'prefixes': prefixes,
+                                                 'user_id_passed': {k: [[c['user'] not in ('', '0') for c in x] for x in v] for k, v in seen.items()}})
+
+    # P3: setting off and Keel inactive: core's own count.
+    setting(site, 'no')
+    off = {'M': cnt(M), 'U2': cnt(U2)}
+    keel(site, False)
+    inactive = {'M': cnt(M), 'U2': cnt(U2)}
+    # P7 (core side): wp_signon() code with Keel inactive.
+    code_inactive = signon(site, *M)['body'].split(':')[:2]
+    keel(site, True)
+    setting(site, 'yes')
+    record('P3', cell, 'PASS' if off == inactive == {'M': 1, 'U2': 0} else 'FAIL', {'setting_off': off, 'keel_inactive': inactive})
+
+    # P5: the same answer as an unknown email.
+    rm, ru = attempt(site, M), attempt(site, U2)
+    record('P5', cell, 'PASS' if same(shaped(rm, MOVED), shaped(ru, U2[0])) else 'FAIL',
+           {'M': {'status': rm['status'], 'error': login_error(rm['body'])}, 'U2': {'status': ru['status'], 'error': login_error(ru['body'])},
+            'first_diff': L.first_diff(shaped(rm, MOVED), shaped(ru, U2[0]))})
+
+    # P6: wp_login_failed once with what was typed.
+    hook = [x['username'] for x in logged(site, 'login-failed.log', attempt(site, M)['rid'])]
+    record('P6', cell, 'PASS' if hook == [MOVED] else 'FAIL', {'wp_login_failed': hook})
+
+    # P7: wp_signon() code, Keel on vs inactive (main's code is in the main baseline record).
+    code_on = signon(site, *M)['body'].split(':')[:2]
+    record('P7', cell, 'PASS' if code_on == code_inactive else 'FAIL', {'keel_on': code_on, 'keel_inactive': code_inactive})
+
+    # P8: the right password signs in with both addresses.
+    p8 = {}
+    for who in (MOVED, NEW):
+        r = login(site, who, PW)
+        p8[who] = {'wp_login': {'status': r['status'], 'logged_in': any(n.startswith('wordpress_logged_in') for n in r['cookie_names'])},
+                   'wp_signon': signon(site, who, PW)['body'][:2]}
+    record('P8', cell, 'PASS' if all(v == {'wp_login': {'status': 302, 'logged_in': True}, 'wp_signon': 'OK'} for v in p8.values()) else 'FAIL', p8)
+
+    # P9: the other cases' hash work.
+    c9 = {k: [len(checks(site, attempt(site, SEVEN[k])['rid'])) for _ in range(3)] for k in ('U1', 'U2', 'R1', 'R2', 'E')}
+    lg = checks(site, attempt(site, LG)['rid'])
+    site_prefix = fresh_prefix(site)
+    lg_ev = [(c['prefix'], c['user'] not in ('', '0')) for c in lg]
+    p9 = all(v == [1, 1, 1] for v in c9.values()) and sorted(lg_ev) == sorted([('$P$B', True), (site_prefix, False)])
+    record('P9', cell, 'PASS' if p9 else 'FAIL', {'checks': c9, 'legacy_checks': lg_ev, 'site_prefix': site_prefix})
+
+    # P11: two sign-ins in one request.
+    seqs = {'a': (M, U1), 'b': (M, U2), 'c': (R1, U1), 'd': (U1, M), 'e': (M, M)}
+    alone = {'M': 'invalid_email', 'U1': 'invalid_username', 'U2': 'invalid_email', 'R1': 'incorrect_password'}
+    name = {v: k for k, v in SEVEN.items()}
+    p11 = {k: multi(site, v) for k, v in seqs.items()}
+    ok11 = all(len(c['checks']) == 1 for v in p11.values() for c in v) \
+        and all(not p11[k][1]['checks'][0]['user'] for k in ('a', 'b', 'c') if len(p11[k][1]['checks']) == 1) \
+        and all(p11[k][i]['code'] == alone[name[seqs[k][i]]] for k in seqs for i in (0, 1))
+    record('P11', cell, 'PASS' if ok11 else 'FAIL', {k: [dict(c, input=name[seqs[k][i]]) for i, c in enumerate(v)] for k, v in p11.items()})
+
+    # P4 / P10: one interleaved timing test over all seven inputs.
+    prime(site, (U1, U2))
+    t = timed(login_inputs(site, SEVEN), rounds=100)
+    st = t['stats']
+    pairs = {'U2_vs_M': close(st, 'M', 'U2'), 'U1_vs_R1': close(st, 'U1', 'R1'), 'U2_vs_R2': close(st, 'U2', 'R2'),
+             'U2_vs_E': close(st, 'U2', 'E'), 'U1_vs_L': close(st, 'U1', 'L')}
+    record('P4', cell, graded(pairs['U2_vs_M']), {'U2': st['U2'], 'M': st['M'], 'M_over_U2': round(st['M']['median'] / st['U2']['median'], 2), 'seed': t['seed']})
+    record('P10', cell, graded(all(pairs.values())), dict(t, pairs=pairs, server=ini(site)))
+
+    # P12: Keel's PHP messages during this phase.
+    msgs = keel_lines(site)[lines0:]
+    record('P12', cell, 'PASS' if not msgs else 'FAIL', {'keel_php_messages': msgs[:10]})
+
+
+def graded_for(site):
+    opc = bool(ini(site).get('opcache_running'))
+    return (lambda ok: 'PASS' if ok else 'FAIL') if opc else (lambda ok: 'REPORT (opcache off)')
+
+
 def phase_php(site):
     """P34: every Keel line in every lab site's debug log."""
     out = {}
@@ -743,7 +876,7 @@ if __name__ == '__main__':
     arg = sys.argv[2] if len(sys.argv) > 2 else 'ms'
     try:
         {'checks': phase_checks, 'timing': phase_timing, 'hashing': phase_hashing, 'upgrade': phase_upgrade,
-         'multisite': phase_multisite, 'scope': phase_scope, 'php': phase_php, 'copy': phase_copy, 'email': phase_email}[phase](arg)
+         'multisite': phase_multisite, 'scope': phase_scope, 'php': phase_php, 'copy': phase_copy, 'email': phase_email, 'oldemail': phase_oldemail}[phase](arg)
     finally:
         json.dump(L.R, open(f'{LAB}/results/383-{phase}-{arg}.json', 'w'), indent=1)
     failed = sorted(f'{pid} [{cell}]' for pid, cells in L.R.items() for cell, v in cells.items() if v['result'].startswith('FAIL'))

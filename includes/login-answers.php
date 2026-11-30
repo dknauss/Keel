@@ -371,6 +371,16 @@ function keel_defaults_login_dummy_hash() {
  * answers those before hashing, for real and unknown accounts alike), and every
  * error another plugin returned.
  *
+ * Nor does a real account whose check already failed in this sign-in. A login
+ * that is an email address no account holds as its email (someone signed up as
+ * old@example.test and later changed their email) is found by login, fails its
+ * check, and is then looked up by email, which finds nothing and replaces the
+ * error with `invalid_email`. That account has already paid; a dummy check on
+ * top would make it take twice as long as an unknown account.
+ *
+ * The first failed sign-in after the way of hashing changes also makes and
+ * stores the dummy, once (see keel_defaults_login_dummy_hash()).
+ *
  * @param WP_User|WP_Error|null $user     What authentication has decided so far.
  * @param string                $username Submitted username or email. Unused.
  * @param string|mixed          $password Submitted password.
@@ -384,6 +394,10 @@ function keel_defaults_login_dummy_check( $user, $username = '', $password = '' 
 	}
 
 	if ( ! in_array( $user->get_error_code(), array( 'invalid_username', 'invalid_email' ), true ) ) {
+		return $user;
+	}
+
+	if ( array() !== keel_defaults_login_failed_users() ) {
 		return $user;
 	}
 
@@ -569,7 +583,9 @@ function keel_defaults_login_dummy_floor( $check, $password = '', $hash = '', $u
  * Hooked to `wp_authenticate_user`, which both of core's callbacks apply just
  * before they check the password. When this sign-in has already failed a check
  * for this account, it answers with the same `incorrect_password` error code
- * straight away, and Keel's one message.
+ * straight away, and Keel's one message. On a `wp_signon()` form
+ * (WooCommerce's, say), that message replaces core's "The password you entered
+ * for the email address … is incorrect", which would have named the address.
  *
  * @param WP_User|WP_Error $user     The account found, or an error.
  * @param string           $password Unused.

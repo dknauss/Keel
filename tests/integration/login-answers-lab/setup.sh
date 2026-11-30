@@ -124,6 +124,28 @@ if ( keel_lab_flag( 'pluggable' ) && ! function_exists( 'wp_hash_password' ) ) {
 	}
 }
 
+// #383 old-email follow-up: several sign-ins in one request. POST lab_multi=1 with log[] and pwd[]; answers, per
+// wp_authenticate() call, its error code (or OK) and the checks that ran during it (user ID passed or not, prefix).
+add_action( 'init', function () {
+	if ( ! isset( $_POST['lab_multi'] ) ) { return; }
+	$GLOBALS['keel_lab_multi'] = array();
+	add_filter( 'check_password', function ( $check, $password, $hash, $user_id = '' ) {
+		$GLOBALS['keel_lab_multi'][] = array( 'user' => '' !== (string) $user_id && '0' !== (string) $user_id, 'prefix' => keel_lab_hash_prefix( $hash ) );
+		return $check;
+	}, PHP_INT_MAX - 1, 4 );
+	$out  = array();
+	$logs = (array) wp_unslash( $_POST['log'] );
+	$pwds = (array) wp_unslash( $_POST['pwd'] );
+	foreach ( $logs as $i => $log ) {
+		$GLOBALS['keel_lab_multi'] = array();
+		$r     = wp_authenticate( (string) $log, (string) $pwds[ $i ] );
+		$out[] = array( 'code' => is_wp_error( $r ) ? $r->get_error_code() : 'OK', 'checks' => $GLOBALS['keel_lab_multi'] );
+	}
+	status_header( 200 );
+	echo wp_json_encode( $out );
+	exit;
+} );
+
 // The server's own settings, so a timing run can say whether opcache was really on.
 add_action( 'init', function () {
 	if ( isset( $_GET['lab_ini'] ) ) {
@@ -292,6 +314,9 @@ PHP
   $WP user create eddy eddy@example.test --role=editor --user_pass=$PW --path=$d >/dev/null
   # #383 I2: a login that is itself an email address (core looks it up as a login, then as an email).
   $WP user create ella@example.test ella@example.test --role=author --user_pass=$PW --path=$d >/dev/null
+  # #383 old-email follow-up: a login that is an email address the account no longer holds (signed up as
+  # old@example.test, email changed to new@example.test). Inserted directly: multisite refuses such a login.
+  LAB_PW=$PW $WP eval '$id = wp_insert_user( array( "user_login" => "old@example.test", "user_email" => "old@example.test", "user_pass" => getenv( "LAB_PW" ), "role" => "author" ) ); global $wpdb; $wpdb->update( $wpdb->users, array( "user_email" => "new@example.test" ), array( "ID" => $id ) ); clean_user_cache( $id );' --path=$d >/dev/null
   if [ $ms = 1 ]; then
     $WP site create --slug=site2 --title="Lab site2" --email=admin@example.test --path=$d --url=http://$s.test >/dev/null
     S2=http://$s.test/site2/

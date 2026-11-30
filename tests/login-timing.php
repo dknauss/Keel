@@ -354,6 +354,20 @@ keel_lt_assert( 'x' === keel_defaults_login_failed_reset( 'x' ), 'The reset pass
 $fresh = keel_defaults_login_skip_repeat_check( $riley, 'guess' );
 keel_lt_assert( $riley === $fresh, 'A new sign-in starts clean.' );
 
+// A login that is an old email address: found by login, its check fails, then
+// core's email lookup finds nobody and returns invalid_email. It has paid already.
+keel_defaults_login_failed_reset( null );
+keel_defaults_login_dummy_floor( false, 'guess', $bcrypt10, 11 );
+keel_lt_reset_calls();
+$moved     = new WP_Error( 'invalid_email', 'core message' );
+$moved_out = keel_defaults_login_dummy_check( $moved, 'old@example.test', 'guess' );
+keel_lt_assert( $moved === $moved_out, 'A login that is an old email address keeps core\'s error.' );
+keel_lt_assert( 0 === count( $GLOBALS['keel_lt_calls']['check'] ), 'A real account whose check already failed in this sign-in pays no dummy check on top.' );
+keel_defaults_login_failed_reset( null );
+keel_lt_reset_calls();
+keel_defaults_login_dummy_check( new WP_Error( 'invalid_username', 'x' ), 'nobody', 'guess' );
+keel_lt_assert( 1 === count( $GLOBALS['keel_lt_calls']['check'] ), 'The next sign-in in the same request starts clean: an unknown account pays its dummy check.' );
+
 $GLOBALS['keel_lt_doing'] = false;
 keel_defaults_login_dummy_floor( false, 'guess', $bcrypt10, 9 );
 $outside = keel_defaults_login_skip_repeat_check( $riley, 'guess' );
