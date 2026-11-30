@@ -15,8 +15,8 @@ WordPress reported 7.1.3, PHP was requested as 8.3.
 
 The probe extracts both exact hosted URLs from the root README at runtime:
 
-- Rolling: `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dknauss/Keel/main/playground/blueprint-hosted.json`
-- Stable: `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dknauss/Keel/main/playground/blueprint-stable.json`
+- Rolling: `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Keel/main/playground/blueprint-hosted.json`
+- Stable: `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Keel/main/playground/blueprint-stable.json`
 
 Four rolling, two stable, and one minimal no-Keel fresh-context starts rendered
 their expected WordPress admin pages without a Retry screen. All captured
@@ -53,7 +53,7 @@ not proposed delay values.
   it does not reproduce the user's refresh-dependent recovery.
 
 No old upstream issue was used as evidence of a current defect. The exact live
-[remote blueprint](https://raw.githubusercontent.com/dknauss/Keel/main/playground/blueprint-hosted.json)
+[remote blueprint](https://raw.githubusercontent.com/newlocalmedia/Keel/main/playground/blueprint-hosted.json)
 was also read independently. No production WordPress operations were performed.
 
 ## Running the diagnostic again

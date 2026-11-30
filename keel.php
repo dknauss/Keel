@@ -1,12 +1,13 @@
 <?php
 /**
  * Plugin Name:       Keel Defaults
- * Plugin URI:        https://github.com/dknauss/keel
+ * Plugin URI:        https://github.com/newlocalmedia/Keel
  * Description:       47 sane WordPress defaults, a warning when your core version is vulnerable, and the option to install the same-branch secure fix.
  * Version:           0.10.0
  * Requires at least: 6.4
  * Requires PHP:      8.1
- * Author:            Dan Knauss
+ * Author:            New Local Media
+ * Author URI:        https://newlocalmedia.com/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       keel-defaults

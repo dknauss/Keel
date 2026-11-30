@@ -18,9 +18,9 @@ GPL-2.0-or-later.
 ## 0.6.3 completion record
 
 **The offer is on the Updates screen.** U1 and U2 shipped in
-[#168](https://github.com/dknauss/Keel/pull/168) and U3 in
-[#169](https://github.com/dknauss/Keel/pull/169), with the copy pass in
-[#170](https://github.com/dknauss/Keel/pull/170); released as 0.6.3 on 2026-09-04.
+[#168](https://github.com/newlocalmedia/Keel/pull/168) and U3 in
+[#169](https://github.com/newlocalmedia/Keel/pull/169), with the copy pass in
+[#170](https://github.com/newlocalmedia/Keel/pull/170); released as 0.6.3 on 2026-09-04.
 
 The premise was confirmed against the live API rather than only read in core. A 6.9.6
 site asking WordPress.org gets five offers including `6.9.7 response=autoupdate`, and
@@ -41,7 +41,7 @@ of its own, so rendering inside core's own table was never available.
 Updates screen returned to Site Health, and usually reported nothing when it got
 there: a successful install leaves the site secure, so the panel carrying the result
 correctly stops rendering — meaning the better the outcome, the more certain the
-silence. [#171](https://github.com/dknauss/Keel/pull/171) made the request carry the
+silence. [#171](https://github.com/newlocalmedia/Keel/pull/171) made the request carry the
 screen it came from, as a key into a fixed map rather than anything the form supplies,
 and rendered the result outside the offer. AX had inherited both halves and was fixed
 alongside it.
@@ -151,7 +151,7 @@ hook names and multisite storage scopes. Those fixes are merged, not released.
 
 ## Release completion — 2026-10-15
 
-0.6.9 is published on [GitHub](https://github.com/dknauss/Keel/releases/tag/v0.6.9)
+0.6.9 is published on [GitHub](https://github.com/newlocalmedia/Keel/releases/tag/v0.6.9)
 and [WordPress.org](https://wordpress.org/plugins/keel-defaults/).
 #274 merged as `08ce568` after green candidate CI, all six live installer rows
 and a clear counterpart sweep. The tagged release/deploy workflow succeeded;
@@ -169,7 +169,7 @@ reporting (42 settings at release). The
 subsequent 0.7.0 scope decision, accessibility work and release preparation are
 recorded below. Continue field observation separately.
 
-The only open GitHub issue at this review, [#265](https://github.com/dknauss/Keel/issues/265),
+The only open GitHub issue at this review, [#265](https://github.com/newlocalmedia/Keel/issues/265),
 requests optional list-table compaction. Its affected helper code predates 0.6.9;
 no reported release regression is established. Keep it as a later UX increment.
 
@@ -369,14 +369,14 @@ sweep all passed by 2026-10-27; tagging and publication remain. See the [release
   cache slots, with cached verdicts ahead of throttling and explicit unknown on denial.
   See the [bounded HIBP design](docs/superpowers/specs/2026-10-23-hibp-budget-design.md).
 - [x] **Implement and verify the bounded HIBP lookup budget** — implemented in
-  [#316](https://github.com/dknauss/Keel/pull/316), merged as `e6de5ca`; unreleased.
+  [#316](https://github.com/newlocalmedia/Keel/pull/316), merged as `e6de5ca`; unreleased.
   Fixed database authority, two fenced leases, 64 cache slots, sampled shared
   diagnostics and paged uninstall preserve the 44-setting schema. SQLite labs
   and all four MySQL/MariaDB × WordPress floor/current cells pass, including
   process/connection loss, Redis, two networks, site-only activation and cleanup.
   See the [verification record](docs/review/bounded-hibp-budget-2026-10-23.md).
   AX counterpart is merged as commit `f628cb8d668c581beb43cffa26620783f384657a`;
-  [#315](https://github.com/dknauss/Keel/issues/315) is closed.
+  [#315](https://github.com/newlocalmedia/Keel/issues/315) is closed.
   #313 and #314 remain merged and unreleased. No version bump or release.
 
 ## Next — try core Feature Notifications 0.3.0 (around 2026-12-01)
@@ -391,7 +391,7 @@ sweep all passed by 2026-10-27; tagging and publication remain. See the [release
   whether a plugin can emit to it, resolve an item in code, target a capability rather
   than the users who exist at send time, and reach the network admin, and whether its
   email channel respects `pre_wp_mail` suppression. Findings feed the notice helper in
-  [#387](https://github.com/dknauss/Keel/issues/387) and design feedback on
+  [#387](https://github.com/newlocalmedia/Keel/issues/387) and design feedback on
   [wp-feature-notifications#655](https://github.com/WordPress/wp-feature-notifications/issues/655).
   No Keel code depends on it until it merges into core.
 
@@ -469,9 +469,9 @@ sweep all passed by 2026-10-27; tagging and publication remain. See the [release
   it: reading the hook array changes nothing and asks nobody.
 
 - [x] **Complete the bounded breach-lookup budget verification** — implemented and
-  verified in [#316](https://github.com/dknauss/Keel/pull/316); unreleased.
+  verified in [#316](https://github.com/newlocalmedia/Keel/pull/316); unreleased.
   See the active item and verification record above. The AX counterpart is merged as commit `f628cb8`;
-  [#315](https://github.com/dknauss/Keel/issues/315) is closed. No version bump, tag or release.
+  [#315](https://github.com/newlocalmedia/Keel/issues/315) is closed. No version bump, tag or release.
 
 - [x] **Report what this site normally sends to WordPress.org** — merged in #300 (`3a19720`); unreleased.
   Core’s update requests include site identity, environment categories and installed
@@ -568,7 +568,7 @@ sweep all passed by 2026-10-27; tagging and publication remain. See the [release
 
 - [x] **Question: should Keel stop the login and lost-password forms from
   confirming which accounts exist?** Decided 2026-11-14 in
-  [#378](https://github.com/dknauss/Keel/issues/378): one setting, Login Answers,
+  [#378](https://github.com/newlocalmedia/Keel/issues/378): one setting, Login Answers,
   on by default, covering both forms; hiding the login URL and attempt limiting
   stay out of scope. Implemented on the #378 pull request; unreleased. Raised 2026-10-24 by the
   [competitor re-measurement](docs/competitive-teardown-matrix.md), which found
@@ -597,7 +597,7 @@ sweep all passed by 2026-10-27; tagging and publication remain. See the [release
   setting covers and what it does not.
 
 - [x] **Flag accounts whose public name or slug exposes an email-address
-  username** ([#355](https://github.com/dknauss/Keel/issues/355)). Raised
+  username** ([#355](https://github.com/newlocalmedia/Keel/issues/355)). Raised
   2026-10-30; policy decided 2026-11-02; shipped in 0.9.1 (2026-11-09) and the
   issue closed. Upstream fix tracked in
   [Core Trac #66446](https://core.trac.wordpress.org/ticket/66446). When `user_login` is an
@@ -668,18 +668,18 @@ versions landed before the first push and what went up was 0.5.9.
 
 **Security patch status and the deliberate same-line installer shipped in 0.6.0**,
 over a series of pull requests rather than the one this section expected.
-[#134](https://github.com/dknauss/Keel/pull/134) added the Site
+[#134](https://github.com/newlocalmedia/Keel/pull/134) added the Site
 Health test reporting whether the installed core version is currently flagged
 insecure — a question core never asks and no admin screen answers.
-[#135](https://github.com/dknauss/Keel/pull/135) replaced Keel's own reconstruction
+[#135](https://github.com/newlocalmedia/Keel/pull/135) replaced Keel's own reconstruction
 of the updater's state with core's answers to the same questions.
-[#136](https://github.com/dknauss/Keel/pull/136) added the ladder of releases
+[#136](https://github.com/newlocalmedia/Keel/pull/136) added the ladder of releases
 WordPress.org is actually offering, and which one core would take.
-[#137](https://github.com/dknauss/Keel/pull/137) made the route depend on what the
+[#137](https://github.com/newlocalmedia/Keel/pull/137) made the route depend on what the
 Updates screen actually shows instead of assuming it can deliver the patch.
-[#139](https://github.com/dknauss/Keel/pull/139) gave updater blockers stable codes,
-and [#141](https://github.com/dknauss/Keel/pull/141) added the deliberate installer
-specified in [#138](https://github.com/dknauss/Keel/issues/138). The later release
+[#139](https://github.com/newlocalmedia/Keel/pull/139) gave updater blockers stable codes,
+and [#141](https://github.com/newlocalmedia/Keel/pull/141) added the deliberate installer
+specified in [#138](https://github.com/newlocalmedia/Keel/issues/138). The later release
 passes added the live rollback/forward matrix, compatibility fixes, screenshots and
 copy corrections that made the feature releasable.
 
@@ -1483,7 +1483,7 @@ the exact policy and currently sends the user to `wp-config.php` to get it. The
 author-feed fix adds no setting. The two rejected items would trade away useful
 core behaviour or hide ordinary admin UI for a preference.
 
-- [~] **Disable embeds — not taken** ([#100](https://github.com/dknauss/Keel/issues/100)). The proposal joined two different surfaces.
+- [~] **Disable embeds — not taken** ([#100](https://github.com/newlocalmedia/Keel/issues/100)). The proposal joined two different surfaces.
       `wp-embed.js` is conditionally enqueued on a page that contains another
       WordPress site's post embed, but the discovery links advertise this site's
       posts to other consumers. Removing both is not a front-end payload default;
@@ -1494,7 +1494,7 @@ core behaviour or hide ordinary admin UI for a preference.
       WordPress post embed and would make the ones that have one less robust.
       That is too small and too conditional a gain to justify another switch.
 
-- [x] **Return 404 for author feeds with author archives** ([#101](https://github.com/dknauss/Keel/issues/101)). Done 2026-08-23. Do not add a broad feed switch.
+- [x] **Return 404 for author feeds with author archives** ([#101](https://github.com/newlocalmedia/Keel/issues/101)). Done 2026-08-23. Do not add a broad feed switch.
       The main feed is a public publishing surface readers deliberately subscribe
       to, and per-post-type feeds are equally capable of being intentional. An
       author feed is different: it is the feed form of an archive Keel already
@@ -1508,7 +1508,7 @@ core behaviour or hide ordinary admin UI for a preference.
       archive keeps its existing home-page redirect. Global and post-type feeds
       remain untouched, and a real-query integration probe guards the two flags.
 
-- [x] **Revisions control — accepted as the one new setting** ([#102](https://github.com/dknauss/Keel/issues/102)). Done 2026-08-23. `readme.txt` recommends `WP_POST_REVISIONS` in
+- [x] **Revisions control — accepted as the one new setting** ([#102](https://github.com/newlocalmedia/Keel/issues/102)). Done 2026-08-23. `readme.txt` recommends `WP_POST_REVISIONS` in
       `wp-config.php` and offers no switch, which is the only place in the plugin
       that tells somebody to go and edit a file to get a default Keel is otherwise
       happy to set. Held by Admin and Site Enhancements and Disabler.
@@ -1521,7 +1521,7 @@ core behaviour or hide ordinary admin UI for a preference.
       an explicit `true` is indistinguishable from that default and cannot be
       presented as a detectable operator lock.
 
-- [~] **Disable dashboard widgets — not taken** ([#103](https://github.com/dknauss/Keel/issues/103)). Keel removes a dashboard widget
+- [~] **Disable dashboard widgets — not taken** ([#103](https://github.com/newlocalmedia/Keel/issues/103)). Keel removes a dashboard widget
       when the feature behind it is disabled — Recent Comments goes with comments
       — but Activity, Quick Draft, and Events and News are ordinary core UI, not
       residue of a policy Keel already applies. Calling them noise is a preference,

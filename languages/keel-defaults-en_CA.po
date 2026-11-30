@@ -21,12 +21,12 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: keel.php
-msgid "https://github.com/dknauss/keel"
+msgid "https://github.com/newlocalmedia/Keel"
 msgstr ""
 
 #. Author of the plugin
 #: keel.php
-msgid "Dan Knauss"
+msgid "New Local Media"
 msgstr ""
 
 #: includes/admin-ux.php:343

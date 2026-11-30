@@ -15,7 +15,7 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 A new WordPress site leaves a lot of small decisions to you: how strong passwords must be, when updates happen, what the outside world can see, what a copied test site is allowed to do. Keel Defaults makes those decisions sensibly from the start and puts all 47 defaults on one screen, in plain language, where you can change any of them.
 
-**[Try Keel live in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dknauss/Keel/main/playground/blueprint-stable.json)** — a temporary WordPress site opens in your browser with the current release of Keel already switched on. No hosting, installation, or account required.
+**[Try Keel live in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Keel/main/playground/blueprint-stable.json)** — a temporary WordPress site opens in your browser with the current release of Keel already switched on. No hosting, installation, or account required.
 
 = What Keel does for you =
 
@@ -186,13 +186,13 @@ Keel grew out of [Better by Default](https://github.com/WPYEG/Better-by-Default)
 
 Keel also adapts hardening and admin defaults from Agency Experience (GPL-2.0-or-later), a hard fork of [10up Experience](https://github.com/10up/10up-experience) by 10up, so some of those defaults began as 10up's code. 10up and its contributors keep the copyright in that code, and 10up keeps its marks. Keel is not affiliated with or endorsed by 10up.
 
-Keel is licensed GPL-2.0-or-later. The full text is in [LICENSE](https://github.com/dknauss/keel/blob/main/LICENSE).
+Keel is licensed GPL-2.0-or-later. The full text is in [LICENSE](https://github.com/newlocalmedia/Keel/blob/main/LICENSE).
 
 == Support This Plugin ==
 
 Keel is free and will stay free. If it saves you an afternoon of securing a new site, or keeps a staging server from emailing your client's customers, you can support its maintenance through [GitHub Sponsors](https://github.com/sponsors/dknauss).
 
-Bug reports and feature requests are welcome on the issue tracker: [https://github.com/dknauss/keel/issues](https://github.com/dknauss/keel/issues). If you have found a security problem, please report it privately rather than in a public issue — SECURITY.md ships with the plugin and says how.
+Bug reports and feature requests are welcome on the issue tracker: [https://github.com/newlocalmedia/Keel/issues](https://github.com/newlocalmedia/Keel/issues). If you have found a security problem, please report it privately rather than in a public issue — SECURITY.md ships with the plugin and says how.
 
 == Changelog ==
 
@@ -257,7 +257,7 @@ Bug reports and feature requests are welcome on the issue tracker: [https://gith
 * Admin: locked settings now carry a lock marker beside their label. A summary links to each locked setting and separates configuration locks from network policy. Links reveal hidden dependent controls and move keyboard focus.
 * Accessibility: the drop-downs and number fields on the Network Policy screen now have names that screen readers announce. They were read out as unnamed controls.
 
-Entries for 0.6.0 and earlier are in `changelog.txt` in the plugin's repository: [https://github.com/dknauss/keel/blob/main/changelog.txt](https://github.com/dknauss/keel/blob/main/changelog.txt). Versions before 0.5.9 were not published to the directory; their entries are the development history that led to the first release.
+Entries for 0.6.0 and earlier are in `changelog.txt` in the plugin's repository: [https://github.com/newlocalmedia/Keel/blob/main/changelog.txt](https://github.com/newlocalmedia/Keel/blob/main/changelog.txt). Versions before 0.5.9 were not published to the directory; their entries are the development history that led to the first release.
 
 = 0.6.9 =
 * Fixed: conflict diagnostics no longer mistake Keel for another plugin when its installation folder is a symlink to a differently named source directory.

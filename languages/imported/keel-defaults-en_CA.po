@@ -23,8 +23,8 @@ msgstr "Keel Defaults"
 
 #. Plugin URI of the plugin
 #: keel.php
-msgid "https://github.com/dknauss/keel"
-msgstr "https://github.com/dknauss/keel"
+msgid "https://github.com/newlocalmedia/Keel"
+msgstr "https://github.com/newlocalmedia/Keel"
 
 #. Description of the plugin
 #: keel.php

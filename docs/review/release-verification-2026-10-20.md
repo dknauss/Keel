@@ -25,9 +25,9 @@ are excluded.
 
 ## Versioned candidate CI and live backport matrix
 
-The [candidate CI](https://github.com/dknauss/Keel/actions/runs/39520487519) passes
+The [candidate CI](https://github.com/newlocalmedia/Keel/actions/runs/39520487519) passes
 lint/unit and PHP 7.4–8.5. The
-[live matrix](https://github.com/dknauss/Keel/actions/runs/39520396289) passes all six
+[live matrix](https://github.com/newlocalmedia/Keel/actions/runs/39520396289) passes all six
 rows at `a5e97b922742a8aee0a61eb09f47b1eb16d8e8ee`:
 
 - WordPress 6.4 / PHP 7.4 floor.
@@ -39,7 +39,7 @@ rows at `a5e97b922742a8aee0a61eb09f47b1eb16d8e8ee`:
 
 The follow-up recording these results changes only this excluded documentation
 file; the candidate's distributable files are identical. Final PR CI is visible
-on [release PR #285](https://github.com/dknauss/Keel/pull/285). The counterpart
+on [release PR #285](https://github.com/newlocalmedia/Keel/pull/285). The counterpart
 sweep reports no pending ports since v0.6.9.
 
 ## Packaged runtime, fresh install and upgrade
@@ -116,11 +116,11 @@ claim publication.
 
 ## Publication and artifact verification — 2026-10-21
 
-[Release PR #285](https://github.com/dknauss/Keel/pull/285) was reviewed with no
+[Release PR #285](https://github.com/newlocalmedia/Keel/pull/285) was reviewed with no
 findings, no automated comments and no unresolved review threads. It merged as
 `80b5edee3754707d646453b571c083fcc4a22f10`; the annotated `v0.7.0` tag points
 at that commit. The final PR CI and
-[merged-main CI](https://github.com/dknauss/Keel/actions/runs/39648200215) passed.
+[merged-main CI](https://github.com/newlocalmedia/Keel/actions/runs/39648200215) passed.
 The merged distribution was byte-identical to the six-row matrix-tested tree.
 The counterpart sweep was clear and screenshot review remained current.
 
@@ -130,17 +130,17 @@ The counterpart sweep was clear and screenshot review remained current.
    as a draft so the tag-triggered builder could upload the ZIP without making
    it public yet.
 2. The protected
-   [WordPress.org dry run](https://github.com/dknauss/Keel/actions/runs/39648399430)
+   [WordPress.org dry run](https://github.com/newlocalmedia/Keel/actions/runs/39648399430)
    succeeded. It confirmed **0.7.0 was not yet in SVN**, staged the runtime and
    listing assets, and explicitly reported “Dry run: Files not committed.” This
    was a new-version rehearsal, not an already-published-version no-op. As with
    every SVN rehearsal, it could not prove the commit credential worked.
 3. Downloaded the draft ZIP, matched all 42 files to the tested distribution and
    uploaded `SHA256SUMS`. Published the stable
-   [GitHub release](https://github.com/dknauss/Keel/releases/tag/v0.7.0) only after
+   [GitHub release](https://github.com/newlocalmedia/Keel/releases/tag/v0.7.0) only after
    the dry run passed, at **11:59 MDT on October 21** (17:59:22 UTC).
 4. Approved the actual protected deployment afterwards. The
-   [release/deploy workflow](https://github.com/dknauss/Keel/actions/runs/39648385375)
+   [release/deploy workflow](https://github.com/newlocalmedia/Keel/actions/runs/39648385375)
    succeeded and committed **WordPress.org SVN revision 3758838**.
 
 No beta was published. A separate GitHub prerelease would be useful for an

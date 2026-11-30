@@ -104,8 +104,8 @@ msgid "Keel is especially useful when you build, manage, or maintain many sites 
 msgstr "Keel is especially useful when you build, manage, or maintain many sites — or when one site matters too much to leave its basic safeguards to memory."
 
 #. Found in description paragraph.
-msgid "<strong><a href=\"https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dknauss/Keel/main/playground/blueprint-stable.json\">Try Keel live in WordPress Playground</a></strong> — a temporary WordPress site opens in your browser with the current release of Keel already enabled. No hosting, installation, or account required."
-msgstr "<strong><a href=\"https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dknauss/Keel/main/playground/blueprint-stable.json\">Try Keel live in WordPress Playground</a></strong> — a temporary WordPress site opens in your browser with the current release of Keel already enabled. No hosting, installation, or account required."
+msgid "<strong><a href=\"https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Keel/main/playground/blueprint-stable.json\">Try Keel live in WordPress Playground</a></strong> — a temporary WordPress site opens in your browser with the current release of Keel already enabled. No hosting, installation, or account required."
+msgstr "<strong><a href=\"https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Keel/main/playground/blueprint-stable.json\">Try Keel live in WordPress Playground</a></strong> — a temporary WordPress site opens in your browser with the current release of Keel already enabled. No hosting, installation, or account required."
 
 #. Found in description paragraph.
 msgid "Keel gives WordPress site owners a sensible starting point: 39 clear controls for security, updates, privacy, content, email, media, and the admin experience. Every choice lives under <strong>Settings → Site Defaults</strong>, says what it does, and can be changed independently."
@@ -192,8 +192,8 @@ msgid "Copy the plugin folder into <code>wp-content/plugins/</code>, or upload t
 msgstr "Copy the plugin folder into <code>wp-content/plugins/</code>, or upload the built zip through <strong>Plugins → Add New → Upload Plugin</strong>."
 
 #. Found in description paragraph.
-msgid "Bug reports and feature requests are welcome on the issue tracker: <a href=\"https://github.com/dknauss/keel/issues\">https://github.com/dknauss/keel/issues</a>. If you have found a security problem, please report it privately rather than in a public issue — SECURITY.md ships with the plugin and says how."
-msgstr "Bug reports and feature requests are welcome on the issue tracker: <a href=\"https://github.com/dknauss/keel/issues\">https://github.com/dknauss/keel/issues</a>. If you have found a security problem, please report it privately rather than in a public issue — SECURITY.md ships with the plugin and says how."
+msgid "Bug reports and feature requests are welcome on the issue tracker: <a href=\"https://github.com/newlocalmedia/Keel/issues\">https://github.com/newlocalmedia/Keel/issues</a>. If you have found a security problem, please report it privately rather than in a public issue — SECURITY.md ships with the plugin and says how."
+msgstr "Bug reports and feature requests are welcome on the issue tracker: <a href=\"https://github.com/newlocalmedia/Keel/issues\">https://github.com/newlocalmedia/Keel/issues</a>. If you have found a security problem, please report it privately rather than in a public issue — SECURITY.md ships with the plugin and says how."
 
 #. Found in description paragraph.
 msgid "Keel is free and will stay free. If it saves you an afternoon of hardening a new site, or keeps a staging server from emailing your client's customers, you can support its maintenance through <a href=\"https://github.com/sponsors/dknauss\">GitHub Sponsors</a>."

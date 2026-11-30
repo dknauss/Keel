@@ -72,9 +72,9 @@ not establish whether the reported intermittent failure belongs to Keel or Playg
 
 Implementation commit: `e96ec591067742ab97f76b19d91db2400a959891`.
 
-- [CI run 39653866227](https://github.com/dknauss/Keel/actions/runs/39653866227):
+- [CI run 39653866227](https://github.com/newlocalmedia/Keel/actions/runs/39653866227):
   WPCS/unit/static checks and PHP 7.4, 8.0–8.5 all passed.
-- [Live matrix run 39653859859](https://github.com/dknauss/Keel/actions/runs/39653859859):
+- [Live matrix run 39653859859](https://github.com/newlocalmedia/Keel/actions/runs/39653859859):
   all six rows passed, including the WP 6.4/PHP 7.4 floor, French install and
   multisite. Every row logged `autoload real-database contracts: OK` before the
   existing backward/forward installer checks. Multisite confirmed separate site
@@ -113,7 +113,7 @@ unchanged.
 Validation: unit suite, WPCS, PHP compatibility and syntax checks, scoped PHPStan,
 and type contracts passed. Both attribution integration probes passed on the local
 multisite Studio lab. Independent review found no remaining actionable issues.
-The [live matrix](https://github.com/dknauss/Keel/actions/runs/39695673227)
+The [live matrix](https://github.com/newlocalmedia/Keel/actions/runs/39695673227)
 passed all six jobs, including the PHP 7.4 / WordPress 6.4 floor, French locale,
 multisite with persistent object cache, and real backward/forward installs.
 It tested `ebae82aca4d3d4c18cdd1a64423e7b41c6aceec3`; cherry-picking the fix

@@ -87,7 +87,7 @@ before trusting a green-looking demo:
 
 ```bash
 curl -s -o /dev/null -w '%{http_code}\n' \
-  https://raw.githubusercontent.com/dknauss/Keel/rolling-build/keel.zip
+  https://raw.githubusercontent.com/newlocalmedia/Keel/rolling-build/keel.zip
 ```
 
 `200` means the blueprint has something to install. Anything else means the
@@ -103,7 +103,7 @@ that frozen zip, which is why a status code alone did not catch it.
 
 ## `blueprint-conflict-diagnostics.json`
 
-[Open the conflict diagnostics demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dknauss/Keel/main/playground/blueprint-conflict-diagnostics.json).
+[Open the conflict diagnostics demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Keel/main/playground/blueprint-conflict-diagnostics.json).
 It installs Keel's rolling `main` build (the same zip as `blueprint-hosted.json`,
 so the update-policy settings, update diagnostics and posture export are all
 there) and three popular plugins from wordpress.org,

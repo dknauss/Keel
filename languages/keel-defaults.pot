@@ -23,7 +23,7 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: keel.php:4
-msgid "https://github.com/dknauss/keel"
+msgid "https://github.com/newlocalmedia/Keel"
 msgstr ""
 
 #. Description of the plugin
@@ -33,7 +33,7 @@ msgstr ""
 
 #. Author of the plugin
 #: keel.php:9
-msgid "Dan Knauss"
+msgid "New Local Media"
 msgstr ""
 
 #: includes/abilities-authorization.php:194

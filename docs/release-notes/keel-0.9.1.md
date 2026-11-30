@@ -41,4 +41,4 @@ Download `keel.zip` below to install by hand, or update from **Plugins** in wp-a
 * Prepare 0.9.1 (#365)
 * 0.9.1 pre-tag copy: settings intro, Help titles, Setting Conflicts, update policy wording (#367)
 
-**Full diff:** https://github.com/dknauss/Keel/compare/v0.9.0...v0.9.1
+**Full diff:** https://github.com/newlocalmedia/Keel/compare/v0.9.0...v0.9.1

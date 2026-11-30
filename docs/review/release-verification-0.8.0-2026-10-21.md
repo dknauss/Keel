@@ -105,16 +105,16 @@ candidate ZIP and checksum remain available for review; no remote site was chang
 
 Candidate `cb5930e7f373189ecc504f44968118d441139d5a`:
 
-- [CI 39661173904](https://github.com/dknauss/Keel/actions/runs/39661173904):
+- [CI 39661173904](https://github.com/newlocalmedia/Keel/actions/runs/39661173904):
   lint/unit/static checks and PHP 7.4, 8.0–8.5 passed.
-- [Live matrix 39661115607](https://github.com/dknauss/Keel/actions/runs/39661115607):
+- [Live matrix 39661115607](https://github.com/newlocalmedia/Keel/actions/runs/39661115607):
   all six rows passed: WordPress 6.4/PHP 7.4, French, Redis-backed multisite,
   WordPress 7.0, and operable-updater minor/major policy cases. These exercise
   real MySQL diagnostic probes plus backward/forward core installer paths.
 
 The follow-up commit adds results to this excluded record only; packaged files
 are identical to the candidate checked above. Final CI is visible on
-[release PR #289](https://github.com/dknauss/Keel/pull/289). GitHub review threads
+[release PR #289](https://github.com/newlocalmedia/Keel/pull/289). GitHub review threads
 and review summaries were empty when checked; independent review is clear.
 
 Release preparation is complete. The release PR still requires review and merge;
@@ -123,26 +123,26 @@ The tagged protected deployment rehearsal remains a publication gate.
 
 ## Publication and artifact verification — 2026-10-21
 
-[Release PR #289](https://github.com/dknauss/Keel/pull/289) merged as
+[Release PR #289](https://github.com/newlocalmedia/Keel/pull/289) merged as
 `a44bcb9`. A final packaging check then found the shipped `SECURITY.md` still
 called 0.8.0 an unpublished candidate;
-[#290](https://github.com/dknauss/Keel/pull/290) removed that wording and merged
+[#290](https://github.com/newlocalmedia/Keel/pull/290) removed that wording and merged
 as `3681221232d0db193241ce8330c6a9fdeb1181e2` with green PR CI and no review
-comments. [Merged-main CI](https://github.com/dknauss/Keel/actions/runs/39662947104)
+comments. [Merged-main CI](https://github.com/newlocalmedia/Keel/actions/runs/39662947104)
 passed on that commit. The annotated `v0.8.0` tag points at it.
 
 ### Publication order
 
 1. Created the GitHub release as a draft before tagging, then pinned its target
    to `3681221` so publishing the draft could not tag a later `main`. Pushed
-   `v0.8.0`. The [tag-triggered workflow](https://github.com/dknauss/Keel/actions/runs/39663749966)
+   `v0.8.0`. The [tag-triggered workflow](https://github.com/newlocalmedia/Keel/actions/runs/39663749966)
    reran every CI gate, built the ZIP and uploaded it into the unpublished draft.
 2. That workflow's own deploy job then waited at the protected `wordpress-org`
    environment. It shares the per-tag deploy concurrency group, so a dry run
    dispatched behind it could not start. The waiting deployment was **rejected,
    not approved**: it ran zero steps, so GitHub records the run as failed while
    its release job succeeded. Nothing reached WordPress.org from it.
-3. The protected [WordPress.org dry run](https://github.com/dknauss/Keel/actions/runs/39665779673)
+3. The protected [WordPress.org dry run](https://github.com/newlocalmedia/Keel/actions/runs/39665779673)
    was dispatched from `v0.8.0` with `dry_run=true` and approved separately. Its
    log records `DRY_RUN: true`, confirms **0.8.0 was not yet in SVN**, rehearsed the
    full trunk copy, adds, tag copy and asset staging, and reported "Dry run: Files
@@ -150,9 +150,9 @@ passed on that commit. The annotated `v0.8.0` tag points at it.
    credential.
 4. Downloaded the draft ZIP; a local rebuild from the tag decompresses to the same
    45 files byte-for-byte. Generated and uploaded `SHA256SUMS` from that ZIP.
-   Published the [GitHub release](https://github.com/dknauss/Keel/releases/tag/v0.8.0)
+   Published the [GitHub release](https://github.com/newlocalmedia/Keel/releases/tag/v0.8.0)
    as Latest at **14:14 MDT** (20:14:09 UTC), after the dry run passed.
-5. Dispatched the real [WordPress.org deployment](https://github.com/dknauss/Keel/actions/runs/39673063116)
+5. Dispatched the real [WordPress.org deployment](https://github.com/newlocalmedia/Keel/actions/runs/39673063116)
    from `v0.8.0` with `dry_run=false`; the maintainer approved its gate. The log
    records `DRY_RUN: false` and committed **WordPress.org SVN revision 3759061**,
    which also proves the SVN credential.

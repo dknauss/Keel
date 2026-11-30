@@ -647,7 +647,7 @@ function keel_defaults_render_lock_summary( $network_screen = false ) {
  * @return string
  */
 function keel_defaults_settings_doc_url( $key = '' ) {
-	$url = 'https://github.com/dknauss/Keel/blob/v' . KEEL_DEFAULTS_VERSION . '/docs/settings.md';
+	$url = 'https://github.com/newlocalmedia/Keel/blob/v' . KEEL_DEFAULTS_VERSION . '/docs/settings.md';
 	return '' === $key ? $url : $url . '#' . rawurlencode( $key );
 }
 

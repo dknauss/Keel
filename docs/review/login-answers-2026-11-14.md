@@ -13,7 +13,7 @@
 > covered, as decided, but it is the biggest limit on what this setting
 > achieves. See *Findings*.
 
-The change is PR [#380](https://github.com/dknauss/Keel/pull/380), Tier 3
+The change is PR [#380](https://github.com/newlocalmedia/Keel/pull/380), Tier 3
 (login). It follows the shared
 [QA and AI-testing process](https://github.com/dknauss/agent-skills/blob/trunk/docs/qa-process.md).
 
@@ -21,7 +21,7 @@ The change is PR [#380](https://github.com/dknauss/Keel/pull/380), Tier 3
 
 | Role | Who | Evidence |
 | --- | --- | --- |
-| Decided rule | Dan, in issue [#378](https://github.com/dknauss/Keel/issues/378) (scope list drafted by the implementer, confirmed by Dan) | Issue body |
+| Decided rule | Dan, in issue [#378](https://github.com/newlocalmedia/Keel/issues/378) (scope list drafted by the implementer, confirmed by Dan) | Issue body |
 | Tester | A separate Claude session, briefed by Dan, which saw the issue, ROADMAP, readme, probes README and core source, never this branch's code. Dan delegated six spec-gap answers (P7, P19, P25, P27, P28, P31) to it. Same model family as the implementer; see the file's `Drafting:` line | [probes/378-uniform-login.md](probes/378-uniform-login.md), commit `47e2d3a`, first on the branch, `Lab-Role: tester` |
 | Implementer | Claude (Anthropic), this thread | `fc6080e` (build), `8e0c0fe` (docs fix found by the lab) |
 | Independent review | Codex on Dan's Mac | Pending; brief in the PR thread |

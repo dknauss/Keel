@@ -129,7 +129,7 @@ $hosted = file_get_contents( $root . '/playground/blueprint-hosted.json' ); // p
 $stable = file_get_contents( $root . '/playground/blueprint-stable.json' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 
 $conflict = file_get_contents( $root . '/playground/blueprint-conflict-diagnostics.json' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-$rolling  = 'https://raw.githubusercontent.com/dknauss/Keel/rolling-build/keel.zip';
+$rolling  = 'https://raw.githubusercontent.com/newlocalmedia/Keel/rolling-build/keel.zip';
 
 keel_assert(
 	false !== strpos( $hosted, $rolling ),
@@ -271,7 +271,7 @@ keel_assert(
 	"The conflict-diagnostics blueprint installs Keel into \"{$built_folder}\" first."
 );
 keel_assert(
-	isset( $keel_install['pluginData']['url'] ) && 'https://raw.githubusercontent.com/dknauss/Keel/rolling-build/' . $built_zip === $keel_install['pluginData']['url'],
+	isset( $keel_install['pluginData']['url'] ) && 'https://raw.githubusercontent.com/newlocalmedia/Keel/rolling-build/' . $built_zip === $keel_install['pluginData']['url'],
 	'The conflict-diagnostics blueprint installs the rolling main build, so it shows what main does.'
 );
 

@@ -20,4 +20,4 @@ Download `keel.zip` below to install by hand, or update from **Plugins** in wp-a
 * Breach lookup storage and allowance, login re-check, and network-shared settings (#371)
 * Prepare 0.9.2 (#372)
 
-**Full diff:** https://github.com/dknauss/Keel/compare/v0.9.1...v0.9.2
+**Full diff:** https://github.com/newlocalmedia/Keel/compare/v0.9.1...v0.9.2

@@ -46,7 +46,7 @@ add_filter( 'rest_endpoints', function ( $endpoints ) {
   lost-password form redirects to "Check your email" for a real account and re-renders with
   "There is no account with that username or email address" for an unknown one. Either form
   tells an anonymous visitor which logins and addresses exist, after Keel has closed every
-  anonymous *read* route that would ([#378](https://github.com/dknauss/Keel/issues/378)).
+  anonymous *read* route that would ([#378](https://github.com/newlocalmedia/Keel/issues/378)).
 - **What changes:** every failed sign-in gets one message ("The username, email address or
   password is incorrect", with a link to the lost-password form), under core's
   `incorrect_password` code, so the username field, focus and shake are the same for every

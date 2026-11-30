@@ -195,7 +195,7 @@ $detail_tab = isset( $GLOBALS['keel_test_screen']->tabs['keel-settings-detail'] 
 keel_assert( '' !== $detail_tab, 'A Settings in Detail help tab is registered.' );
 keel_assert( function_exists( 'keel_defaults_settings_doc_url' ), 'keel_defaults_settings_doc_url() builds the guide links.' );
 
-$doc_url_base = 'https://github.com/dknauss/Keel/blob/v' . KEEL_DEFAULTS_VERSION . '/docs/settings.md';
+$doc_url_base = 'https://github.com/newlocalmedia/Keel/blob/v' . KEEL_DEFAULTS_VERSION . '/docs/settings.md';
 if ( function_exists( 'keel_defaults_settings_doc_url' ) ) {
 	keel_assert( keel_defaults_settings_doc_url() === $doc_url_base, 'The settings guide URL is pinned to the v' . KEEL_DEFAULTS_VERSION . ' tag.' );
 	keel_assert( false === strpos( keel_defaults_settings_doc_url( 'disable_rest' ), '/blob/main/' ), 'Guide links never point at main.' );
