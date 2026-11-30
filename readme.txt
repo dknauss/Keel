@@ -1,5 +1,5 @@
 === Keel Defaults ===
-Contributors: dpknauss
+Contributors: dpknauss, newlocalmedia
 Donate link: https://github.com/sponsors/dknauss
 Tags: security, updates, site health, defaults, hardening
 Requires at least: 6.4
