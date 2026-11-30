@@ -773,7 +773,7 @@ msgid "Jetpack talks to WordPress.com over XML-RPC, so blocking the endpoint bre
 msgstr ""
 
 #: includes/settings-page.php:164
-msgid "Blocking the endpoint inside WordPress still costs a full request: PHP starts, WordPress loads, and only then does Keel answer 403. If your host, CDN, or firewall can refuse <code>xmlrpc.php</code> before the request reaches WordPress, that costs far less, and the savings matter most during a flood of requests. This setting is for sites that can’t do that."
+msgid "Blocking the endpoint inside WordPress still costs a full request: PHP starts, WordPress loads, and only then does Keel answer 403. If your host, CDN, or firewall can refuse <code>xmlrpc.php</code> before the request reaches WordPress, that costs far less, and the savings matter most during a flood of requests. This setting is for sites that can’t make use of a firewall, CDN, or host-level blocking."
 msgstr ""
 
 #: includes/settings-page.php:168
