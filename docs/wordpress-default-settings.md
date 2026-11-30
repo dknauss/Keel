@@ -54,15 +54,53 @@ add_filter( 'rest_endpoints', function ( $endpoints ) {
   `allow_password_reset` false, mail failure) is sent where a successful one goes:
   `wp-login.php?checkemail=confirm`, or its `redirect_to` through `wp_safe_redirect()`. Mail
   still goes only to real accounts, so a mistyped address gets no mail and no error.
+- **Sign-in time:** core checks a password hash only when it finds an account, so an unknown
+  username used to answer about five times faster than a real one. Keel's `authenticate`
+  callback (priority 21) checks the submitted password against a stored dummy hash when core
+  found no account (`invalid_username` or `invalid_email`) and a password was sent, then returns
+  core's error unchanged. The dummy is made with the site's own `wp_hash_password()` from a
+  random password and stored in `keel_login_dummy_hash` (a network option on multisite, not
+  autoloaded on a single site), keyed by how the site hashes: WordPress version, the file that
+  defines `wp_hash_password()`, the 6.8+ algorithm and cost filters, and a legacy `$wp_hasher`.
+  Up to four are kept, so two ways of hashing in use at once don't rewrite it on every request,
+  and each carries a keyed checksum, so a damaged one is remade (#383).
+- **Older hashes:** core rehashes a password only when its owner signs in, so after the 6.8
+  update a dormant account still has a phpass hash that checks in about a millisecond. A
+  `check_password` callback, only while `authenticate` runs, gives a failed check of such an
+  account (phpass, MD5, or bcrypt at a lower cost than the dummy) one dummy check more, so
+  dormant accounts don't stand out instead. A stored hash that costs *more* than the dummy
+  (after a cost decrease) can't be evened out this way, and a replaced `wp_hash_password()`
+  that reads its cost from its own setting keeps its old dummy until something above changes.
+- **Bcrypt at a lower cost** (a hash made before the site, or PHP 8.4, raised the cost) gets
+  exactly the missing rounds: one throwaway bcrypt hash at each cost from its own up to the
+  dummy's, so 2^c + (2^d − 2^c) = 2^d. Imported `$2a$`/`$2b$` hashes are read as bcrypt. PHP's
+  version and default costs are part of the dummy's fingerprint, so a PHP upgrade remakes it.
+- **Logins that are email addresses:** core looks such a login up twice (by login, then by
+  email) and checked the same password twice. A `wp_authenticate_user` callback answers the
+  second lookup with `incorrect_password` straight away when that account already failed in
+  this sign-in, so it costs one check, like an unknown email.
+- **Other callers:** because it is on `authenticate`, sign-in time is evened out for XML-RPC
+  (including application-password logins there, which also go through `authenticate`) and for
+  forms that call `wp_signon()` (WooCommerce My Account). XML-RPC already answers every failure
+  with "Incorrect username or password."; `wp_signon()` forms keep their own messages, so they
+  can still tell accounts apart by what they say. REST requests signed with an application
+  password don't go through `authenticate` and are not covered.
+- **Known small gaps:** on XML-RPC with pre-6.8 `$P$` application passwords, a real account
+  pays about 1 ms per application password that an unknown one doesn't. A plugin that refuses
+  an account in `wp_authenticate_user` answers before any hash check. On multisite, one
+  subsite with Login Answers off can still be used to tell which network accounts exist,
+  because the users table is shared; use network policy to turn it on everywhere.
+- **Hosts:** a flood of unknown usernames now costs one password hash per request, the same as
+  a flood of real ones.
 - **Left alone:** empty-field errors (they say nothing about an account), errors other plugins
   add (lockouts, CAPTCHA, two-factor; a CAPTCHA error beside core's "no account" error is shown
   alone), successful sign-in and reset, and `wp_login_failed`, which still fires once per
   failure with the submitted username for a host's or another plugin's limiter.
 - **Not covered:** registration ("already registered"), the profile and user-edit screens,
-  the reset-link screens, response time (a real account takes longer: WordPress checks its
-  password hash, or stores a reset key and sends mail), login attempt limiting, REST requests
-  signed with an application password, XML-RPC, and login forms that call `wp_signon()`
-  themselves, such as WooCommerce My Account.
+  the reset-link screens, lost-password response time (a real account takes longer: WordPress
+  stores a reset key and sends mail), login attempt limiting, REST requests
+  signed with an application password, and the messages of login forms that call
+  `wp_signon()` themselves, such as WooCommerce My Account.
 - **Multisite:** the usual rule, network policy first, then each site's own setting. Whichever
   site serves the lost-password form decides its answer. `wp_lostpassword_url()` builds the link
   from the network's domain and the site's path. A site whose address has no path of its own

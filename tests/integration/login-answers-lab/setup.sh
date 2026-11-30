@@ -66,7 +66,143 @@ add_filter( 'wp_is_application_passwords_available', '__return_true', 5 );
 if ( empty( $_SERVER['PHP_AUTH_USER'] ) && ! empty( $_SERVER['HTTP_AUTHORIZATION'] ) && 0 === stripos( $_SERVER['HTTP_AUTHORIZATION'], 'basic ' ) ) {
 	list( $_SERVER['PHP_AUTH_USER'], $_SERVER['PHP_AUTH_PW'] ) = array_pad( explode( ':', base64_decode( substr( $_SERVER['HTTP_AUTHORIZATION'], 6 ) ), 2 ), 2, '' );
 }
+
+// ---- #383 timing lab (docs/review/probes/383-login-timing.md). Counts, statement types and hash
+// prefixes only: never a password, a full hash or a query's values.
+function keel_lab_rid() { return isset( $_SERVER['HTTP_X_LAB_RID'] ) ? $_SERVER['HTTP_X_LAB_RID'] : ''; }
+// The algorithm and cost part of a hash, e.g. "$wp$2y$10$", "$P$B", "$lab$".
+function keel_lab_hash_prefix( $hash ) {
+	$hash = (string) $hash;
+	foreach ( array( '/^\$lab\$/', '/^(\$wp)?\$2[aby]\$\d\d\$/', '/^\$P\$./', '/^\$argon2[a-z]*\$v=\d+\$[^$]*\$/' ) as $re ) {
+		if ( preg_match( $re, $hash, $m ) ) { return $m[0]; }
+	}
+	return 'other:' . strlen( $hash );
+}
+function keel_lab_fp( $hash ) { return substr( hash( 'sha256', (string) $hash ), 0, 8 ); }
+
+// Hash counter: every password check core (or a replacement below) runs. Switch "check-yes" makes every check pass.
+add_filter( 'check_password', function ( $check, $password, $hash, $user_id = '' ) {
+	keel_lab_log( 'hash.log', array( 'rid' => keel_lab_rid(), 'kind' => 'check', 'prefix' => keel_lab_hash_prefix( $hash ), 'fp' => keel_lab_fp( $hash ), 'user' => (string) $user_id, 'result' => (bool) $check ) );
+	return keel_lab_flag( 'check-yes' ) ? true : $check;
+}, PHP_INT_MAX, 4 );
+
+// 6.8+: wp_hash_password() and wp_password_needs_rehash() read these options. Switch "cost12" raises bcrypt's cost.
+add_filter( 'wp_hash_password_options', function ( $options ) {
+	keel_lab_log( 'hash.log', array( 'rid' => keel_lab_rid(), 'kind' => 'options' ) );
+	if ( keel_lab_flag( 'cost12' ) ) { $options['cost'] = 12; }
+	return $options;
+}, PHP_INT_MAX );
+
+// Write counter: statement type and table of each write, per request.
+add_filter( 'query', function ( $q ) {
+	if ( preg_match( '/^\s*(INSERT|UPDATE|DELETE|REPLACE)\s+(?:LOW_PRIORITY\s+|IGNORE\s+)*(?:INTO\s+|FROM\s+)?`?([A-Za-z0-9_]+)`?/i', $q, $m ) ) {
+		keel_lab_log( 'writes.log', array( 'rid' => keel_lab_rid(), 'op' => strtoupper( $m[1] ), 'table' => $m[2] ) );
+	}
+	return $q;
+} );
+
+// Switch "pluggable": a plugin that replaces both password functions (bcrypt cost 11 behind a "$lab$" prefix).
+// Mu-plugins load before pluggable.php, so these win when the switch file exists at load time.
+if ( keel_lab_flag( 'pluggable' ) && ! function_exists( 'wp_hash_password' ) ) {
+	function wp_hash_password( $password ) {
+		keel_lab_log( 'hash.log', array( 'rid' => keel_lab_rid(), 'kind' => 'generate' ) );
+		return '$lab$' . password_hash( (string) $password, PASSWORD_BCRYPT, array( 'cost' => 11 ) );
+	}
+	function wp_check_password( $password, $hash, $user_id = '' ) {
+		$password = (string) $password;
+		if ( 0 === strpos( $hash, '$lab$' ) ) {
+			$check = password_verify( $password, substr( $hash, 5 ) );
+		} elseif ( 0 === strpos( $hash, '$wp' ) ) {
+			$check = password_verify( base64_encode( hash_hmac( 'sha384', $password, 'wp-sha384', true ) ), substr( $hash, 3 ) );
+		} elseif ( 0 === strpos( $hash, '$P$' ) ) {
+			require_once ABSPATH . WPINC . '/class-phpass.php';
+			$check = ( new PasswordHash( 8, true ) )->CheckPassword( $password, $hash );
+		} else {
+			$check = password_verify( $password, $hash );
+		}
+		return apply_filters( 'check_password', $check, $password, $hash, $user_id );
+	}
+}
+
+// The server's own settings, so a timing run can say whether opcache was really on.
+add_action( 'init', function () {
+	if ( isset( $_GET['lab_ini'] ) ) {
+		$st = function_exists( 'opcache_get_status' ) ? @opcache_get_status( false ) : false;
+		status_header( 200 );
+		echo wp_json_encode( array( 'opcache_enable' => ini_get( 'opcache.enable' ), 'opcache_running' => is_array( $st ) && ! empty( $st['opcache_enabled'] ),
+			'php' => PHP_VERSION, 'wp' => get_bloginfo( 'version' ) ) );
+		exit;
+	}
+} );
 PHPMU
+cat > $LAB/hash-rows.php <<'PHPHR'
+<?php
+// wp eval-file hash-rows.php [values] -> JSON list of password-hash-shaped strings stored in options tables and sitemeta.
+// Users and usermeta are not scanned. "values" adds the hash itself (lab-only, for P7).
+global $wpdb;
+$re     = '/\$lab\$\$2[aby]\$\d\d\$[.\/A-Za-z0-9]{53}|(\$wp)?\$2[aby]\$\d\d\$[.\/A-Za-z0-9]{53}|\$P\$[.\/A-Za-z0-9]{31}|\$argon2[a-z]*\$v=\d+\$[^$"]*\$[A-Za-z0-9+\/]+\$[A-Za-z0-9+\/]+/';
+$tables = array();
+if ( is_multisite() ) {
+	$tables[] = array( $wpdb->sitemeta, 'meta_key', 'meta_value' );
+	foreach ( get_sites( array( 'number' => 0 ) ) as $s ) {
+		$tables[] = array( $wpdb->get_blog_prefix( $s->blog_id ) . 'options', 'option_name', 'option_value' );
+	}
+} else {
+	$tables[] = array( $wpdb->options, 'option_name', 'option_value' );
+}
+$out = array();
+foreach ( $tables as $t ) {
+	foreach ( (array) $wpdb->get_results( "SELECT {$t[1]} AS k, {$t[2]} AS v FROM {$t[0]}" ) as $row ) {
+		if ( preg_match_all( $re, (string) $row->v, $m ) ) {
+			foreach ( $m[0] as $h ) {
+				$item = array( 'table' => $t[0], 'key' => $row->k, 'prefix' => keel_lab_hash_prefix( $h ), 'fp' => keel_lab_fp( $h ) );
+				if ( isset( $GLOBALS['args'][0] ) && 'values' === $GLOBALS['args'][0] ) { $item['value'] = $h; }
+				$out[] = $item;
+			}
+		}
+	}
+}
+echo wp_json_encode( $out ), "\n";
+PHPHR
+cat > $LAB/hash-tamper.php <<'PHPHT'
+<?php
+// wp eval-file hash-tamper.php delete|garbage -> removes, or replaces with "garbage", every stored hash-shaped
+// value that hash-rows.php finds, wherever it sits (a whole option, or one entry inside an array option).
+$mode = $GLOBALS['args'][0];
+ob_start();
+$GLOBALS['args'] = array( 'values' );
+include __DIR__ . '/hash-rows.php';
+$rows = json_decode( ob_get_clean(), true );
+$walk = function ( $v, $hash ) use ( &$walk, $mode ) {
+	if ( is_string( $v ) ) {
+		return $v === $hash ? ( 'delete' === $mode ? null : 'garbage' ) : str_replace( $hash, 'garbage', $v );
+	}
+	if ( is_array( $v ) ) {
+		foreach ( $v as $k => $x ) {
+			$n = $walk( $x, $hash );
+			if ( null === $n ) { unset( $v[ $k ] ); } else { $v[ $k ] = $n; }
+		}
+	}
+	return $v;
+};
+global $wpdb;
+foreach ( $rows as $r ) {
+	if ( $r['table'] === $wpdb->sitemeta ) {
+		$get = function () use ( $r ) { return get_site_option( $r['key'] ); };
+		$set = function ( $v ) use ( $r ) { return null === $v ? delete_site_option( $r['key'] ) : update_site_option( $r['key'], $v ); };
+	} else {
+		$blog = is_multisite() && preg_match( '/_(\d+)_options$/', $r['table'], $m ) ? (int) $m[1] : get_current_blog_id();
+		$get  = function () use ( $r, $blog ) { return get_blog_option( $blog, $r['key'] ); };
+		$set  = function ( $v ) use ( $r, $blog ) { return null === $v ? delete_blog_option( $blog, $r['key'] ) : update_blog_option( $blog, $r['key'], $v ); };
+		if ( ! is_multisite() ) {
+			$get = function () use ( $r ) { return get_option( $r['key'] ); };
+			$set = function ( $v ) use ( $r ) { return null === $v ? delete_option( $r['key'] ) : update_option( $r['key'], $v ); };
+		}
+	}
+	$set( $walk( $get(), $r['value'] ) );
+	echo $mode, ' ', $r['table'], ' ', $r['key'], "\n";
+}
+PHPHT
 cat > $LAB/set-setting.php <<'PHPSS'
 <?php
 // wp eval-file set-setting.php key value  -> saves through Keel's own sanitizer as an administrator.
@@ -154,6 +290,8 @@ PHP
   [ $ms = 1 ] || $WP user create Casey casey@example.test --role=author --user_pass=$PW --path=$d >/dev/null
   $WP user create noreset noreset@example.test --role=author --user_pass=$PW --path=$d >/dev/null
   $WP user create eddy eddy@example.test --role=editor --user_pass=$PW --path=$d >/dev/null
+  # #383 I2: a login that is itself an email address (core looks it up as a login, then as an email).
+  $WP user create ella@example.test ella@example.test --role=author --user_pass=$PW --path=$d >/dev/null
   if [ $ms = 1 ]; then
     $WP site create --slug=site2 --title="Lab site2" --email=admin@example.test --path=$d --url=http://$s.test >/dev/null
     S2=http://$s.test/site2/
