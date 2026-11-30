@@ -80,7 +80,9 @@ db7427a and a P26 lab-order fix in 3a6a2a4 (cherry-picked as 65f1701). Build: 23
 
 Read on 8643e99: the setting's help detail, the Site Health result in both
 states, the readme FAQ and changelog entry, and
-`docs/wordpress-default-settings.md`. None says a real account takes longer to
+`docs/wordpress-default-settings.md`. (After #405 merged, the help detail
+moved to `docs/settings.md`; the merge 8b43cf5 carries the same wording there.)
+None says a real account takes longer to
 log in. Each says a failed sign-in takes *about* as long for an unknown account
 as for a real one, and names lost-password response time as not covered. The
 readme and settings help say XML-RPC and other plugins' login forms are not
