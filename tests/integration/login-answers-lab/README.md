@@ -59,9 +59,16 @@ $H/run.sh up -- 383 upgrade up       # P13-P15: swaps up's core 6.4.7 -> 7.1.3 -
 $H/run.sh ms -- 383 multisite ms     # P24-P26, P28 network
 $H/run.sh s71 -- 383 scope s71       # P30, P31 (WooCommerce too, when installed by setup.sh)
 $H/run.sh s71 -- 383 email s71       # I2 (implementer probe): a login that is itself an email address
+$H/run.sh s71 -- 383 oldemail s71    # docs/review/probes/383-login-timing-old-email.md: a login that is an old email address
 $H/run.sh s71 -- 383 php s71         # P34, after the others
 ```
 
 P4 is the #378 `single` phase; P33 is a unit test. Results land in
 `$KEEL_LA_LAB/results/383-<phase>-<site>.json`. A timing probe run with opcache
 off is recorded as REPORT, not PASS or FAIL.
+
+The `oldemail` phase uses two more fixtures: `moved` (login `old@example.test`,
+email changed to `new@example.test`, added by `setup.sh`) and `legacy` (a
+phpass hash, made by the phase itself on sites built before it), plus a
+`lab_multi` endpoint in the lab mu-plugin that runs `wp_authenticate()` several
+times in one request and answers each call's error code and checks.
