@@ -769,7 +769,7 @@ msgid "Most sites no longer use XML-RPC, but some still need part or all of it, 
 msgstr ""
 
 #: includes/settings-page.php:162
-msgid "Jetpack talks to WordPress.com over XML-RPC, so blocking the endpoint breaks that connection and every Jetpack feature that depends on it. Test the connection and the features you use before deciding Jetpack no longer needs it."
+msgid "Jetpack talks to WordPress.com over XML-RPC, so blocking the endpoint breaks that connection and every Jetpack feature that depends on it. Test the connection and the features you use before deciding Jetpack no longer needs an XML-RPC method."
 msgstr ""
 
 #: includes/settings-page.php:164
