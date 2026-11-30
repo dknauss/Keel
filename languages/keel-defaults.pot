@@ -1875,6 +1875,10 @@ msgstr ""
 msgid "The bad reputation of <code>system.multicall</code> is out of date. It once let an attacker bundle hundreds of password guesses into one request, and WordPress 4.4 fixed that in 2015. Turning it off today trims a little attack surface against batched requests; there is no live vulnerability behind it. WordPress.com uses multicall to manage a site through Jetpack, so Keel lets through requests that Jetpack verifies as signed by WordPress.com, even while multicall is off."
 msgstr ""
 
+#: includes/settings-page.php:172
+msgid "Whatever the four switches say, Keel always removes WordPress’s two test methods, <code>demo.sayHello</code> and <code>demo.addTwoNumbers</code>. No site needs them, and scanners call them to see whether the endpoint answers."
+msgstr ""
+
 #: includes/settings-page.php:177
 msgid "Environments"
 msgstr ""
@@ -2093,7 +2097,11 @@ msgid "Covered: failed sign-ins on the login form at wp-login.php (including the
 msgstr ""
 
 #: includes/site-health.php:96
-msgid "Not covered: registration, the profile and user-edit screens, the reset-link screens, lost-password response time (a real account still takes a little longer), login attempt limiting, REST requests signed with an application password, and the messages of login forms other plugins render themselves, such as WooCommerce My Account (their sign-in time is evened out too; XML-RPC already gives one message)."
+msgid "Not covered: registration, the profile and user-edit screens, the reset-link screens, lost-password response time (a real account still takes a little longer), login attempt limiting, REST requests signed with an application password, and the messages of login forms other plugins render through wp_signon(), such as WooCommerce My Account. Those forms still get the evened-out sign-in time. XML-RPC needs nothing from Keel here: WordPress already gives every failed XML-RPC sign-in the same message."
+msgstr ""
+
+#: includes/site-health.php:119
+msgid "This result covers this site only. Every site on the network shares one list of accounts, so any site with Login Answers off still tells visitors which accounts exist on all of them. To cover every site, a Super Admin can set Login Answers under Network Admin → Settings → Network Policy."
 msgstr ""
 
 #: includes/site-health.php:97
@@ -2119,7 +2127,7 @@ msgstr ""
 msgid "The login form answers an unknown username, an unknown email address and a wrong password differently, and the lost-password form answers differently for real and unknown accounts. Turning on %s gives them one answer."
 msgstr ""
 
-#: includes/site-health.php:122
+#: includes/site-health.php:119
 #: includes/site-health.php:531
 msgid "Review Keel settings"
 msgstr ""
