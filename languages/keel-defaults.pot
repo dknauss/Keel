@@ -1886,7 +1886,7 @@ msgid "The bad reputation of <code>system.multicall</code> is out of date. It on
 msgstr ""
 
 #: includes/settings-page.php:172
-msgid "Whatever the four XML-RPC switches say, Keel always removes WordPress’s two test methods, <code>demo.sayHello</code> and <code>demo.addTwoNumbers</code>. No site needs them, and scanners call them to see whether the endpoint answers."
+msgid "Whatever the four XML-RPC switches say, Keel always removes WordPress’s two test methods, <code>demo.sayHello</code> and <code>demo.addTwoNumbers</code>. No site needs them, and scanners call them to test if the endpoint answers."
 msgstr ""
 
 #: includes/settings-page.php:177

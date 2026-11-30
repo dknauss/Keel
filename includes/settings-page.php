@@ -170,7 +170,7 @@ function keel_defaults_add_help_tab() {
 					array( 'code' => array() )
 				) . '</p>' .
 				'<p>' . wp_kses(
-					__( 'Whatever the four XML-RPC switches say, Keel always removes WordPress’s two test methods, <code>demo.sayHello</code> and <code>demo.addTwoNumbers</code>. No site needs them, and scanners call them to see whether the endpoint answers.', 'keel-defaults' ),
+					__( 'Whatever the four XML-RPC switches say, Keel always removes WordPress’s two test methods, <code>demo.sayHello</code> and <code>demo.addTwoNumbers</code>. No site needs them, and scanners call them to test if the endpoint answers.', 'keel-defaults' ),
 					array( 'code' => array() )
 				) . '</p>',
 		)
