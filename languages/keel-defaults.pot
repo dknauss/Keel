@@ -1866,11 +1866,11 @@ msgid "XML-RPC"
 msgstr ""
 
 #: includes/settings-page.php:160
-msgid "XML-RPC is WordPress’s original remote API. It predates the REST API and still carries the methods that let an outside app publish, fetch, and manage content with a username and password. Most sites no longer use it, but some still need part or all of it."
+msgid "XML-RPC is WordPress’s original remote API. It predates the REST API and still carries the methods that let an outside app publish, fetch, and manage content with a username and password."
 msgstr ""
 
 #: includes/settings-page.php:161
-msgid "So Keel has four switches instead of one. Blocking the endpoint shuts off XML-RPC entirely. The other three each allow one group of methods that attracts abuse: pingbacks, remote publishing with a username and password, and multicall. They start off, so Keel removes those methods while the rest of the endpoint keeps working. Turn one on only for an app that needs it."
+msgid "Most sites no longer use XML-RPC, but some still need part or all of it, so Keel has four switches instead of one. Blocking the endpoint shuts off XML-RPC entirely. The other three each allow one group of methods that attracts abuse: pingbacks, remote publishing with a username and password, and multicall. They start off, so Keel removes those methods while the rest of the endpoint keeps working. Turn one on only for an app that needs it."
 msgstr ""
 
 #: includes/settings-page.php:162
