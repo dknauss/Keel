@@ -486,6 +486,22 @@ function keel_defaults_render_warning( $warning ) {
 }
 
 /**
+ * Echo a note about this site or user beside a setting (allows links).
+ *
+ * Like keel_defaults_render_warning(), but the note may link somewhere to fix
+ * what it describes, so it is kses'd rather than escaped.
+ *
+ * @param string $note Note HTML (already translated), or '' for none.
+ */
+function keel_defaults_render_note( $note ) {
+	if ( '' === (string) $note ) {
+		return;
+	}
+
+	echo '<p class="description keel-warning"><strong>' . wp_kses( $note, array( 'a' => array( 'href' => array() ) ) ) . '</strong></p>';
+}
+
+/**
  * The screen a setting lives on, anchored to the setting itself.
  *
  * A notice that names a setting should hand over the place rather than the
@@ -880,6 +896,7 @@ function keel_defaults_render_settings_page() {
 								<?php endif; ?>
 
 								<?php keel_defaults_render_warning( keel_defaults_jetpack_warning( $key ) ); ?>
+								<?php keel_defaults_render_note( keel_defaults_admin_bar_profile_note( $key ) ); ?>
 								<?php keel_defaults_render_help( $help, $help_id ); ?>
 							</td>
 						</tr>

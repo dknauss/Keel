@@ -302,6 +302,12 @@ msgstr ""
 msgid "%3$s is set to %1$s for every site in the network, but the main site is served from %2$s. Keel can hold back email on sites it treats as %1$s, and other plugins may turn features off."
 msgstr ""
 
+#. translators: %s: URL of the current user's profile screen.
+#: includes/admin-ux.php:1594
+#, php-format
+msgid "Your profile has “Show Toolbar when viewing site” turned off, so WordPress shows you no toolbar on the site for Keel to auto-hide. To try Auto-hide yourself, turn it on in <a href=\"%s\">your profile</a>."
+msgstr ""
+
 #: includes/autoload-diagnostics.php:24
 #: includes/autoload-diagnostics.php:339
 msgid "Largest autoloaded options"
@@ -2959,7 +2965,7 @@ msgid "Front-End Admin Bar"
 msgstr ""
 
 #: includes/strings.php:230
-msgid "Shows, hides, or auto-hides the toolbar at the top of the site for logged-in users."
+msgid "Shows, hides, or auto-hides the site toolbar for logged-in users, except those whose profile has “Show Toolbar when viewing site” turned off."
 msgstr ""
 
 #: includes/strings.php:232

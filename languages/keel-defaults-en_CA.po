@@ -1109,7 +1109,7 @@ msgid "Holds back outgoing email on staging, development, and local copies of th
 msgstr ""
 
 #: includes/strings.php:230
-msgid "Shows, hides, or auto-hides the toolbar at the top of the site for logged-in users."
+msgid "Shows, hides, or auto-hides the site toolbar for logged-in users, except those whose profile has “Show Toolbar when viewing site” turned off."
 msgstr ""
 
 #: includes/strings.php:287
