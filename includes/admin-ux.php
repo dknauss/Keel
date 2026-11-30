@@ -1511,7 +1511,15 @@ function keel_defaults_auto_hide_admin_bar_css() {
 	ob_start();
 	?>
 		@media (hover: hover) and (pointer: fine) {
-			html {
+			/*
+			 * `html:root`, not `html`: core's bump CSS (`html { margin-top: 32px
+			 * !important; }`) has the same importance, so with equal specificity
+			 * whichever prints last wins. Optimizers that concatenate or move
+			 * inline CSS (Jetpack Boost, for one) can print core's rule after
+			 * this one and leave a blank 32px strip. The extra pseudo-class wins
+			 * in any order.
+			 */
+			html:root {
 				margin-top: 0 !important;
 			}
 			/*
@@ -1555,6 +1563,37 @@ function keel_defaults_auto_hide_admin_bar_css() {
 		}
 	<?php
 	return (string) ob_get_clean();
+}
+
+/**
+ * A note for the settings screen when Auto-hide can't reach the current user.
+ *
+ * Auto-hide styles the toolbar WordPress draws; it never draws one. A user who
+ * unticked "Show Toolbar when viewing site" in their profile gets no front-end
+ * toolbar at all, so Keel emits nothing for them and Auto-hide looks broken.
+ * Keel leaves that per-user choice alone, so it says so instead.
+ *
+ * @param string $key Schema key.
+ * @return string HTML (a link to the profile screen), or '' when no note applies.
+ */
+function keel_defaults_admin_bar_profile_note( $key ) {
+	if ( 'frontend_admin_bar_behavior' !== $key || 'auto_hide' !== keel_defaults_get( $key ) ) {
+		return '';
+	}
+	if ( ! function_exists( 'get_user_option' ) || ! function_exists( 'get_current_user_id' ) ) {
+		return '';
+	}
+
+	// Core stores the profile checkbox as the string 'true' or 'false'; unset means shown.
+	if ( 'false' !== get_user_option( 'show_admin_bar_front', get_current_user_id() ) ) {
+		return '';
+	}
+
+	return sprintf(
+		/* translators: %s: URL of the current user's profile screen. */
+		__( 'Your profile has “Show Toolbar when viewing site” turned off, so WordPress shows you no toolbar on the site for Keel to auto-hide. To try Auto-hide yourself, turn it on in <a href="%s">your profile</a>.', 'keel-defaults' ),
+		esc_url( admin_url( 'profile.php' ) )
+	);
 }
 
 /**

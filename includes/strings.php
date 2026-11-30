@@ -227,7 +227,7 @@ function keel_defaults_strings() {
 		),
 		'frontend_admin_bar_behavior'     => array(
 			'label'   => __( 'Front-End Admin Bar', 'keel-defaults' ),
-			'help'    => __( 'Shows, hides, or auto-hides the toolbar at the top of the site for logged-in users.', 'keel-defaults' ),
+			'help'    => __( 'Shows, hides, or auto-hides the site toolbar for logged-in users, except those whose profile has “Show Toolbar when viewing site” turned off.', 'keel-defaults' ),
 			'choices' => array(
 				''                => __( 'Leave unchanged (WordPress default)', 'keel-defaults' ),
 				'hide_non_admins' => __( 'Hide for non-admins', 'keel-defaults' ),

@@ -424,6 +424,15 @@ Default: Leave unchanged (WordPress default).
 
 The WordPress toolbar shown across the top of the site for logged-in users. Hide it for non-admins or everyone, or auto-hide it so it slides out of the way and returns on hover or keyboard focus (desktop only).
 
+This setting works on top of a choice each user makes for themselves. Every profile has a checkbox, “Show Toolbar when viewing site,” and when a user unticks it, WordPress draws no toolbar for them on the front end. Keel leaves that choice alone, so:
+
+- **Leave unchanged** and **Auto-hide** can’t show a toolbar a user has turned off in their profile. Auto-hide has nothing to hide for that user, so it looks as if it isn’t working.
+- **Hide for non-admins** and **Hide for everyone** win over a profile that shows the toolbar.
+
+If Auto-hide seems to do nothing, check your own profile under Users → Profile first. Keel’s settings screen warns you when Auto-hide is chosen and your profile hides the toolbar.
+
+Auto-hide also removes the space WordPress reserves above the page for the toolbar, even when a caching or optimization plugin moves WordPress’s own CSS for that space after Keel’s.
+
 <a id="admin_menu_width"></a>
 
 ### Admin Menu Width
