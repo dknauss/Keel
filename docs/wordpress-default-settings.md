@@ -1412,7 +1412,7 @@ Stops the generator tag broadcasting your exact core version.
 
 Deliberately **not** on by default, because this is obscurity rather than hardening. It does
 not make an out-of-date site any safer, and it is not even a complete cover: the version still
-leaks through asset query strings (`?ver=`), feeds, and readme files. What it genuinely buys is
+leaks through asset query strings (`?ver=`) and `readme.html`. (Feeds lose their generator tag too.) What it genuinely buys is
 less automated scanner noise in your logs — worth opting into, not worth presenting as
 security.
 

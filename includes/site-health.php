@@ -93,7 +93,7 @@ function keel_defaults_site_health_login_answers() {
 	$on = keel_defaults_enabled( 'uniform_login_answers' );
 
 	$covered = '<p>' . esc_html__( 'Covered: failed sign-ins on the login form at wp-login.php (including the session-expired re-login and forms that post to it) and requests on its lost-password form.', 'keel-defaults' ) . '</p>';
-	$not     = '<p>' . esc_html__( 'Not covered: registration, the profile and user-edit screens, the reset-link screens, lost-password response time (a real account still takes a little longer), login attempt limiting, REST requests signed with an application password, and the messages of login forms other plugins render themselves, such as WooCommerce My Account (their sign-in time is evened out too; XML-RPC already gives one message).', 'keel-defaults' ) . '</p>';
+	$not     = '<p>' . esc_html__( 'Not covered: registration, the profile and user-edit screens, the reset-link screens, lost-password response time (a real account still takes a little longer), login attempt limiting, REST requests signed with an application password, and the messages of login forms other plugins render through wp_signon(), such as WooCommerce My Account. Those forms still get the evened-out sign-in time. XML-RPC needs nothing from Keel here: WordPress already gives every failed XML-RPC sign-in the same message.', 'keel-defaults' ) . '</p>';
 	$link    = keel_defaults_setting_link( 'uniform_login_answers', __( 'Login Answers', 'keel-defaults' ) );
 
 	if ( $on ) {
@@ -108,6 +108,17 @@ function keel_defaults_site_health_login_answers() {
 		) . '</p>';
 	}
 
+	/*
+	 * A network shares one users table, so this site's answer is only half the
+	 * story: any one site with Login Answers off confirms accounts for all of
+	 * them, and nothing on this site can see that. Say so unless network policy
+	 * already decides the setting for every site.
+	 */
+	$network = '';
+	if ( is_multisite() && ! ( function_exists( 'keel_defaults_network_manages' ) && keel_defaults_network_manages( 'uniform_login_answers' ) ) ) {
+		$network = '<p>' . esc_html__( 'This result covers this site only. Every site on the network shares one list of accounts, so any site with Login Answers off still tells visitors which accounts exist on all of them. To cover every site, a Super Admin can set Login Answers under Network Admin → Settings → Network Policy.', 'keel-defaults' ) . '</p>';
+	}
+
 	return array(
 		'label'       => $label,
 		'status'      => $on ? 'good' : 'recommended',
@@ -115,7 +126,7 @@ function keel_defaults_site_health_login_answers() {
 			'label' => __( 'Security', 'keel-defaults' ),
 			'color' => $on ? 'blue' : 'orange',
 		),
-		'description' => $description . $covered . $not,
+		'description' => $description . $network . $covered . $not,
 		'actions'     => $on ? '' : sprintf(
 			'<p><a href="%s">%s</a></p>',
 			esc_url( admin_url( 'options-general.php?page=keel' ) ),

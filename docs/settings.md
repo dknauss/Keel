@@ -53,7 +53,7 @@ Removes `pingback.ping` — a spam/reflection-DDoS vector — and the `X-Pingbac
 
 Switch: “Allow remote publishing (blogging apps).” Off by default.
 
-Removes credential-authenticated `wp.*/metaWeblog/MT/blogger` methods and the RSD link. Leave it on while Jetpack is active unless connection and feature testing proves it unnecessary.
+While this is off, Keel removes the `wp.*`, `metaWeblog.*`, `mt.*`, and `blogger.*` methods that sign in with a username and password, and drops the RSD discovery link from the page head. Turn it on for a desktop or mobile blogging app that publishes over XML-RPC. If Jetpack is active, test its connection and the features you use with this off before you leave it off.
 
 <a id="xmlrpc_allow_multicall"></a>
 
@@ -71,6 +71,8 @@ Switch: “Block the endpoint entirely (returns 403).” Off by default.
 
 Strictest tier — `xmlrpc.php` answers 403 for every request. Leave XML-RPC reachable while Jetpack is active, unless connection and feature testing proves Jetpack no longer needs it. The XML-RPC tab under Help on Keel’s settings screen explains why this runs inside WordPress and when blocking further out is better.
 
+Whatever these four switches say, Keel always removes core’s two test methods, `demo.sayHello` and `demo.addTwoNumbers`. They do nothing a site needs, and their only callers are scanners checking whether the endpoint answers.
+
 <a id="disable_application_passwords"></a>
 
 ### Application Passwords
@@ -85,7 +87,9 @@ Application passwords are hashed, revocable, per-application credentials for RES
 
 Switch: “Answer failed logins and password resets the same whether or not the account exists.” On by default.
 
-WordPress tells visitors whether an account exists: the login form gives an unknown username, an unknown email address and a wrong password three different messages, and the lost-password form answers "Check your email" only for a real account. With this on, every failed sign-in gets one message that repeats nothing typed and takes about as long for an unknown account as for a real one, and every reset request is sent to "Check your email", whether or not an account exists. Mail still goes only to real accounts, so a mistyped address gets no mail and no error. Covered: the login form at `wp-login.php` (including the session-expired re-login and forms that post to it) and its lost-password form. Not covered: registration, the profile and user-edit screens, the reset-link screens, lost-password response time (a real account still takes a little longer, because WordPress stores a reset key and sends mail), login attempt limiting, REST requests signed with an application password, and the messages of login forms other plugins render themselves, such as WooCommerce My Account (their sign-in time is evened out too; XML-RPC already gives one message). On multisite, a site’s lost-password link leads to the main site’s form when the site’s address has no path of its own (every site on a subdomain network, and any site with its own domain), so the main site’s setting, or network policy, decides it. A site at a path such as `/blog/` serves its own form.
+WordPress tells visitors whether an account exists: the login form gives an unknown username, an unknown email address and a wrong password three different messages, and the lost-password form answers "Check your email" only for a real account. With this on, every failed sign-in gets one message that repeats nothing typed and takes about as long for an unknown account as for a real one, and every reset request is sent to "Check your email", whether or not an account exists. Mail still goes only to real accounts, so a mistyped address gets no mail and no error. Covered: the login form at `wp-login.php` (including the session-expired re-login and forms that post to it) and its lost-password form. Not covered: registration, the profile and user-edit screens, the reset-link screens, lost-password response time (a real account still takes a little longer, because WordPress stores a reset key and sends mail), login attempt limiting, REST requests signed with an application password, and the messages of login forms other plugins render themselves through `wp_signon()`, such as WooCommerce My Account. Those forms still get the evened-out sign-in time. XML-RPC needs nothing from Keel here: core already answers every failed XML-RPC sign-in with the same message.
+
+On multisite, every site shares one list of accounts, so this protects them only if every site has it on. One site with Login Answers off tells anyone which accounts exist on the whole network, and Site Health on the other sites can’t see that. A Super Admin can turn it on for every site at once under Network Admin → Settings → Network Policy. Also on multisite, a site’s lost-password link leads to the main site’s form when the site’s address has no path of its own (every site on a subdomain network, and any site with its own domain), so the main site’s setting, or network policy, decides it. A site at a path such as `/blog/` serves its own form.
 
 <a id="require_strong_passwords"></a>
 
@@ -199,7 +203,7 @@ Removes the `unfiltered_html` capability from Editors and every non-Administrato
 
 Switch: “Remove the WordPress version fingerprint.” Off by default.
 
-Strips the generator meta tag. Obscurity, not hardening — it trims scanner noise but does not make an out-of-date site any safer, and the version still leaks from asset query strings and feeds.
+Removes the generator tag that names the WordPress version from the page head and from feeds. That is obscurity, not hardening. It trims scanner noise but doesn’t make an out-of-date site any safer, and the version still shows in the `?ver=` query strings on core scripts and styles and in the `readme.html` file WordPress ships.
 
 <a id="security_headers"></a>
 
@@ -215,7 +219,7 @@ Switch: “Send baseline security headers.” On by default.
 
 Default: SAMEORIGIN — only this site may frame it.
 
-Controls who may embed this site in an iframe. `SAMEORIGIN` permits framing only by this site and can block previews embedded on WordPress.com, partner sites, or other preview tools. Choose Leave unchanged if cross-origin previews or embeds are needed. This stops Keel adding the header; it does not remove a restriction set by your host, CDN, or another plugin. Test the preview after changing this setting.
+Controls who may embed this site in an iframe, by sending an `X-Frame-Options` header. `DENY` stops every site, this one included, from framing it. `SAMEORIGIN` permits framing only by this site, which is what the Customizer and other same-site previews need. Either one can block previews embedded on WordPress.com, partner sites, or other preview tools. Choose Leave unchanged if cross-origin previews or embeds are needed. This stops Keel adding the header; it does not remove a restriction set by your host, CDN, or another plugin. Test the preview after changing this setting.
 
 <a id="disable_ai_connectors"></a>
 
@@ -233,7 +237,14 @@ Turns off WordPress 7.0 AI provider connectors via the `wp_supports_ai` gate and
 
 Default: Maintenance/security releases only — recommended.
 
-Chooses which core updates install automatically. Minor releases are maintenance and security fixes; major releases are feature updates that can break incompatible themes and plugins. If an explicit `wp-config.php` policy exists, it takes precedence, and then this control is locked.
+Chooses which core updates install automatically. Minor releases are maintenance and security fixes; major releases are feature updates that can break incompatible themes and plugins.
+
+- **Maintenance/security releases only**, the default, installs minor releases and leaves major ones for you.
+- **All stable releases** installs major releases too.
+- **No automatic core releases** turns core auto-updates off, security releases included. Choose it only when someone installs releases by hand or the host does it on a schedule. Site Health then says you install security releases yourself, and its Security patch status check tells you when one is waiting.
+- **Leave unchanged** lets WordPress, the host, or another plugin decide.
+
+If `wp-config.php` sets `WP_AUTO_UPDATE_CORE`, that wins, and this control is locked. If it sets `AUTOMATIC_UPDATER_DISABLED` or `DISALLOW_FILE_MODS`, WordPress installs no background updates at all, and this control, the plugin and theme policies, and Translations all say so. On multisite, WordPress updates core once for the whole network, so network policy or the main site’s setting decides.
 
 <a id="plugin_auto_update_policy"></a>
 
@@ -257,7 +268,7 @@ Applies to all eligible code updates, without a minor-only channel. Leave unchan
 
 Switch: “Automatically update translation files.” On by default.
 
-Installs available WordPress, plugin, and theme language updates. Plugin and theme code updates use the Plugin Auto-Updates and Theme Auto-Updates policies; Leave unchanged preserves WordPress’s per-item choices.
+Installs available WordPress, plugin, and theme language updates. Turn it off and Keel stops WordPress installing them automatically; you can still install them from the Updates screen. Plugin and theme code updates use the Plugin Auto-Updates and Theme Auto-Updates policies. On multisite, network policy or the main site’s setting decides, because the language files are shared.
 
 ## Content and Public Surfaces
 
@@ -275,7 +286,7 @@ Closes comments everywhere, hides existing threads, defaults new content to clos
 
 Switch: “Close pingbacks and trackbacks on new posts by default.” On by default.
 
-New posts start with pingbacks and trackbacks closed.
+New posts start with pingbacks and trackbacks closed, and publishing a post no longer sends pingbacks to the sites it links to. These are the two pingback boxes under Settings → Discussion, and while this is on they show unchecked whatever was saved there. Posts that already exist keep the setting they have.
 
 <a id="disable_self_pingbacks"></a>
 
@@ -307,7 +318,7 @@ Sends thin attachment pages to the parent post, or to the file itself when the m
 
 Switch: “Disable random post redirects.” On by default.
 
-WordPress 7.2 answers `/random/`, `/random/category/{slug}/`, `/random/author/{slug}/`, and `?random` on any archive with a redirect to a random published post. A site that never asked for them gets new public addresses that a page cache cannot absorb: each redirect is sent uncacheable, and on a site without a persistent object cache some requests still sort posts randomly in the database. Any published post without a password can come up, including one an SEO plugin marks noindex, and so can posts of any public custom post type with an archive. Random author requests are closed by Author Archives, not by this setting: while Author Archives is off they return a 404 either way. This returns false from `wp_enable_random_content_redirect`, which drops the rewrite rules and hides the Random base field on the Permalinks screen.
+WordPress 7.2 answers `/random/`, `/random/category/{slug}/`, `/random/author/{slug}/`, and `?random` on any archive with a redirect to a random published post. A site that never asked for them gets new public addresses that a page cache cannot absorb: each redirect is sent uncacheable, and on a site without a persistent object cache some requests still sort posts randomly in the database. Any published post without a password can come up, including one an SEO plugin marks noindex, and so can posts of any public custom post type with an archive. Random author requests are closed by [Author Archives](#disable_author_archives), not by this setting: while Author Archives is on, the default, they answer 404 for every author, whether this setting is on or off. This returns false from `wp_enable_random_content_redirect`, which drops the rewrite rules and hides the Random base field on the Permalinks screen.
 
 <a id="disable_emojis"></a>
 
@@ -315,7 +326,7 @@ WordPress 7.2 answers `/random/`, `/random/category/{slug}/`, `/random/author/{s
 
 Switch: “Disable the emoji detection script.” On by default.
 
-Removes the emoji detection script and its styles from every page.
+Removes the emoji detection script and its styles from the front end and the admin, the emoji plugin from the Classic editor, and the emoji images WordPress swaps into feeds and email. Browsers draw emoji themselves now, so readers still see them.
 
 <a id="disable_post_passwords"></a>
 
@@ -403,7 +414,7 @@ A database copied from production brings real addresses and whatever mail servic
 
 Switch: “Search titles only in admin list tables.” Off by default.
 
-Admin list-table searches match titles only, which is faster on big sites.
+Searches on the Posts, Pages, Media list, and custom post type screens match post titles only, not content or excerpts, which is faster on big sites. It needs WordPress 6.2 or later. The Media grid, the Users and Comments screens, and front-end search are unchanged.
 
 <a id="frontend_admin_bar_behavior"></a>
 
@@ -461,7 +472,7 @@ Removes the Remember Me checkbox from the login form, so every login uses the Re
 
 Default: 2 days.
 
-How long a login stays signed in. WordPress’s default is 2 days.
+How long a login stays signed in. WordPress’s default is 2 days. While both lengths match WordPress’s defaults, Keel adds nothing. Change either one and Keel sets both lengths late enough that another plugin filtering `auth_cookie_expiration` at the usual priority can’t quietly undo them. A new length applies at the next login; people already signed in keep the cookie they have.
 
 <a id="remember_me_days"></a>
 
@@ -469,7 +480,7 @@ How long a login stays signed in. WordPress’s default is 2 days.
 
 Default: 14 days.
 
-How long a remembered login stays signed in. WordPress’s default is 14 days. It cannot be shorter than the Regular Session Length.
+How long a remembered login stays signed in. WordPress’s default is 14 days. It can’t be shorter than the Regular Session Length; Keel raises it to match, so ticking Remember Me never shortens a login.
 
 ## Branding
 
@@ -489,4 +500,4 @@ The default logo links to wordpress.org, off your site. Left untouched by defaul
 
 Switch: “Slow background admin polling.” Off by default.
 
-Slows admin polling to 60 seconds and drops it on the dashboard home. Off by default: Heartbeat also powers autosave and post-lock warnings, so enabling this will make them update less often.
+Slows admin polling to 60 seconds and drops it on the dashboard home. Off by default: Heartbeat also powers autosave and post-lock warnings, so turning this on makes them update less often. Filters: `keel_heartbeat_interval` sets the interval, and returning false from `keel_heartbeat_drop_on_dashboard` keeps Heartbeat running on the dashboard.
