@@ -76,7 +76,7 @@ Switch: “Block the endpoint entirely (returns 403).” Off by default.
 
 Strictest tier — `xmlrpc.php` answers 403 for every request. Leave XML-RPC reachable while Jetpack is active, unless connection and feature testing proves Jetpack no longer needs it. The XML-RPC tab under Help on Keel’s settings screen explains why this runs inside WordPress and when blocking further out is better.
 
-Whatever these four switches say, Keel always removes core’s two test methods, `demo.sayHello` and `demo.addTwoNumbers`. They do nothing a site needs, and their only callers are scanners checking whether the endpoint answers.
+Whatever the four XML-RPC switches say, Keel always removes core’s two test methods, `demo.sayHello` and `demo.addTwoNumbers`. They do nothing a site needs, and their only callers are scanners checking whether the endpoint answers.
 
 <a id="disable_application_passwords"></a>
 
