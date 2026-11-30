@@ -66,11 +66,11 @@ $template_comment = "<!--\nCounterpart: ported — owner/repo#123\nCounterpart: 
 
 $valid = array(
 	'ported, with an owner/repo reference' => "## Counterpart\n\nCounterpart: ported — dknauss/Keel#196\n",
-	'pending, with a GitHub link'          => "Counterpart: pending — https://github.com/dknauss/Keel/issues/200 (needs the floor first)\n",
+	'pending, with a GitHub link'          => "Counterpart: pending — https://github.com/newlocalmedia/Keel/issues/200 (needs the floor first)\n",
 	'not applicable, with a reason'        => "Counterpart: not applicable — Keel-only test harness\n",
 	'any case, and an ASCII hyphen'        => "Counterpart: Not applicable - docs only\n",
 	'the template examples in a comment'   => $template_comment . "Counterpart: ported — dknauss/Keel#196\n",
-	'ported, with a commit URL'            => "Counterpart: ported — https://github.com/dknauss/Keel/commit/f4d2a61\n",
+	'ported, with a commit URL'            => "Counterpart: ported — https://github.com/newlocalmedia/Keel/commit/f4d2a61\n",
 	// Agency Experience is a private repository, so a commit is the reference.
 	'ported, with an AX commit'            => "Counterpart: ported — AX commit f4d2a61 (the fix; the Site Health check is queued)\n",
 	'ported, with a full AX commit hash'   => "Counterpart: ported — AX commit f4d2a61c0de1234567890abcdef1234567890abc\n",
@@ -89,7 +89,7 @@ $invalid = array(
 	'ported without a reference'         => array( "Counterpart: ported — the other one\n", 'owner/repo#N' ),
 	'pending without a tracker'          => array( "Counterpart: pending — later\n", 'owner/repo#N' ),
 	'pending, citing an AX commit'       => array( "Counterpart: pending — AX commit f4d2a61\n", 'where the port is tracked' ),
-	'pending, citing a commit URL'       => array( "Counterpart: pending — https://github.com/dknauss/Keel/commit/f4d2a61\n", 'where the port is tracked' ),
+	'pending, citing a commit URL'       => array( "Counterpart: pending — https://github.com/newlocalmedia/Keel/commit/f4d2a61\n", 'where the port is tracked' ),
 	'an AX commit with no hash'          => array( "Counterpart: ported — AX commit\n", 'AX commit' ),
 	'an AX commit that is not a hash'    => array( "Counterpart: ported — AX commit latest\n", 'AX commit' ),
 	// The plugin's old name is retired: a new line cites Agency Experience.

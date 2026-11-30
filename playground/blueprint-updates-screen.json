@@ -22,7 +22,7 @@
       "step": "installPlugin",
       "pluginData": {
         "resource": "url",
-        "url": "https://wordpress-playground-cors-proxy.net/?https://github.com/dknauss/Keel/archive/refs/heads/codex/updates-screen-verification.zip"
+        "url": "https://wordpress-playground-cors-proxy.net/?https://github.com/newlocalmedia/Keel/archive/refs/heads/codex/updates-screen-verification.zip"
       },
       "options": {
         "activate": true,

@@ -1,6 +1,6 @@
 # Bounded HIBP budget verification — 2026-10-23
 
-Status: implemented and verified in [PR #316](https://github.com/dknauss/Keel/pull/316); unreleased. No version bump or release. #313 (`fb121e0`) and #314 (`1d754a9`) are merged and unreleased. AX port is merged as commit `f628cb8d668c581beb43cffa26620783f384657a`; [#315](https://github.com/dknauss/Keel/issues/315) is closed.
+Status: implemented and verified in [PR #316](https://github.com/newlocalmedia/Keel/pull/316); unreleased. No version bump or release. #313 (`fb121e0`) and #314 (`1d754a9`) are merged and unreleased. AX port is merged as commit `f628cb8d668c581beb43cffa26620783f384657a`; [#315](https://github.com/newlocalmedia/Keel/issues/315) is closed.
 
 **Amended 2026-11-10.** The range cache this record verifies has been removed: no reply is retained and the allowance is one row. The bucket, lease, diagnostic and scope evidence below still describes the current code; the cache, slot and publication evidence is history. See the [2026-11-10 record](breach-lookup-storage-2026-11-10.md).
 
@@ -39,7 +39,7 @@ A cached hit deliberately costs **one authoritative DB query**. In this local ru
 
 ## MySQL/MariaDB, multisite and persistent cache
 
-[Database matrix run](https://github.com/dknauss/Keel/actions/runs/39998358729), runtime commit `6201731`, and [durable sanitized matrix summary](evidence/hibp-budget-database-matrix-2026-10-23.json): all four cells passed **17 cases each**, plus two additional cases after site-only activation on a child site.
+[Database matrix run](https://github.com/newlocalmedia/Keel/actions/runs/39998358729), runtime commit `6201731`, and [durable sanitized matrix summary](evidence/hibp-budget-database-matrix-2026-10-23.json): all four cells passed **17 cases each**, plus two additional cases after site-only activation on a child site.
 
 | Database | WordPress / PHP | Main suite | Child site-only |
 | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ MariaDB with the real WordPress database adapter, before the passing full lab ru
 
 ## Regression gates and remaining limits
 
-All 81 standalone test scripts pass, along with WPCS, PHP compatibility, syntax lint, the scoped PHPStan pilot and 43 invalid static-contract cases. The ordinary PR CI passed PHP 7.4–8.5; [runtime-head CI](https://github.com/dknauss/Keel/actions/runs/39998358766) is green. Catalogs were regenerated; the setting count remains 44 and version remains 0.8.0.
+All 81 standalone test scripts pass, along with WPCS, PHP compatibility, syntax lint, the scoped PHPStan pilot and 43 invalid static-contract cases. The ordinary PR CI passed PHP 7.4–8.5; [runtime-head CI](https://github.com/newlocalmedia/Keel/actions/runs/39998358766) is green. Catalogs were regenerated; the setting count remains 44 and version remains 0.8.0.
 
 The independent review's lost-lease diagnostic gap and capacity-only fractional-credit loss were fixed and covered. Uninstall now deletes the 65 known names directly after API cleanup, because a stale option-miss cache can otherwise hide rows created by SQL. Legacy prefix entries are neither scanned nor migrated on password requests; existing TTL/uninstall cleanup remains. Deactivation retains the fixed authority. The AX port is merged and #316 records its counterpart commit; the former pending-port release-sweep gate is resolved. Neither implementation is released by this work.
 

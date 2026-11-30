@@ -55,7 +55,7 @@ severity report; the duplicated standalone test fixture is Keel-only.
 Opened the public README link in headless Google Chrome 155.0.8059.85 using
 Playwright, with a fresh browser context:
 
-[Conflict diagnostics demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dknauss/Keel/main/playground/blueprint-conflict-diagnostics.json).
+[Conflict diagnostics demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Keel/main/playground/blueprint-conflict-diagnostics.json).
 
 The published rolling build booted on WordPress 7.1.3 and landed on `/wp-admin/`.
 The Plugins screen explicitly showed these four plugins active:
@@ -95,16 +95,16 @@ The subsequent post-merge verification is recorded below.
 
 ## Post-merge CI and rolling Playground verification — 2026-10-25
 
-[PR #336](https://github.com/dknauss/Keel/pull/336) merged as
+[PR #336](https://github.com/newlocalmedia/Keel/pull/336) merged as
 `9443be08382151027eba3c88ac282d10f52444ad` on 2026-10-24. Checked the completed
 post-merge runs for that exact commit on 2026-10-25:
 
 | Workflow | Result |
 | --- | --- |
-| [CI](https://github.com/dknauss/Keel/actions/runs/40135112659) | Passed, including PHP 7.4–8.5, coding standards, compatibility, PHPStan, static contracts, unit tests, JavaScript/CSS lint, and **Republish the rolling build**. Both the build and upload steps succeeded. |
-| [Security analysis](https://github.com/dknauss/Keel/actions/runs/40135112633) | Passed. |
-| [HTTP authorization lab](https://github.com/dknauss/Keel/actions/runs/40135112627) | Passed. |
-| [Focused accessibility lab](https://github.com/dknauss/Keel/actions/runs/40135112643) | Passed. |
+| [CI](https://github.com/newlocalmedia/Keel/actions/runs/40135112659) | Passed, including PHP 7.4–8.5, coding standards, compatibility, PHPStan, static contracts, unit tests, JavaScript/CSS lint, and **Republish the rolling build**. Both the build and upload steps succeeded. |
+| [Security analysis](https://github.com/newlocalmedia/Keel/actions/runs/40135112633) | Passed. |
+| [HTTP authorization lab](https://github.com/newlocalmedia/Keel/actions/runs/40135112627) | Passed. |
+| [Focused accessibility lab](https://github.com/newlocalmedia/Keel/actions/runs/40135112643) | Passed. |
 
 The HIBP budget database lab runs on pull requests or manual dispatch, not pushes
 to `main`. Its four MySQL/MariaDB combinations passed before merge; it was not
@@ -112,7 +112,7 @@ rerun as a post-merge workflow.
 
 ### Published rolling artifact
 
-The [rolling `latest` release](https://github.com/dknauss/Keel/releases/tag/latest)
+The [rolling `latest` release](https://github.com/newlocalmedia/Keel/releases/tag/latest)
 identified its build as `Rolling build of main (9443be0)`. Its `keel.zip` asset
 (ID `673380331`, 314,921 bytes) was uploaded at `2026-10-24T21:39:35Z`.
 

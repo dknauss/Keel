@@ -30,4 +30,4 @@ Download `keel.zip` below to install by hand, or update from **Plugins** in wp-a
 * Publish the rolling build to a branch, not a release (#394)
 * readme: lead with what Keel does for the site owner (#397)
 
-**Full diff:** https://github.com/dknauss/Keel/compare/v0.9.2...v0.10.0
+**Full diff:** https://github.com/newlocalmedia/Keel/compare/v0.9.2...v0.10.0

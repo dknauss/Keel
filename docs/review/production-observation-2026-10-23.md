@@ -8,11 +8,11 @@ callback paths, raw option payloads and credentials are withheld.
 ## CI and merged development state
 
 - #318 merged as `0a619bdfb1cedc8c6303b967cb099b00b5f0dfd8`.
-- [Post-merge CI](https://github.com/dknauss/Keel/actions/runs/40027700735)
+- [Post-merge CI](https://github.com/newlocalmedia/Keel/actions/runs/40027700735)
   passed, including lint, unit tests, compatibility/static checks, PHP 7.4–8.5
   and the existing rolling-build job. No version tag or WordPress.org deployment
   was requested or run for this observation.
-- The [latest scheduled live core matrix](https://github.com/dknauss/Keel/actions/runs/39916543989)
+- The [latest scheduled live core matrix](https://github.com/newlocalmedia/Keel/actions/runs/39916543989)
   passed at its October 23 run on `8bab3b7`. It predates #318; it is not a new
   matrix run on the observation branch.
 - #318's browser evidence and cleanup correction are merged and unreleased.

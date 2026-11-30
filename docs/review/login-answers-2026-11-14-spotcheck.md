@@ -13,7 +13,7 @@
 
 This is the Tier 3 separate spot-check from the
 [QA and AI-testing process](https://github.com/dknauss/agent-skills/blob/trunk/docs/qa-process.md).
-It covers PR [#380](https://github.com/dknauss/Keel/pull/380) at `04276f6`.
+It covers PR [#380](https://github.com/newlocalmedia/Keel/pull/380) at `04276f6`.
 
 ## Who did what
 

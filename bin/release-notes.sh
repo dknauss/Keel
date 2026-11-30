@@ -15,7 +15,7 @@ set -euo pipefail
 VERSION="${1:?usage: bin/release-notes.sh X.Y.Z}"
 VERSION="${VERSION#v}"
 TAG="v${VERSION}"
-REPO_URL="https://github.com/dknauss/Keel"
+REPO_URL="https://github.com/newlocalmedia/Keel"
 
 if git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
 	REF="$TAG"

@@ -21,8 +21,8 @@ msgid "Keel Defaults"
 msgstr "Keel Defaults"
 
 #. Plugin URI of the plugin
-msgid "https://github.com/dknauss/keel"
-msgstr "https://github.com/dknauss/keel"
+msgid "https://github.com/newlocalmedia/Keel"
+msgstr "https://github.com/newlocalmedia/Keel"
 
 #. Description of the plugin
 msgid "39 sane WordPress defaults, each one a switch you can see and turn off — security, updates, privacy, UX, and performance."

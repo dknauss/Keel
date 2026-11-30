@@ -13,7 +13,7 @@ blueprint = {
     "constants": {"DISABLE_WP_CRON": True},
     "login": True,
     "steps": [
-        {"step": "installPlugin", "pluginData": {"resource": "url", "url": "https://wordpress-playground-cors-proxy.net/?https://github.com/dknauss/Keel/archive/refs/heads/codex/updates-screen-verification.zip"}, "options": {"activate": True, "targetFolderName": "keel-defaults"}, "progress": {"caption": "Installing unreleased Updates-screen branch"}},
+        {"step": "installPlugin", "pluginData": {"resource": "url", "url": "https://wordpress-playground-cors-proxy.net/?https://github.com/newlocalmedia/Keel/archive/refs/heads/codex/updates-screen-verification.zip"}, "options": {"activate": True, "targetFolderName": "keel-defaults"}, "progress": {"caption": "Installing unreleased Updates-screen branch"}},
         {"step": "mkdir", "path": "/wordpress/wp-content/mu-plugins"},
         {"step": "mkdir", "path": "/wordpress/wp-content/plugins/synthetic-keel-demo"},
         {"step": "writeFile", "path": "/wordpress/wp-content/plugins/synthetic-keel-demo/synthetic-keel-demo.php", "data": "<?php\n/* Plugin Name: Synthetic fixture plugin — no real updates */\n"},

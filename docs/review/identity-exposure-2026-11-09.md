@@ -121,9 +121,9 @@ PHP: 7.4`, tested to 7.1, single site and multisite, MySQL/MariaDB and SQLite
 | MariaDB 10.11, WP 7.1.3, PHP 8.3, single | PASS | all 20 probes, this pass |
 | MariaDB 10.11, WP 7.1.3, PHP 8.3, multisite (network-activated) | PASS | all 20 probes, this pass |
 | SQLite (sqlite-database-integration 3.1.3), WP 7.1.3, PHP 8.3, single | PASS | server-side probes; browser probes NOT RUN on SQLite |
-| MySQL 8, WP 6.4 branch, PHP 7.4, single (floor) | PASS (server side) | [run 42570619640](https://github.com/dknauss/Keel/actions/runs/42570619640), row `6.4-floor`; browser probes NOT RUN |
-| MySQL 8, WP 6.9 branch, PHP 8.2, multisite + Redis | PASS (server side, incl. P15, P19) | [run 42570619640](https://github.com/dknauss/Keel/actions/runs/42570619640), row `6.9-multisite` |
-| MySQL 8, WP 6.8 (fr_FR) / 6.9 / 7.0 branches, PHP 8.2, single | PASS (server side) | [run 42570619640](https://github.com/dknauss/Keel/actions/runs/42570619640), rows `6.8-fr`, `6.9-operable-minor`, `6.9-operable-majors`, `7.0-line` |
+| MySQL 8, WP 6.4 branch, PHP 7.4, single (floor) | PASS (server side) | [run 42570619640](https://github.com/newlocalmedia/Keel/actions/runs/42570619640), row `6.4-floor`; browser probes NOT RUN |
+| MySQL 8, WP 6.9 branch, PHP 8.2, multisite + Redis | PASS (server side, incl. P15, P19) | [run 42570619640](https://github.com/newlocalmedia/Keel/actions/runs/42570619640), row `6.9-multisite` |
+| MySQL 8, WP 6.8 (fr_FR) / 6.9 / 7.0 branches, PHP 8.2, single | PASS (server side) | [run 42570619640](https://github.com/newlocalmedia/Keel/actions/runs/42570619640), rows `6.8-fr`, `6.9-operable-minor`, `6.9-operable-majors`, `7.0-line` |
 | 100k users | PASS on MariaDB only | not run on SQLite or MySQL 8 |
 | SQLite, multisite | NOT RUN | not attempted in this pass |
 

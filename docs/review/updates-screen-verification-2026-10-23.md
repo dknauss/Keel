@@ -102,7 +102,7 @@ then removed.
 
 - All 77 standalone suites, WPCS, PHP compatibility, PHPStan and type contracts
   pass locally (43 invalid contract cases rejected with 46 diagnostics).
-- Six-row live installer matrix: [run 39916543989](https://github.com/dknauss/Keel/actions/runs/39916543989),
+- Six-row live installer matrix: [run 39916543989](https://github.com/newlocalmedia/Keel/actions/runs/39916543989),
   all six rows passed on runtime/test commit `8bab3b7`. Includes PHP 7.4 / WordPress 6.4,
   French locale, persistent-cache multisite, operable minor/major policy variants
   and backward/forward installation flows. These installations occur only in the

@@ -7,7 +7,7 @@ record below.
 
 ## Revision and review
 
-Reviewed and merged [#272](https://github.com/dknauss/Keel/pull/272) as
+Reviewed and merged [#272](https://github.com/newlocalmedia/Keel/pull/272) as
 `25feb0316488b13ba56138acd70233942a6e1724`. No review defects or automated review
 comments. All PR checks passed, including PHP 7.4–8.5, lint/unit and counterpart.
 Local level-6 analysis, 43 negative contract cases / 46 diagnostics, network policy
@@ -96,7 +96,7 @@ was emitted by the logged boundary harness.
 
 ## Live backport installer matrix
 
-[Run 38817444461](https://github.com/dknauss/Keel/actions/runs/38817444461)
+[Run 38817444461](https://github.com/newlocalmedia/Keel/actions/runs/38817444461)
 ran against the exact merged commit and passed all six rows:
 
 - 6.4 floor / PHP 7.4.
@@ -184,23 +184,23 @@ completed functional release checks are no longer an open generic backlog item.
 
 ## 0.6.9 publication follow-up — 2026-10-15
 
-Reviewed [#274](https://github.com/dknauss/Keel/pull/274) with no findings or
+Reviewed [#274](https://github.com/newlocalmedia/Keel/pull/274) with no findings or
 automated review comments; merged as `08ce56850263f212c7dd47e6971670c4c8b3d2aa`.
 The annotated `v0.6.9` tag points to that merge. Metadata, translations and release
 notes were synchronized without changing the PHP 7.4 floor or the 40 defaults.
 
-- [Candidate CI](https://github.com/dknauss/Keel/actions/runs/38822422350)
+- [Candidate CI](https://github.com/newlocalmedia/Keel/actions/runs/38822422350)
   passed, including PHP 7.4–8.5; local analysis, compatibility, contracts, syntax,
   packaging and documentation checks passed.
-- [Final candidate live matrix](https://github.com/dknauss/Keel/actions/runs/38822422201)
+- [Final candidate live matrix](https://github.com/newlocalmedia/Keel/actions/runs/38822422201)
   passed all six rows at `2260976654506471c8d2438fdaca7d19df0f6003`.
   The counterpart sweep was clear. Fresh candidate package installation seeded
   all 40 defaults; browser assets carried version 0.6.9.
-- [Merged main CI](https://github.com/dknauss/Keel/actions/runs/38831182280) passed.
-- [WordPress.org dry run](https://github.com/dknauss/Keel/actions/runs/38831223050)
+- [Merged main CI](https://github.com/newlocalmedia/Keel/actions/runs/38831182280) passed.
+- [WordPress.org dry run](https://github.com/newlocalmedia/Keel/actions/runs/38831223050)
   passed before the protected deployment was approved.
-- [Release/deploy workflow](https://github.com/dknauss/Keel/actions/runs/38831223147)
-  succeeded. [GitHub release](https://github.com/dknauss/Keel/releases/tag/v0.6.9)
+- [Release/deploy workflow](https://github.com/newlocalmedia/Keel/actions/runs/38831223147)
+  succeeded. [GitHub release](https://github.com/newlocalmedia/Keel/releases/tag/v0.6.9)
   published at 18:45 MDT on October 15 (00:45 UTC October 16).
   WordPress.org committed SVN revision **3749515**.
 

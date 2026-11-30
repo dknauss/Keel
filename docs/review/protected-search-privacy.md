@@ -114,8 +114,8 @@ Site Health evidence, as scoped in TODO and ROADMAP.
 
 ## Final CI evidence and upstream classification
 
-[CI on f0c1a17](https://github.com/dknauss/Keel/actions/runs/38836801058)
-passed lint/unit and PHP 7.4–8.5. The [final live matrix](https://github.com/dknauss/Keel/actions/runs/38836840613)
+[CI on f0c1a17](https://github.com/newlocalmedia/Keel/actions/runs/38836801058)
+passed lint/unit and PHP 7.4–8.5. The [final live matrix](https://github.com/newlocalmedia/Keel/actions/runs/38836840613)
 passed all six rows, each reporting all 24 search assertions, including the
 PHP 7.4 / WordPress 6.4 branch and the real MySQL multisite row. The same runtime
 also passed the earlier 20-assertion matrix. The local package contains 41 runtime

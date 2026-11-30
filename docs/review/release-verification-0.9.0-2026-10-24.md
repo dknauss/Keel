@@ -98,16 +98,16 @@ shipped with two reviewed warnings. All eleven were reviewed:
 
 ## Candidate CI and live matrix
 
-- [HIBP budget database lab 40130656812](https://github.com/dknauss/Keel/actions/runs/40130656812):
+- [HIBP budget database lab 40130656812](https://github.com/newlocalmedia/Keel/actions/runs/40130656812):
   passed on `5229780`.
-- [Live matrix 40130655002](https://github.com/dknauss/Keel/actions/runs/40130655002)
+- [Live matrix 40130655002](https://github.com/newlocalmedia/Keel/actions/runs/40130655002)
   on `5229780`: five of six rows passed. `6.9-operable-minor` failed in the
   update-policy notice probe, the only row whose effective policy is `minor`. The
   probe still looked for copy that f4ef852 had shortened. The runtime text was
   right and the probe was stale, so this PR corrects the probe.
-- [Live matrix 40135694060](https://github.com/dknauss/Keel/actions/runs/40135694060)
+- [Live matrix 40135694060](https://github.com/newlocalmedia/Keel/actions/runs/40135694060)
   on `3675a90`: all six rows passed, including `6.9-operable-minor`.
-- [Focused accessibility lab 40135696116](https://github.com/dknauss/Keel/actions/runs/40135696116),
+- [Focused accessibility lab 40135696116](https://github.com/newlocalmedia/Keel/actions/runs/40135696116),
   dispatched with `engines=chromium,firefox,webkit` on `3675a90`: passed in all
   three engines, on the single site and the multisite network, in English and
   Arabic. This is the Firefox and WebKit pass the RC record left open; it

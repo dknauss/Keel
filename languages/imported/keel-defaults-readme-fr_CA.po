@@ -104,8 +104,8 @@ msgid "Keel is especially useful when you build, manage, or maintain many sites 
 msgstr "Keel est particulièrement utile lorsque vous créez, gérez ou entretenez de nombreux sites — ou lorsqu’un site compte trop pour confier ses protections de base à la mémoire."
 
 #. Found in description paragraph.
-msgid "<strong><a href=\"https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dknauss/Keel/main/playground/blueprint-stable.json\">Try Keel live in WordPress Playground</a></strong> — a temporary WordPress site opens in your browser with the current release of Keel already enabled. No hosting, installation, or account required."
-msgstr "<strong><a href=\"https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dknauss/Keel/main/playground/blueprint-stable.json\">Essayer Keel en direct dans WordPress Playground</a></strong> — un site WordPress temporaire s’ouvre dans votre navigateur avec la version actuelle de Keel déjà activée. Aucun hébergement, aucune installation ni aucun compte requis."
+msgid "<strong><a href=\"https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Keel/main/playground/blueprint-stable.json\">Try Keel live in WordPress Playground</a></strong> — a temporary WordPress site opens in your browser with the current release of Keel already enabled. No hosting, installation, or account required."
+msgstr "<strong><a href=\"https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Keel/main/playground/blueprint-stable.json\">Essayer Keel en direct dans WordPress Playground</a></strong> — un site WordPress temporaire s’ouvre dans votre navigateur avec la version actuelle de Keel déjà activée. Aucun hébergement, aucune installation ni aucun compte requis."
 
 #. Found in description paragraph.
 msgid "Keel gives WordPress site owners a sensible starting point: 39 clear controls for security, updates, privacy, content, email, media, and the admin experience. Every choice lives under <strong>Settings → Site Defaults</strong>, says what it does, and can be changed independently."
@@ -192,8 +192,8 @@ msgid "Copy the plugin folder into <code>wp-content/plugins/</code>, or upload t
 msgstr "Copiez le dossier de l’extension dans <code>wp-content/plugins/</code>, ou téléversez le zip construit par <strong>Extensions → Ajouter une extension → Téléverser une extension</strong>."
 
 #. Found in description paragraph.
-msgid "Bug reports and feature requests are welcome on the issue tracker: <a href=\"https://github.com/dknauss/keel/issues\">https://github.com/dknauss/keel/issues</a>. If you have found a security problem, please report it privately rather than in a public issue — SECURITY.md ships with the plugin and says how."
-msgstr "Les rapports de bogue et les demandes de fonctionnalités sont les bienvenus dans le suivi des tickets : <a href=\"https://github.com/dknauss/keel/issues\">https://github.com/dknauss/keel/issues</a>. Si vous avez découvert un problème de sécurité, veuillez le signaler en privé plutôt que dans un ticket public — le fichier SECURITY.md fourni avec l’extension explique comment."
+msgid "Bug reports and feature requests are welcome on the issue tracker: <a href=\"https://github.com/newlocalmedia/Keel/issues\">https://github.com/newlocalmedia/Keel/issues</a>. If you have found a security problem, please report it privately rather than in a public issue — SECURITY.md ships with the plugin and says how."
+msgstr "Les rapports de bogue et les demandes de fonctionnalités sont les bienvenus dans le suivi des tickets : <a href=\"https://github.com/newlocalmedia/Keel/issues\">https://github.com/newlocalmedia/Keel/issues</a>. Si vous avez découvert un problème de sécurité, veuillez le signaler en privé plutôt que dans un ticket public — le fichier SECURITY.md fourni avec l’extension explique comment."
 
 #. Found in description paragraph.
 msgid "Keel is free and will stay free. If it saves you an afternoon of hardening a new site, or keeps a staging server from emailing your client's customers, you can support its maintenance through <a href=\"https://github.com/sponsors/dknauss\">GitHub Sponsors</a>."

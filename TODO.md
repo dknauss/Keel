@@ -578,14 +578,14 @@ the WordPress.com settings-save confirmation below passed on 2026-10-27.
   cache slots, with cached verdicts ahead of throttling and explicit unknown on denial.
   See the [bounded HIBP design](docs/superpowers/specs/2026-10-23-hibp-budget-design.md).
 - [x] **Implement and verify the bounded HIBP lookup budget** — implemented in
-  [#316](https://github.com/dknauss/Keel/pull/316), merged as `e6de5ca`; unreleased.
+  [#316](https://github.com/newlocalmedia/Keel/pull/316), merged as `e6de5ca`; unreleased.
   Fixed database authority, two fenced leases, 64 cache slots, sampled shared
   diagnostics and paged uninstall preserve the 44-setting schema. SQLite labs
   and all four MySQL/MariaDB × WordPress floor/current cells pass, including
   process/connection loss, Redis, two networks, site-only activation and cleanup.
   See the [verification record](docs/review/bounded-hibp-budget-2026-10-23.md).
   AX counterpart is merged as commit `f628cb8d668c581beb43cffa26620783f384657a`;
-  [#315](https://github.com/dknauss/Keel/issues/315) is closed.
+  [#315](https://github.com/newlocalmedia/Keel/issues/315) is closed.
   #313 and #314 remain merged and unreleased. No version bump or release.
 
 ## Completed in v0.6.0
@@ -594,7 +594,7 @@ This release added no new defaults; it adds the security-patch status
 and deliberate same-line installer. The completed record stays here for provenance;
 active work belongs in **Now** or **Next**, above.
 
-- [x] **Security patch status** ([#134](https://github.com/dknauss/Keel/pull/134)) — done 2026-08-31, over four PRs.
+- [x] **Security patch status** ([#134](https://github.com/newlocalmedia/Keel/pull/134)) — done 2026-08-31, over four PRs.
       #134 the Site Health test, #135 asking core instead of re-deriving, #136 the
       offer ladder, #137 removing the link to a screen that cannot deliver the patch.
       A Site Health test over `api.wordpress.org/core/stable-check/1.0/`, which core
@@ -614,7 +614,7 @@ active work belongs in **Now** or **Next**, above.
       takes the highest permitted offer, so honouring a chosen rung means Keel
       running the core upgrader itself.
 
-- [x] **Structured blocker codes** ([#138](https://github.com/dknauss/Keel/issues/138), step 0) — done 2026-08-31.
+- [x] **Structured blocker codes** ([#138](https://github.com/newlocalmedia/Keel/issues/138), step 0) — done 2026-08-31.
       `keel_defaults_minor_update_state()` returned blockers as translated strings, so
       nothing could tell a filesystem blocker from a policy one without matching text —
       which breaks in every locale and is what CONTRIBUTING.md forbids. Each is now
@@ -622,7 +622,7 @@ active work belongs in **Now** or **Next**, above.
       The codes also let core's per-offer credential result outrank Keel's separate
       branch-tip probe without letting it override genuinely global blockers.
 
-- [x] **Install the same-line patch** ([#138](https://github.com/dknauss/Keel/issues/138)) — done 2026-09-01 in #141.
+- [x] **Install the same-line patch** ([#138](https://github.com/newlocalmedia/Keel/issues/138)) — done 2026-09-01 in #141.
       The install half of the above, scoped to one release rather than the ladder:
       a button that hands the site's own branch tip to `Core_Upgrader::upgrade()`.
       Cheap because the upgrader has no auto-update policy gate — those live in
@@ -633,10 +633,10 @@ active work belongs in **Now** or **Next**, above.
       one or go back. First write to the filesystem outside a settings save;
       wants the deep review.
 
-- [x] **Author-feed status** ([#101](https://github.com/dknauss/Keel/issues/101)) — done 2026-08-23. The feed was already caught by the
+- [x] **Author-feed status** ([#101](https://github.com/newlocalmedia/Keel/issues/101)) — done 2026-08-23. The feed was already caught by the
       archive's broad 301 because WordPress sets both query flags. It now returns
       an explicit 404 while the HTML archive keeps its existing 301. No new setting.
-- [x] **Revisions control** ([#102](https://github.com/dknauss/Keel/issues/102)) — done 2026-08-23. New activations seed 10; existing
+- [x] **Revisions control** ([#102](https://github.com/newlocalmedia/Keel/issues/102)) — done 2026-08-23. New activations seed 10; existing
       installs migrate to unlimited instead of changing on update. `-1` means
       unlimited and `0` disabled. Numeric/false wp-config policy locks site and
       network controls; core's indistinguishable default `true` cannot be detected.
@@ -730,7 +730,7 @@ These are maintenance increments alongside feature work, not new release promise
       cache modes and crowded diagnostics; eliminate repeated root resolution. See
       [performance record](docs/review/performance-budget.md).
 - [x] **Port diagnostic root memoization to counterpart** — completed 2026-10-14;
-      AX commit `d62da33`, resolving [#254](https://github.com/dknauss/Keel/issues/254).
+      AX commit `d62da33`, resolving [#254](https://github.com/newlocalmedia/Keel/issues/254).
 - [x] **Extract settings policy resolution** — extracted 2026-10-14 into a shared,
       declaration-only module; constant precedence and stored preferences preserved.
 - [ ] **Research a PHP 8.x minimum** — separately evaluate supported-version lifetimes,

@@ -77,7 +77,7 @@ named keyboard-focusable regions on narrow screens, preserving readable columns.
 The screenshots use the integration fixture (explicitly synthetic hook/failure),
 whose underlying cron and network update state is restored after collection.
 
-[First live MySQL matrix](https://github.com/dknauss/Keel/actions/runs/39657894701)
+[First live MySQL matrix](https://github.com/newlocalmedia/Keel/actions/runs/39657894701)
 passed all six rows: WP 6.4/PHP 7.4 floor, French, Redis-backed multisite and the
 existing backward/forward update-installer checks. It exercised the new real SQL,
 oversized exclusion, external-cron configuration and second-site isolation.
@@ -95,9 +95,9 @@ cron-module finding. The normal PHPStan selected-path scope remains unchanged.
 
 Implementation commit `4d1089b8a6672322283f7be3c57893ffa0ec4625`:
 
-- [CI 39658300874](https://github.com/dknauss/Keel/actions/runs/39658300874):
+- [CI 39658300874](https://github.com/newlocalmedia/Keel/actions/runs/39658300874):
   lint/unit/static checks and PHP 7.4, 8.0–8.5 passed.
-- [Final matrix 39658255396](https://github.com/dknauss/Keel/actions/runs/39658255396):
+- [Final matrix 39658255396](https://github.com/newlocalmedia/Keel/actions/runs/39658255396):
   all six MySQL rows passed, including Redis multisite and localized/floor installs.
 - Final rebuilt package: Plugin Check 2.1.0 again returned zero errors, the same
   two reviewed warnings, and no new cron-module findings. Temporary Plugin Check
@@ -105,4 +105,4 @@ Implementation commit `4d1089b8a6672322283f7be3c57893ffa0ec4625`:
 - Independent final review of the scrolling-table change found no actionable issue.
   GitHub review summaries and inline threads were empty when checked.
 
-PR: https://github.com/dknauss/Keel/pull/288. No release tag or publication.
+PR: https://github.com/newlocalmedia/Keel/pull/288. No release tag or publication.

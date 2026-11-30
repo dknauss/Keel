@@ -143,7 +143,7 @@ new features. The crowded rebuild measures 3.38 ms against a 20 ms budget.
 ## Conflict diagnostics on MySQL, Redis and multisite — 2026-10-28
 
 `tests/integration/conflict-timing.php` ran in the live core backport matrix
-([run 55](https://github.com/dknauss/Keel/actions/runs/40605911982), commit
+([run 55](https://github.com/newlocalmedia/Keel/actions/runs/40605911982), commit
 `3266dee`) on GitHub's shared runners with MySQL 8.0.46. Medians of seven rounds of
 20,000 calls each:
 
@@ -168,7 +168,7 @@ Caching the expectations is the obvious fix. It has to stay correct across
 `switch_to_blog()`, a mid-request settings save and the `keel_policy_expectations`
 filter, which is why `keel_defaults_get()` deliberately has no cache of its own.
 
-A second run ([run 56](https://github.com/dknauss/Keel/actions/runs/40606816200),
+A second run ([run 56](https://github.com/newlocalmedia/Keel/actions/runs/40606816200),
 commit `cb8e39d`) split the rebuild into parts:
 
 | Row | Expectations rebuild | One `get_option()` of the settings | One `keel_defaults_enabled()` | The `keel_policy_expectations` filter, empty |
@@ -186,7 +186,7 @@ reading the value is the cost. Multisite adds the network-policy read to every
 lookup, which is why its rebuild runs higher in this run.
 
 The fix (read the settings once per rebuild, resolve each key from that read) ran in
-[run 57](https://github.com/dknauss/Keel/actions/runs/40608033057), commit
+[run 57](https://github.com/newlocalmedia/Keel/actions/runs/40608033057), commit
 `eabcbb7`, against run 56 on the same rows:
 
 | Row | Expectations rebuild, before → after | Observer added per call, before → after |
