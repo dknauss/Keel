@@ -87,7 +87,7 @@ function keel_defaults_add_help_tab() {
 			'id'      => 'keel-overview',
 			'title'   => __( 'Overview', 'keel-defaults' ),
 			'content' =>
-				'<p>' . esc_html__( 'Keel applies sensible security, privacy, usability, and performance defaults to WordPress. Each control on this page sets one default, and enabling one never enables another without saying so. When a switch is off, or a default is left unchanged, Keel leaves that part of WordPress alone: whatever WordPress, your host, or another plugin does there carries on as before.', 'keel-defaults' ) . '</p>' .
+				'<p>' . esc_html__( 'Keel applies sensible security, privacy, usability, and performance defaults to WordPress. Each control on this page sets one default, and enabling one never enables another. When a switch is off, or a default is left unchanged, Keel leaves that part of WordPress alone: whatever WordPress, your host, or another plugin does there carries on as before.', 'keel-defaults' ) . '</p>' .
 				'<p>' . esc_html__( 'Four switches work the other way around: XML-RPC Pingbacks, XML-RPC Remote Publishing, XML-RPC Multicall, and Translations. Each is named for something WordPress does, not for something Keel changes, so on lets it happen and off makes Keel stop it. With XML-RPC Multicall off, for example, Keel removes that XML-RPC method, and with Translations off, Keel stops translation updates from installing automatically. The three XML-RPC switches start off, and Translations starts on.', 'keel-defaults' ) . '</p>' .
 				'<p>' . esc_html__( 'The defaults that Keel sets unless you change them should be safe for nearly any site, but several alter what visitors and editors see. Comments, author archives, and attachment pages are disabled, for example. The settings most likely to break an integration stay off until you turn them on: requiring authentication for all REST requests, blocking the XML-RPC endpoint, and the Classic editor.', 'keel-defaults' ) . '</p>' .
 				'<p>' . wp_kses(
@@ -159,7 +159,7 @@ function keel_defaults_add_help_tab() {
 			'title'   => __( 'XML-RPC', 'keel-defaults' ),
 			'content' =>
 				'<p>' . esc_html__( 'XML-RPC is WordPress’s original remote API. It predates the REST API and still carries the methods that let an outside app publish, fetch, and manage content with a username and password.', 'keel-defaults' ) . '</p>' .
-				'<p>' . esc_html__( 'Most sites no longer use XML-RPC, but some still need part or all of it, so Keel has four switches instead of one. Blocking the endpoint shuts off XML-RPC entirely. The other three switches each allow one group of methods that attracts abuse: pingbacks, remote publishing with a username and password, and multicall. Keel disables them all by default by removing those methods while the rest of the endpoint keeps working. Enable a method only for an app that needs it.', 'keel-defaults' ) . '</p>' .
+				'<p>' . esc_html__( 'Most sites no longer use XML-RPC, but some still need part or all of it, so Keel has four XML-RPC switches instead of one. Blocking the endpoint shuts off XML-RPC entirely. The other three switches each allow one group of methods that attracts abuse: pingbacks, remote publishing with a username and password, and multicall. Keel disables them all by default by removing those methods while the rest of the endpoint keeps working. Enable a group only for an app that needs it.', 'keel-defaults' ) . '</p>' .
 				'<p>' . esc_html__( 'Jetpack talks to WordPress.com over XML-RPC, so blocking the endpoint breaks that connection and every Jetpack feature that depends on it. Test the connection and the features you use before deciding Jetpack no longer needs an XML-RPC method.', 'keel-defaults' ) . '</p>' .
 				'<p>' . wp_kses(
 					__( 'Blocking the endpoint inside WordPress still costs a full request: PHP starts, WordPress loads, and only then does Keel answer 403. If your host, CDN, or firewall can refuse <code>xmlrpc.php</code> before the request reaches WordPress, that costs far less, and the savings matter most during a flood of requests. This setting is for sites that can’t make use of a firewall, CDN, or host-level blocking.', 'keel-defaults' ),
@@ -213,7 +213,7 @@ function keel_defaults_add_help_tab() {
 				'<p>' . wp_kses(
 					sprintf(
 						/* translators: 1: URL of the Updates screen, 2: URL of the Site Health status screen. */
-						__( 'A policy decides which updates WordPress may install. WordPress installs them when its scheduled checks run and it can write the files. The <a href="%1$s">Updates screen</a> says which core policy is in force and where it comes from, and Update diagnostics in <a href="%2$s">Site Health</a> shows the last check, the next scheduled ones, and any errors kept from failed attempts.', 'keel-defaults' ),
+						__( 'A policy decides which updates WordPress may install. WordPress installs them when its scheduled checks run and it can write the files. The <a href="%1$s">Updates screen</a> says which core policy is in force and where it comes from, and Update diagnostics in <a href="%2$s">Site Health</a> shows the last attempted update check, the next scheduled ones, and the error from the last failed core update.', 'keel-defaults' ),
 						esc_url( admin_url( 'update-core.php' ) ),
 						esc_url( admin_url( 'site-health.php' ) )
 					),

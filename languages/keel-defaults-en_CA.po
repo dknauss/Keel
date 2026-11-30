@@ -725,7 +725,7 @@ msgid "XML-RPC"
 msgstr ""
 
 #: includes/settings-page.php:90
-msgid "Keel applies sensible security, privacy, usability, and performance defaults to WordPress. Each control on this page sets one default, and enabling one never enables another without saying so. When a switch is off, or a default is left unchanged, Keel leaves that part of WordPress alone: whatever WordPress, your host, or another plugin does there carries on as before."
+msgid "Keel applies sensible security, privacy, usability, and performance defaults to WordPress. Each control on this page sets one default, and enabling one never enables another. When a switch is off, or a default is left unchanged, Keel leaves that part of WordPress alone: whatever WordPress, your host, or another plugin does there carries on as before."
 msgstr ""
 
 #: includes/settings-page.php:91
@@ -765,7 +765,7 @@ msgid "XML-RPC is WordPress’s original remote API. It predates the REST API an
 msgstr ""
 
 #: includes/settings-page.php:161
-msgid "Most sites no longer use XML-RPC, but some still need part or all of it, so Keel has four switches instead of one. Blocking the endpoint shuts off XML-RPC entirely. The other three switches each allow one group of methods that attracts abuse: pingbacks, remote publishing with a username and password, and multicall. Keel disables them all by default by removing those methods while the rest of the endpoint keeps working. Enable a method only for an app that needs it."
+msgid "Most sites no longer use XML-RPC, but some still need part or all of it, so Keel has four XML-RPC switches instead of one. Blocking the endpoint shuts off XML-RPC entirely. The other three switches each allow one group of methods that attracts abuse: pingbacks, remote publishing with a username and password, and multicall. Keel disables them all by default by removing those methods while the rest of the endpoint keeps working. Enable a group only for an app that needs it."
 msgstr ""
 
 #: includes/settings-page.php:162
@@ -787,7 +787,7 @@ msgstr ""
 #. translators: 1: URL of the Updates screen, 2: URL of the Site Health status screen.
 #: includes/settings-page.php:211
 #, php-format
-msgid "A policy decides which updates WordPress may install. WordPress installs them when its scheduled checks run and it can write the files. The <a href=\"%1$s\">Updates screen</a> says which core policy is in force and where it comes from, and Update diagnostics in <a href=\"%2$s\">Site Health</a> shows the last check, the next scheduled ones, and any errors kept from failed attempts."
+msgid "A policy decides which updates WordPress may install. WordPress installs them when its scheduled checks run and it can write the files. The <a href=\"%1$s\">Updates screen</a> says which core policy is in force and where it comes from, and Update diagnostics in <a href=\"%2$s\">Site Health</a> shows the last attempted update check, the next scheduled ones, and the error from the last failed core update."
 msgstr ""
 
 #: includes/settings-page.php:232
