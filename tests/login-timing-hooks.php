@@ -2,7 +2,7 @@
 /**
  * Login Answers timing (#383): the hooks are registered where they have to be.
  *
- * tests/login-timing.php calls the timing callbacks directly, so it can't see
+ * The file tests/login-timing.php calls the timing callbacks directly, so it can't see
  * how they are wired. An independent review moved the dummy check's priority
  * from 21 to 10, and deleted each registration in turn, and the whole suite
  * still passed. This runs keel_defaults_bootstrap() itself, once with Login
