@@ -10,12 +10,17 @@ may describe changes that haven’t shipped yet.
 
 When a switch is off, or a choice is set to Leave unchanged, Keel leaves that part
 of WordPress alone: whatever WordPress, your host, or another plugin does there
-carries on as before. Four switches work the other way round, because each one
-allows something: [XML-RPC Pingbacks](#xmlrpc_allow_pingbacks),
+carries on as before.
+
+Four switches work the other way around:
+[XML-RPC Pingbacks](#xmlrpc_allow_pingbacks),
 [XML-RPC Remote Publishing](#xmlrpc_allow_remote_publishing),
 [XML-RPC Multicall](#xmlrpc_allow_multicall), and
-[Translations](#auto_update_translations). Turn one of those off and Keel blocks
-it.
+[Translations](#auto_update_translations). Each is named for something WordPress
+does, not for something Keel changes, so on lets it happen and off makes Keel
+stop it. With XML-RPC Multicall off, for example, Keel removes that XML-RPC
+method, and with Translations off, Keel stops translation updates from installing
+automatically. The three XML-RPC switches start off, and Translations starts on.
 
 Developers will find the hooks in [Hooks reference](hooks.md), the constants in
 [Constants and locked settings](constants-and-locks.md), and the code behind each
@@ -71,7 +76,7 @@ Switch: “Block the endpoint entirely (returns 403).” Off by default.
 
 Strictest tier — `xmlrpc.php` answers 403 for every request. Leave XML-RPC reachable while Jetpack is active, unless connection and feature testing proves Jetpack no longer needs it. The XML-RPC tab under Help on Keel’s settings screen explains why this runs inside WordPress and when blocking further out is better.
 
-Whatever these four switches say, Keel always removes core’s two test methods, `demo.sayHello` and `demo.addTwoNumbers`. They do nothing a site needs, and their only callers are scanners checking whether the endpoint answers.
+Whatever the four XML-RPC switches say, Keel always removes core’s two test methods, `demo.sayHello` and `demo.addTwoNumbers`. No site needs them, and scanners call them to test if the endpoint answers.
 
 <a id="disable_application_passwords"></a>
 
@@ -104,7 +109,7 @@ Switch: “Require strong passwords.” On by default.
 Keel follows [NIST SP 800-63B-4 § 3.1.1.2](https://pages.nist.gov/800-63-4/sp800-63b/authenticators/#passwordver):
 a minimum length, a check against known breached and common passwords, and no
 rules demanding a mix of character types. Those rules push people toward
-predictable shapes, like `Password1!`, without making them harder to guess.
+predictable patterns, like `Password1!`, without making them harder to guess.
 
 WordPress’s strength meter stays, and its advice is good, but it runs only in the
 browser. A password set through the REST API, WP-CLI, or a form with scripts
