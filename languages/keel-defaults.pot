@@ -1894,7 +1894,7 @@ msgid "Environments"
 msgstr ""
 
 #: includes/settings-page.php:180
-msgid "Keel treats each site as production, staging, development or local. It reads <code>WP_ENVIRONMENT_TYPE</code> (production when unset) and recognizes common local hostnames. The Environment setting can override both. That override changes Keel only, and a copy of the database on another site ignores it."
+msgid "Keel treats each site as production, staging, development, or local. It reads <code>WP_ENVIRONMENT_TYPE</code> (production when unset) and recognizes common local hostnames. The Environment setting can override both. That override changes Keel only, and a copy of the database on another site ignores it."
 msgstr ""
 
 #: includes/settings-page.php:184

@@ -182,7 +182,7 @@ function keel_defaults_add_help_tab() {
 			'title'   => __( 'Environments', 'keel-defaults' ),
 			'content' =>
 				'<p>' . wp_kses(
-					__( 'Keel treats each site as production, staging, development or local. It reads <code>WP_ENVIRONMENT_TYPE</code> (production when unset) and recognizes common local hostnames. The Environment setting can override both. That override changes Keel only, and a copy of the database on another site ignores it.', 'keel-defaults' ),
+					__( 'Keel treats each site as production, staging, development, or local. It reads <code>WP_ENVIRONMENT_TYPE</code> (production when unset) and recognizes common local hostnames. The Environment setting can override both. That override changes Keel only, and a copy of the database on another site ignores it.', 'keel-defaults' ),
 					array( 'code' => array() )
 				) . '</p>' .
 				'<p>' . wp_kses(
