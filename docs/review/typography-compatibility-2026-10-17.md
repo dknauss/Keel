@@ -2,7 +2,7 @@
 
 ## Follow-up — 2026-10-19
 
-The maintainer authorized the [standalone feature-plugin implementation](https://github.com/dknauss/wp-texturize-inline-quote-fix/pull/2).
+The maintainer authorized the [standalone feature-plugin implementation](https://github.com/newlocalmedia/wp-texturize-inline-quote-fix/pull/2).
 Core revision `b290bb5f1b` adds automatic locale table refresh and lazy context /
 classified-apostrophe fast paths. The repeated 10,260 comparisons still match,
 including actual network locale restoration. Added ~40 KB function costs now fall
@@ -29,7 +29,7 @@ engine fork, new default or punctuation preference is implemented by this pass.
 ## Tested implementations and method
 
 - Native released core, unchanged in the disposable site's files.
-- Narrow bridge: `dknauss/wp-texturize-inline-quote-fix` at
+- Narrow bridge: `newlocalmedia/wp-texturize-inline-quote-fix` at
   `1c8af5d524c406afc33c936b05c029ea35ce8c53`, file
   `wp-texturize-inline-quote-fix.php`, version 0.1.0. This is the two-regex
   post-processor, not the discarded mark/unmark prototype or the faithful fork.
