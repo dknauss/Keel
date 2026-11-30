@@ -166,7 +166,7 @@ function keel_defaults_add_help_tab() {
 					array( 'code' => array() )
 				) . '</p>' .
 				'<p>' . wp_kses(
-					__( 'The bad reputation of <code>system.multicall</code> is out of date. It once let an attacker bundle hundreds of password guesses into one request, and WordPress 4.4 fixed that in 2015. Turning it off today trims a little attack surface against batched requests; there is no live vulnerability behind it. WordPress.com uses multicall to manage a site through Jetpack, so Keel lets through requests that Jetpack verifies as signed by WordPress.com, even while multicall is off.', 'keel-defaults' ),
+					__( 'The bad reputation of <code>system.multicall</code> is out of date. It once let an attacker bundle hundreds of password guesses into one request, but WordPress 4.4 fixed that in 2015. Turning it off today trims a little attack surface against batched requests; there is no live vulnerability behind it. WordPress.com uses multicall to manage a site through Jetpack, so Keel lets through requests that Jetpack verifies as signed by WordPress.com, even while multicall is off.', 'keel-defaults' ),
 					array( 'code' => array() )
 				) . '</p>' .
 				'<p>' . wp_kses(
