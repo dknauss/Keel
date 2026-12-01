@@ -119,6 +119,10 @@ Useful references:
 
 Install from the [WordPress.org directory](https://wordpress.org/plugins/keel-defaults/), or place the plugin folder in `wp-content/plugins/` and activate it. Then visit **Settings → Site Defaults**.
 
+## Releasing
+
+Versions and changelog entries come from changesets: each pull request adds a note with `bin/changeset add`, and `bin/changeset version` sets the version and writes the changelog at release time. See [Releases in CONTRIBUTING.md](CONTRIBUTING.md#releases) for the full steps.
+
 ## License and credits
 
 [GPL-2.0-or-later](LICENSE). Keel is a de-branded evolution of [Better by Default](https://github.com/WPYEG/Better-by-Default), with additional defaults adapted from the Agency Experience plugin, itself a fork of [10up Experience](https://github.com/10up/10up-experience). See the WordPress.org readme for complete attribution.

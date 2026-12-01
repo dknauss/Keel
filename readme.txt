@@ -196,9 +196,6 @@ Bug reports and feature requests are welcome on the issue tracker: [https://gith
 
 == Changelog ==
 
-= Unreleased =
-* Security: with Login Answers on, a failed sign-in for an account that doesn't exist now takes about as long as one for a real account, so response time no longer tells visitors which usernames and email addresses have accounts. This also evens out sign-ins through XML-RPC and login forms built on `wp_signon()`, such as WooCommerce My Account. Password reset requests still answer a little faster for accounts that don't exist.
-
 = 0.10.0 =
 * Added: a Login Answers setting, on by default, including on sites that update. WordPress's login form answers an unknown username, an unknown email address and a wrong password with three different messages, and its lost-password form says "Check your email" only for a real account, so together they tell anyone which accounts exist. Keel now gives every failed sign-in at `wp-login.php` one message that repeats nothing typed, and answers every reset request with "Check your email". Mail still goes only to real accounts. Errors other plugins add, such as lockouts or CAPTCHA, are kept, and `wp_login_failed` fires as before, so login limiters count what they counted before. Registration, the profile and reset-link screens, response time, application passwords, XML-RPC and other plugins' login forms are not covered. On multisite, network policy can decide it for every site.
 * Added: a Login Answers check in Site Health, which says what the setting covers and what it does not.
