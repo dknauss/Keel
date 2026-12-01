@@ -6,9 +6,10 @@
 #   bash tests/integration/focused-accessibility-lab.sh \
 #     /path/to/single http://127.0.0.1:8889 /path/to/multi http://127.0.0.1:8890
 #
-# CI builds the installs with http-authorization-bootstrap.sh. KEEL_A11Y_ENGINES
-# limits the browsers (default all three); KEEL_A11Y_OUTPUT names a new evidence
-# directory. KEEL_HTTP_LAB_WP overrides the WP-CLI command (default `wp`).
+# CI builds the installs with http-authorization-bootstrap.sh and
+# KEEL_HTTP_LAB_COPY_PLUGIN=1, since WP-CLI 3's `wp server` will not serve assets
+# from a linked checkout. KEEL_A11Y_ENGINES limits the browsers (default all
+# three); KEEL_A11Y_OUTPUT names a new evidence directory. KEEL_HTTP_LAB_WP overrides the WP-CLI command (default `wp`).
 #
 # For each install it adds a temporary owner (an administrator, and a super admin
 # on the network) and an MU wrapper that loads the fixture. Both are removed on
