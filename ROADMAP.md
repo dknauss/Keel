@@ -404,6 +404,16 @@ sweep all passed by 2026-10-27; tagging and publication remain. See the [release
 
   Decide which, if any, fit Keel's "sane default, individually toggleable" scope. Run the conflict-overlap and registration-audit checks, since `auth_cookie_expiration` is already Keel's authoritative hook.
 
+- [ ] **Setup wizard: a default profile from a few answers.** Proposed
+  2026-12-01. Detect what the site can tell Keel (multisite, Jetpack,
+  environment, open registration, authors, comments in use, integrations,
+  managed host), then ask at most four questions: who signs in, whether readers
+  comment, whether anything outside the dashboard publishes, and who handles
+  updates. Show the settings it would change, apply them as ordinary settings,
+  and never overwrite a choice already made. WP-CLI and posture export first,
+  the screen second. Plan, decision table, and open questions:
+  [setup wizard plan](docs/plans/setup-wizard.md).
+
 - [x] **Close the monitoring gap the 0.6.0 review found** — scoped static checks and runtime registration audit completed through #297; unreleased audit. Historically the important gap, and
   not the one the review named. It recommended adding `user_has_cap` and
   `auth_cookie_expiration` to the expectations mapping; both were already in both
