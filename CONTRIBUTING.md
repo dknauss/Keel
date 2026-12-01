@@ -335,21 +335,28 @@ every screenshot file is captioned in `readme.txt` and shown in `README.md`.
 the condition the hold named, and the maintainer lifted it releasing 0.5.10.
 Releases are ordinary work again.
 
+Versions and changelog entries come from changesets ([wp-release](https://wpelevator.github.io/docs/js/wp-release/latest/changesets.html),
+pinned in `bin/changeset`). A pull request never edits the version or the
+readme's Changelog. It adds a note instead:
+`bin/changeset add --bump patch --summary "Fixed: what changed."` (`--bump minor`
+for a new setting or feature, `bin/changeset add --empty` when nothing ships).
+CI fails a pull request without one.
+
 Cutting one, in order, because the order is what keeps a tag from pointing at a
 commit that does not build:
 
-1. Bump the version in every place that states it — `keel.php` **twice**, the
-   `Version:` header and the `KEEL_DEFAULTS_VERSION` constant below it; then
-   `readme.txt` (`Stable tag` **and** a new changelog entry **and** an Upgrade
-   Notice entry), `README.md`, `ROADMAP.md`, `SECURITY.md`. The constant is the
-   cache-buster on every enqueued asset, which is why it is checked separately
-   and why missing it ships stale CSS to everyone who updates. Do not work from
-   this list — `tests/docs-consistency.php` knows it better than prose does, and
-   this paragraph was itself written a version short.
+1. On a branch, run `bin/changeset version --dry-run`, then `bin/changeset version`.
+   It bumps `keel.php` **twice**, the `Version:` header and the
+   `KEEL_DEFAULTS_VERSION` constant below it, and the `readme.txt` Stable tag;
+   adds the release to `readme.txt`'s Changelog and `CHANGELOG.md`; and deletes
+   the notes. The constant is the cache-buster on every enqueued asset, which is
+   why it is a version target of its own. Then add the Upgrade Notice entry by
+   hand and update `README.md`, `ROADMAP.md`, and `SECURITY.md`. Do not work from
+   this list: `tests/docs-consistency.php` knows it better than prose does.
 2. Open it as a pull request and let CI go green.
 3. Run `bin/counterpart-sweep`. It must report no pending counterparts: deliver each
    port that was promised, or change its line to `not applicable` with the reason.
-4. Merge, and only then push the `v*` tag. If you draft the GitHub release first,
+4. Merge, and only then push the `v*` tag with `bin/changeset tag --push`. If you draft the GitHub release first,
    draft it with `--notes-file` from `bash bin/release-notes.sh X.Y.Z`, never a
    "see readme.txt" line. `release.yml` writes those notes and attaches `keel.zip`
    and `SHA256SUMS` either way. The readme's Changelog is trimmed for the

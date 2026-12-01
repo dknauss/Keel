@@ -6,6 +6,11 @@
 # The single site links this checkout as plugins/keel-defaults and the network as
 # plugins/keel, so every run also proves the harness does not depend on the
 # plugin's folder name.
+#
+# KEEL_HTTP_LAB_COPY_PLUGIN=1 copies the checkout instead of linking it. Labs that
+# load plugin assets in a browser need this: WP-CLI 3's `wp server` resolves each
+# request with realpath() and routes anything outside the document root, a linked
+# checkout included, to index.php, so plugin scripts and styles never arrive.
 set -euo pipefail
 
 lab_root="${1:?Pass a new absolute directory for the two lab installs}"
@@ -55,7 +60,11 @@ build() {
       --admin_user=lab_install --admin_password="$admin_password" --admin_email=install@example.test \
       --skip-email --allow-root
   fi
-  ln -s "$lab_repo" "$path/wp-content/plugins/$folder"
+  if [[ "${KEEL_HTTP_LAB_COPY_PLUGIN:-}" == 1 ]]; then
+    rsync -a --exclude=.git --exclude=node_modules "$lab_repo/" "$path/wp-content/plugins/$folder/"
+  else
+    ln -s "$lab_repo" "$path/wp-content/plugins/$folder"
+  fi
   if [[ "$name" == multi ]]; then
     wp plugin activate "$folder" --network --path="$path" --allow-root
   else

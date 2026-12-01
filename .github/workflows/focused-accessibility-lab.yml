@@ -95,7 +95,11 @@ jobs:
           npm install --no-audit --no-fund --prefix "$RUNNER_TEMP/playwright" playwright@1.63.0 axe-core@4.14.0
           "$RUNNER_TEMP/playwright/node_modules/.bin/playwright" install --with-deps ${KEEL_A11Y_ENGINES//,/ }
 
+      # A copy, not a link: WP-CLI 3's `wp server` will not serve plugin assets
+      # from a linked checkout outside the document root.
       - name: Build disposable single-site and multisite installs
+        env:
+          KEEL_HTTP_LAB_COPY_PLUGIN: '1'
         run: |
           set -euo pipefail
           bash tests/integration/http-authorization-bootstrap.sh "$RUNNER_TEMP/a11y-lab" '${{ matrix.wordpress }}'
