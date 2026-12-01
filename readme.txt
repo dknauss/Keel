@@ -23,19 +23,19 @@ Out of the box, Keel turns off comments, trackbacks, and pingbacks, hides public
 
 **Harder to abuse**
 
-* **Tells you when WordPress itself needs attention.** If your version of WordPress has known security holes, Keel says so in Site Health. When a fix exists for the version you are on, Keel names it and gives an administrator a button to install it. If no fix exists yet, it tells you that too, so you know to plan an upgrade. And if something on your site, such as your host's one-click installer, stops WordPress from installing security releases by itself, Keel warns you before the next fix is due, not after you have missed it.
-* **Puts you in charge of updates.** One place to choose how WordPress, plugins, and themes update, and an Updates screen that says plainly which policy the site follows and why.
-* **Blocks passwords that have already leaked.** New and changed passwords are checked against passwords exposed in known data breaches, without the password ever leaving your site, and existing passwords are re-checked when people log in.
-* **Stops your login screen revealing who has an account.** Out of the box, WordPress tells anyone who tries whether a username or email address is registered. Keel gives every failed login and every password-reset request the same answer, so the login form no longer confirms which accounts exist.
-* **Stops test sites emailing real people.** Staging and local copies of your site send no email by default, so a copied database cannot email your customers, members, or clients by surprise.
-* **Keeps email addresses out of public names.** WordPress shows a person's email address as their public name when their username is an email. Keel warns you when that happens, can give new and updated accounts safe public names, and fixes existing ones with a one-time cleanup.
-* **Makes safer settings routine.** Stronger passwords, less exposed to the outside world, and practical choices for comments, revisions, and uploads, without a pile of small single-purpose plugins.
+* **Tells you when WordPress itself needs attention.** If your version of WordPress has known security holes, Keel says so in Site Health. When a fix exists for your version, Keel names it and gives an administrator a button to install it; when none exists yet, it says so, and you can plan an upgrade. If something on your site, such as a host's one-click installer, stops WordPress from installing security releases on its own, Keel warns you before the next fix is due.
+* **Puts you in charge of updates.** Choose in one place how WordPress, plugins, and themes update. The Updates screen says plainly which policy the site follows and why.
+* **Blocks passwords that have already leaked.** New and changed passwords are checked against passwords exposed in known breaches, and the password never leaves your site. Existing passwords are checked again when people log in.
+* **Stops your login screen revealing who has an account.** WordPress tells anyone who asks whether a username or email address is registered. Keel gives every failed login and every password-reset request the same answer.
+* **Stops test sites emailing real people.** Staging, development, and local copies of your site send no email by default, so a copied database can't surprise your customers, members, or clients.
+* **Keeps email addresses out of public names.** When someone's username is an email address, WordPress shows it as their public name. Keel warns you, can give new and updated accounts safe names, and fixes existing ones with a one-time cleanup.
 
 **Easier to manage**
 
-* **Shows you exactly what it is doing.** One Site Health page lists every setting and its current state, and points out where another plugin overlaps with Keel or is overriding one of its settings.
-* **Keeps a multisite network consistent.** A Super Admin can set chosen defaults for every site from one Network Policy screen. Each site's own choices are kept underneath and come back when the policy is lifted.
-* **Hands support a clean report.** Download a report of Keel's settings and checks to share with your developer or host, with no user data or site details in it.
+* **Replaces a pile of single-purpose plugins.** Stronger passwords, less exposure to the outside world, and sensible choices for comments, revisions, and uploads come from one plugin with one settings screen.
+* **Shows you exactly what it is doing.** One Site Health page lists every setting and its current state, and flags where another plugin overlaps with Keel or overrides one of its settings.
+* **Keeps a multisite network consistent.** A Super Admin sets chosen defaults for every site from one Network Policy screen. Each site's own choices stay underneath and come back when the policy is lifted.
+* **Hands support a clean report.** Download Keel's settings and checks to share with your developer or host. The report has no user data or site details in it.
 * **Tidies the admin lists, if you like.** An optional setting makes the posts and pages lists cleaner and gives them consistent dates. Your own Screen Options choices are kept.
 
 = Who it is for =
