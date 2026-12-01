@@ -15,7 +15,7 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 A new WordPress site leaves a lot of small decisions to you: how strong passwords must be, when updates happen, what the outside world can see, what a copied test site is allowed to do. Keel Defaults makes those decisions sensibly from the start and puts all 47 defaults on one screen, in plain language, where you can change any of them.
 
-Out of the box, Keel turns off comments, trackbacks, and pingbacks, hides public author archives, gives failed logins and password-reset requests the same answer whether or not the account exists, and stops other sites from displaying yours inside an iframe. Each of these is a setting you can reverse with one click. The FAQ below explains each one in detail.
+Out of the box, Keel turns off comments, trackbacks, and pingbacks, hides public author archives, gives failed logins and password-reset requests the same answer whether or not the account exists, and stops other sites from displaying yours inside an iframe. Each of these is a setting you can reverse with one click. The FAQ below explains what each one does.
 
 **[Try Keel live in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Keel/main/playground/blueprint-stable.json)** — a temporary WordPress site opens in your browser with the current release of Keel already switched on. No hosting, installation, or account required.
 
