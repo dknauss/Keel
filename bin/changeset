@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Changesets for this plugin, via wp-release (pinned). Usage:
+#   bin/changeset add --bump patch --summary "Fixed: what changed, for the changelog."
+#   bin/changeset add --empty            # a change that needs no release
+#   bin/changeset status --since origin/main
+#   bin/changeset version --dry-run      # then: bin/changeset version
+#   bin/changeset tag --dry-run          # after the release PR merges
+#
+# `version` bumps the keel.php Version header, KEEL_DEFAULTS_VERSION and the
+# readme Stable tag, and adds the release to readme.txt's changelog (the source
+# of bin/release-notes.sh) and to CHANGELOG.md.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+cmd="${1:?usage: bin/changeset add|status|version|tag [options]}"
+shift
+npx --yes @wpelevator/wp-release@0.22.0 changeset "$cmd" \
+	--project-name keel-defaults --base-branch main \
+	--version-from wordpress-plugin \
+	--version-wordpress-plugin keel.php \
+	--version-php-constant 'keel.php#KEEL_DEFAULTS_VERSION' \
+	--version-wordpress-stable-tag readme.txt \
+	--readme-changelog "$@"
+
+if [ "$cmd" = version ] && [[ " $* " != *" --dry-run "* ]]; then
+	version="$(sed -n "s/^const KEEL_DEFAULTS_VERSION = '\([^']*\)';$/\1/p" keel.php)"
+	# Match the readme's changelog layout: no blank line after a version line.
+	perl -0pi -e 's/(== Changelog ==\n)\n+(= \Q'"$version"'\E =)\n\n/$1\n$2\n/' readme.txt
+fi

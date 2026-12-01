@@ -39,6 +39,22 @@ jobs:
       - name: Lint browser assets
         run: npm run lint
 
+  # Every pull request says what it releases, or adds an empty changeset, so
+  # versions and changelog entries are set once, at release time.
+  changeset:
+    name: Changeset
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Require a changeset
+        run: bin/changeset status --since "origin/${{ github.base_ref }}"
+
   test:
     name: Lint and unit tests
     runs-on: ubuntu-latest
