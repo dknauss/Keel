@@ -2,7 +2,7 @@
 
 **Superseded for Keel — 2026-10-19.** The maintainer decided typography stays out
 of Keel. The core fixes and any typography control ship in the separate
-[feature plugin](https://github.com/dknauss/wp-texturize-inline-quote-fix). This
+[feature plugin](https://github.com/newlocalmedia/wp-texturize-inline-quote-fix). This
 draft is kept as the record of how that decision was reached.
 
 Prepared 2026-10-16; research updated 2026-10-17. This document makes no
@@ -12,7 +12,7 @@ The maintainer asked to review the plan and the submitted core fixes first.
 ## Recommendation for discussion
 
 **Implementation follow-up — 2026-10-19.** The maintainer authorized a separate
-feature plugin, implemented in [PR #2](https://github.com/dknauss/wp-texturize-inline-quote-fix/pull/2). Core #12249 at `b290bb5f1b` now
+feature plugin, implemented in [PR #2](https://github.com/newlocalmedia/wp-texturize-inline-quote-fix/pull/2). Core #12249 at `b290bb5f1b` now
 refreshes quote tables on locale entry/restoration while preserving the request
 opt-out gate. Lazy context classification and a classified-apostrophe fast path
 reduce added formatting cost by about 66% / 55% on the ~40 KB HTML/quote-heavy
@@ -51,7 +51,7 @@ approved by this plan.
 | --- | --- | --- |
 | Comprehensive closing-inline-tag fix | [Trac #18549](https://core.trac.wordpress.org/ticket/18549#comment:37), [core PR #12249](https://github.com/WordPress/wordpress-develop/pull/12249), current head `b290bb5f1bd8dc29607571e48d7565cca68e76ed` | Locale hardening and shared opening-tag handling implemented upstream; the follow-up closes the cache gap and reduces overhead; filtered-call and language-scope limits remain. |
 | Minimal apostrophe patch | Local Dirtbag research retains a narrower fallback | Compare for understanding; do not substitute it silently for the submitted comprehensive patch. |
-| Standalone builds | [Inline Quote Fix repository](https://github.com/dknauss/wp-texturize-inline-quote-fix) | Lightweight output repair and a faithful WordPress-7.0-based engine fork have different contracts. |
+| Standalone builds | [Inline Quote Fix repository](https://github.com/newlocalmedia/wp-texturize-inline-quote-fix) | Lightweight output repair and a faithful WordPress-7.0-based engine fork have different contracts. |
 | Opening-inline-tag context | [Trac #43810](https://core.trac.wordpress.org/ticket/43810), [irozum’s PR #12645](https://github.com/WordPress/wordpress-develop/pull/12645), plus local prototype notes | The strengthened #12249 reconciles this proposal’s opening-tag behavior with Unicode, apostrophe-kind and shared tag classification tests; broader linguistic ambiguity remains out of scope. |
 | Feet/inches without a space | Local `wptexturize_primes()` investigation | Separate behavior change needing an agreed specification and upstream status; preserve quoted numbers and apostrophes. |
 | Nested quotation marks | [Trac #29882](https://core.trac.wordpress.org/ticket/29882) | Explicitly outside the submitted closing-tag patch. Do not claim every longstanding texturize issue is solved. |
