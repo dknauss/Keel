@@ -55,6 +55,12 @@
 # cuts at 5,000 words. History for readers of the repository, linked from the
 # readme; not something an installed copy needs.
 /changelog.txt
+#
+# Release notes in waiting (bin/changeset add) and the full changelog that
+# bin/changeset version writes beside readme.txt's. The readme carries what an
+# installed copy needs.
+/.changeset
+/CHANGELOG.md
 /docs
 
 # Development-only static-analysis configuration.
