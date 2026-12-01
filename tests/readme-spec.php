@@ -343,8 +343,8 @@ if ( preg_match( '/^=== [^=]+ ===\s*\n(.*?)^==/ms', $readme, $head )
  *
  * It grows by one entry per release and nothing else here reads its size, so it
  * crossed the line at 0.6.7 with every check green. When this fails, move the
- * oldest entries to changelog.txt, which stays in the repository (.distignore)
- * and is linked from the section.
+ * oldest entries to changelog.txt, which stays in the repository (it is not in
+ * bin/build-zip.sh's list) and is linked from the section.
  */
 if ( preg_match( '/^== Changelog ==$(.*?)(?=^== |\z)/ms', $readme, $cl ) ) {
 	$changelog_words = count( preg_split( '/\s+/u', trim( $cl[1] ) ) );

@@ -72,21 +72,20 @@ foreach ( array(
 	);
 }
 
-// The script is the only place that reads .distignore, which is what makes
-// .distignore the single answer to "what ships".
+// What ships is the script's own list, so the build fails closed: a path
+// nobody named stays out. Copying the whole tree and deleting what .distignore
+// named let a stale build/ and then .changeset/ into the package.
 keel_assert(
-	false !== strpos( $script_src, '.distignore' ),
-	'bin/build-zip.sh takes its file list from .distignore.'
+	1 === preg_match( '/^FILES=\(/m', $script_src ) && 1 === preg_match( '/^DIRS=\(/m', $script_src ),
+	'bin/build-zip.sh names the files and directories that ship.'
 );
 keel_assert(
-	false === strpos( $ci_src, '.distignore' ) && false === strpos( $release_src, '.distignore' ),
-	'Neither workflow reads .distignore itself.'
+	false === strpos( $script_src, 'rsync' ) && false === strpos( $script_src, '.distignore' ),
+	'bin/build-zip.sh copies only its list, never the whole tree minus exclusions.'
 );
-
-// The build script excludes itself: bin/ is tooling, not runtime.
 keel_assert(
-	1 === preg_match( '/^\/bin$/m', file_get_contents( $root . '/.distignore' ) ), // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-	'.distignore excludes /bin, so the build script does not ship inside the plugin.'
+	! file_exists( $root . '/.distignore' ),
+	'No .distignore remains to read as a second answer to "what ships".'
 );
 
 /*
