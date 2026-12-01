@@ -397,6 +397,13 @@ sweep all passed by 2026-10-27; tagging and publication remain. See the [release
 
 ## Later
 
+- [ ] **Consider session controls from tn-tame-session-defaults** (Dan, 2026-12-01). Keel already sets both session lengths (`session_regular_days` and `remember_me_days`). Tim Nash's plugin, which Dan's fork patched and upstream declined to merge (timnashcouk/tn-tame-session-defaults#5), also does three things Keel doesn't:
+  - **Limit concurrent sessions:** on login, optionally destroy a user's other sessions (`tn_tame_session_limit`). The upstream filter's meaning is inverted; Dan's fix made `true` enable it.
+  - **Re-authenticate for sensitive operations:** older sessions must log in again before chosen actions (`tn_tame_session_reauth_operations`). Weigh this against the Sudo research findings before adopting it.
+  - **Validate sessions in chosen areas:** check the session in admin or other areas (`tn_tame_session_validate_session_areas`).
+
+  Decide which, if any, fit Keel's "sane default, individually toggleable" scope. Run the conflict-overlap and registration-audit checks, since `auth_cookie_expiration` is already Keel's authoritative hook.
+
 - [x] **Close the monitoring gap the 0.6.0 review found** — scoped static checks and runtime registration audit completed through #297; unreleased audit. Historically the important gap, and
   not the one the review named. It recommended adding `user_has_cap` and
   `auth_cookie_expiration` to the expectations mapping; both were already in both
