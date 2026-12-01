@@ -13,7 +13,7 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 == Description ==
 
-A new WordPress site leaves you with decisions that can matter a great deal: how strong passwords must be, when updates install, what the outside world — including threat actors — can learn about your site and the people who use it, and whether a copied test site can email your customers. WordPress offers no setting for most of them, so you would have to know each one exists, then write code or find a plugin for it. Keel Defaults makes these decisions sensibly from the start and puts all 47 defaults on one screen, in plain language, where you can change any of them.
+A new WordPress site leaves you with decisions that can matter a great deal: who decides when WordPress, plugins, and themes update; whether an older version of WordPress gets the security patches it is still eligible for; how strong passwords must be; and what the outside world — including threat actors — can learn about your site and the people who use it. WordPress offers no setting for most of them, so you would have to know each one exists, then write code or find a plugin for it. Keel Defaults makes these decisions sensibly from the start and puts all 47 defaults on one screen, in plain language, where you can change any of them.
 
 Out of the box, Keel turns off comments, trackbacks, and pingbacks, hides public author archives, gives failed logins and password-reset requests the same answer whether or not the account exists, and stops other sites from displaying yours inside an iframe. Each of these is a setting you can reverse with one click. The FAQ below explains what each one does.
 
