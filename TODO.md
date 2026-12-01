@@ -387,6 +387,13 @@ the WordPress.com settings-save confirmation below passed on 2026-10-27.
   - Add offer freshness, next scheduled core check and recent update failures.
   - Distinguish an unknown external scheduler from a broken WP-Cron configuration.
 
+## 0.11.0 — release prepared 2026-12-01
+
+- [ ] **Release 0.11.0** — version metadata, changelog, upgrade notice and `.pot` are
+  prepared on `release/0.11.0`. Still to do: merge and tag with
+  `bin/changeset tag --push`. Dan chose on 2026-12-01 to ship with three AX ports
+  pending (#403, #404, #407); #422 tracks them.
+
 ## 0.10.0 Login Answers — released 2026-11-29
 
 - [x] **Prepare 0.10.0** — version metadata, changelog, upgrade notice and `.pot`

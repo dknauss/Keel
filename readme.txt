@@ -5,7 +5,7 @@ Tags: security, updates, site health, defaults, hardening
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.10.0
+Stable tag: 0.11.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -196,6 +196,14 @@ Bug reports and feature requests are welcome on the issue tracker: [https://gith
 
 == Changelog ==
 
+= 0.11.0 =
+* Added: a Site Health check, Automatic security releases, warns when something stops WordPress from installing security releases on its own: recommended before a patch is due, critical once the site has fallen behind its release line. It names the cause, such as `WP_AUTO_UPDATE_CORE` in wp-config or the plugin, theme or must-use plugin that filters updates off, and gives hosts that manage updates themselves, such as GoDaddy, WP Engine and Pantheon, information instead of a warning. On multisite it runs on the main site only.
+* Security: with Login Answers on, a failed sign-in for an account that doesn't exist now takes about as long as one for a real account, so response time no longer tells visitors which usernames and email addresses have accounts. This also evens out sign-ins through XML-RPC and login forms built on `wp_signon()`, such as WooCommerce My Account. Password reset requests still answer a little faster for accounts that don't exist.
+* Changed: the Help tabs are rewritten in plain language. Settings in Detail has one line per setting, each linking to that setting in the settings guide for the version you run. The Overview explains the four switches named for something WordPress does, so that off makes Keel stop it: XML-RPC Pingbacks, XML-RPC Remote Publishing, XML-RPC Multicall and Translations. On multisite, the Login Answers check in Site Health says its result covers only the current site, because every site shares one list of accounts.
+* Changed: the plugin's author is now New Local Media, and its links point to its new home, https://github.com/newlocalmedia/Keel.
+* Changed: on Dashboard → Updates, the Keel update policy heading is the same size as WordPress's own headings, each row has an icon, and only the number of plugins with auto-updates off is a link.
+* Fixed: with the Front-End Admin Bar set to Auto-hide, a blank strip no longer stays at the top of the page when another plugin, such as Jetpack Boost, prints WordPress's toolbar spacing late. The help, and a note on the settings screen, now say that Auto-hide can't show a toolbar someone has turned off in their profile.
+
 = 0.10.0 =
 * Added: a Login Answers setting, on by default, including on sites that update. WordPress's login form answers an unknown username, an unknown email address and a wrong password with three different messages, and its lost-password form says "Check your email" only for a real account, so together they tell anyone which accounts exist. Keel now gives every failed sign-in at `wp-login.php` one message that repeats nothing typed, and answers every reset request with "Check your email". Mail still goes only to real accounts. Errors other plugins add, such as lockouts or CAPTCHA, are kept, and `wp_login_failed` fires as before, so login limiters count what they counted before. Registration, the profile and reset-link screens, response time, application passwords, XML-RPC and other plugins' login forms are not covered. On multisite, network policy can decide it for every site.
 * Added: a Login Answers check in Site Health, which says what the setting covers and what it does not.
@@ -253,8 +261,6 @@ Bug reports and feature requests are welcome on the issue tracker: [https://gith
 * Content (new default, also on for existing sites): hide recognizable missing-shortcode markup from readers while keeping enclosed text and editors’ evidence. A paired Site Health report lists recently affected posts and missing tag names, without scanning posts or storing content. Bare bracketed words, examples and REST output stay unchanged. Independently toggleable under Broken Shortcodes.
 * Admin: locked settings now carry a lock marker beside their label. A summary links to each locked setting and separates configuration locks from network policy. Links reveal hidden dependent controls and move keyboard focus.
 * Accessibility: the drop-downs and number fields on the Network Policy screen now have names that screen readers announce. They were read out as unnamed controls.
-
-Entries for 0.6.0 and earlier are in `changelog.txt` in the plugin's repository: [https://github.com/newlocalmedia/Keel/blob/main/changelog.txt](https://github.com/newlocalmedia/Keel/blob/main/changelog.txt). Versions before 0.5.9 were not published to the directory; their entries are the development history that led to the first release.
 
 = 0.6.9 =
 * Fixed: conflict diagnostics no longer mistake Keel for another plugin when its installation folder is a symlink to a differently named source directory.
@@ -317,23 +323,12 @@ Entries for 0.6.0 and earlier are in `changelog.txt` in the plugin's repository:
 * Changed: the ladder markers are one symbol and one label per rung rather than several, and the plainer wording drops an explanation of release numbering nobody reading two version numbers needs.
 * Screenshots retaken against the current wording.
 
-= 0.6.2 =
-* Fixed: the patch-status panel could promise a scheduled install the ladder directly beneath it contradicted. "Minor updates are permitted and the updater works" does not establish what WordPress would install: a site that also accepts major updates gets the highest release on offer, not the nearest, so the panel could say a patch was scheduled above a ladder marking a different release as the one WordPress would take. The claim is now made only when core's own selection is that patch, and names the release core would take instead when it is not.
-* Fixed: the persistent admin notice repeated the same promise with no ladder beneath it to correct it. It renders on every admin screen, so it cannot afford to ask WordPress which release it would install — it now says automatic updating appears available and sends you to Site Health, which can answer.
-* Fixed: the panel offered a deliberate install in states where Keel refuses one, and then, once corrected, claimed no install was possible at all. Both were wrong. Keel refuses a blocked install; a deployment workflow or WP-CLI may still manage it, and the wording now says which of those it is speaking for.
-* Fixed: an unexpected `null` from WordPress's upgrader was reported as a successful install. Core documents a version string on success, so `null` establishes nothing.
-* Added: two live matrix rows that leave the automatic updater operable — one where WordPress would take the same-line patch, one where major updates are permitted and it steps over. Every previous row switched the updater off, so no row had ever rendered the panel in the state these fixes are about.
-* Screenshots retaken against a release WordPress.org flags, so the listing images show the current wording.
-
-= 0.6.1 =
-* Fixed: `/?author=N` still disclosed the author nicename, and attachment pages still rendered, on sites with those defaults enabled. Both redirects registered on `template_redirect` at the default priority, where core has already registered `redirect_canonical` during load — so they lost the tie on registration order every time. Both now run at priority 9.
-* Fixed: a site with comments disabled still answered `/wp/v2/comments/123`. The filter covering every comment listing does not cover the single-item REST route, which reads its row without building a query.
-* Fixed: the REST password policy resolved any user ID in the request before the route checked authorization, so the policy ran against another account's login, email and nicename and returned the answer in the validation error. It now resolves only the caller's own user, or one they may edit.
-* Fixed: an empty or over-long password reached the breach-screening network call before anything cheap rejected it.
-* Added: `tests/hook-precedence.php` and `tests/route-coverage.php`, which check that a registration wins its hook and covers its routes rather than merely existing. The first two fixes above were invisible to the previous suite.
-* Thanks to Austin Ginder of Anchor Hosting for the security review these fixes come from.
+Entries for 0.6.2 and earlier are in `changelog.txt` in the plugin's repository: [https://github.com/newlocalmedia/Keel/blob/main/changelog.txt](https://github.com/newlocalmedia/Keel/blob/main/changelog.txt). Versions before 0.5.9 were not published to the directory; their entries are the development history that led to the first release.
 
 == Upgrade Notice ==
+
+= 0.11.0 =
+Adds an Automatic security releases check to Site Health. With Login Answers on, failed sign-ins for unknown accounts now take as long as real ones. The Help tabs are rewritten, and Auto-hide no longer leaves a blank strip. Saved settings carry over.
 
 = 0.10.0 =
 Adds Login Answers, on by default: failed logins and password resets get one answer whether or not the account exists. Turn it off under Settings → Site Defaults. With Author Archives off, author pages return a 404. Requires PHP 8.1; older sites stay on 0.9.2. Saved settings carry over.
