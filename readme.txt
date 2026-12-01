@@ -22,10 +22,10 @@ Out of the box, Keel turns off comments, trackbacks, and pingbacks, hides public
 = What Keel does for you =
 
 * **Tells you when WordPress itself needs attention.** If your version of WordPress has known security holes, Keel says so in Site Health. When a fix exists for the version you are on, Keel names it and gives an administrator a button to install it. If no fix exists yet, it tells you that too, so you know to plan an upgrade. And if something on your site, such as your host's one-click installer, stops WordPress from installing security releases by itself, Keel warns you before the next fix is due, not after you have missed it.
+* **Puts you in charge of updates.** One place to choose how WordPress, plugins, and themes update, and an Updates screen that says plainly which policy the site follows and why.
 * **Blocks passwords that have already leaked.** New and changed passwords are checked against passwords exposed in known data breaches, without the password ever leaving your site, and existing passwords are re-checked when people log in.
 * **Stops your login screen revealing who has an account.** Out of the box, WordPress tells anyone who tries whether a username or email address is registered. Keel gives every failed login and every password-reset request the same answer, so the login form no longer confirms which accounts exist.
 * **Stops test sites emailing real people.** Staging and local copies of your site send no email by default, so a copied database cannot email your customers, members, or clients by surprise.
-* **Puts you in charge of updates.** One place to choose how WordPress, plugins, and themes update, and an Updates screen that says plainly which policy the site follows and why.
 * **Makes safer settings routine.** Stronger passwords, less exposed to the outside world, and practical choices for comments, revisions, and uploads, without a pile of small single-purpose plugins.
 * **Shows you exactly what it is doing.** One Site Health page lists every setting and its current state, and points out where another plugin overlaps with Keel or is overriding one of its settings.
 * **Keeps a multisite network consistent.** A Super Admin can set chosen defaults for every site from one Network Policy screen. Each site's own choices are kept underneath and come back when the policy is lifted.
