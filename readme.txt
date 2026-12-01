@@ -35,9 +35,9 @@ Out of the box, Keel turns off comments, trackbacks, and pingbacks, hides public
 
 = Who it is for =
 
-Keel is especially useful if you build or look after many sites, as a freelancer, an agency, or the owner of a multisite network. It is just as useful if you have one site that matters too much to leave its basic safeguards to memory.
+Keel makes *every* WordPress site safer and better. It's especially useful if you build or look after many sites, as a freelancer, an agency, or the owner of a membership community or multisite network.
 
-Keel is free, with no paid version, no account to create and no upsells in your dashboard.
+Keel is free, with no paid version, no account to create, and no upsells in your dashboard.
 
 = Safe to try, easy to undo =
 
