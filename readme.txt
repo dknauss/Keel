@@ -328,7 +328,7 @@ Entries for 0.6.2 and earlier are in `changelog.txt` in the plugin's repository:
 == Upgrade Notice ==
 
 = 0.11.0 =
-Adds an Automatic security releases check to Site Health. With Login Answers on, failed sign-ins for unknown accounts now take as long as real ones. Help rewritten, and Auto-hide no longer leaves a blank strip. Saved settings carry over.
+Adds an Automatic security releases check to Site Health. With Login Answers on, failed sign-ins for unknown accounts now take as long as real ones. The Help tabs are rewritten, and Auto-hide no longer leaves a blank strip. Saved settings carry over.
 
 = 0.10.0 =
 Adds Login Answers, on by default: failed logins and password resets get one answer whether or not the account exists. Turn it off under Settings → Site Defaults. With Author Archives off, author pages return a 404. Requires PHP 8.1; older sites stay on 0.9.2. Saved settings carry over.
