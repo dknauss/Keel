@@ -206,14 +206,14 @@ plugin. The settings accessibility sweep and both lock improvements are complete
   concerns were addressed in the follow-up below. See the
   [validation record](docs/review/typography-compatibility-2026-10-17.md).
 - [x] **Develop the standalone typography feature plugin** — implemented 2026-10-19
-  in [feature-plugin #2](https://github.com/dknauss/wp-texturize-inline-quote-fix/pull/2); core #12249 now refreshes locale tables automatically
+  in [feature-plugin #2](https://github.com/newlocalmedia/wp-texturize-inline-quote-fix/pull/2); core #12249 now refreshes locale tables automatically
   and reduces added ~40 KB formatting cost by about 66% (HTML) / 55% (quote-heavy).
   All 10,260 real-locale/version/site-mode comparisons match the patched reference;
   Keel runtime stays unchanged. Feature-plugin review is complete and #2 is merged;
   a release remains a separate step.
 - [x] **Typography stays out of Keel** — decided 2026-10-19. The texturize fixes,
    and any control to leave punctuation as typed, belong to the separate
-   [feature plugin](https://github.com/dknauss/wp-texturize-inline-quote-fix) and its
+   [feature plugin](https://github.com/newlocalmedia/wp-texturize-inline-quote-fix) and its
    core tickets. Keel adds no typography setting and hooks no `wptexturize` filter.
    The records above remain as evidence; the
    [draft plan](docs/plans/typography-policy-review.md) is superseded for Keel.
@@ -1310,7 +1310,7 @@ re-argued.
 - [~] **Typography — excluded from Keel** (decided 2026-10-19). The earlier
       opt-in punctuation proposal is superseded. Both texturize fixes and any
       "leave punctuation as typed" control belong to the separate
-      [feature plugin](https://github.com/dknauss/wp-texturize-inline-quote-fix)
+      [feature plugin](https://github.com/newlocalmedia/wp-texturize-inline-quote-fix)
       and its core tickets. Keel adds no typography filters or setting. Historical
       research remains in the linked review records and the Non-goals section.
 
@@ -1717,7 +1717,7 @@ Recording these so they stop being re-litigated:
 - **Typography.** Decided 2026-10-19. Keel does not change `wptexturize` output
   or offer a "leave punctuation as typed" setting. The texturize fixes belong in
   core and, until then, in the separate
-  [feature plugin](https://github.com/dknauss/wp-texturize-inline-quote-fix), which
+  [feature plugin](https://github.com/newlocalmedia/wp-texturize-inline-quote-fix), which
   sites can use with or without Keel.
 - **Plugin/theme governance screens.** Dropped deliberately — blocking admin screens is a
   wordpress.org review problem, and it is not what a defaults plugin is for.

@@ -214,7 +214,7 @@ add zero SQL queries, writes or attempted HTTP calls. Runtime remains unchanged.
 
 ### Follow-up — 2026-10-19
 
-The [separate feature plugin](https://github.com/dknauss/wp-texturize-inline-quote-fix/pull/2) and core revision `b290bb5f1b` close the
+The [separate feature plugin](https://github.com/newlocalmedia/wp-texturize-inline-quote-fix/pull/2) and core revision `b290bb5f1b` close the
 locale-cache gap and implement the profiling follow-up. Paired WordPress 7.1.3
 ~40 KB HTML timings are native 2.708 ms, previous patch 4.310 ms, optimized patch
 3.252 ms; quote-heavy timings are 6.415 / 8.967 / 7.552 ms. This reduces added
