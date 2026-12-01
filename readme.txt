@@ -35,7 +35,7 @@ Out of the box, Keel turns off comments, trackbacks, and pingbacks, hides public
 
 = Who it is for =
 
-Keel makes *every* WordPress site safer and better. It's especially useful if you build or look after many sites, as a freelancer, an agency, or the owner of a membership community or multisite network.
+Keel makes *every* WordPress site safer and more manageable. It tells you when your version of WordPress has known security holes and, when a fix exists, lets an administrator install it with one click. It blocks passwords that have already leaked, stops your login screen from revealing who has an account, and keeps staging and local copies from emailing real people. It puts every default and your update policy for WordPress, plugins, and themes on one screen, shows in Site Health exactly what it is doing, and lets a multisite network set its rules once for every site. It's especially useful if you build or look after many sites, as a freelancer, an agency, or the owner of a membership community or multisite network.
 
 Keel is free, with no paid version, no account to create, and no upsells in your dashboard.
 
