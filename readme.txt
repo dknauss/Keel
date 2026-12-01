@@ -26,9 +26,9 @@ Out of the box, Keel turns off comments, trackbacks, and pingbacks, hides public
 * **Tells you when WordPress itself needs attention.** If your version of WordPress has known security holes, Keel says so in Site Health. When a fix exists for your version, Keel names it and gives an administrator a button to install it; when none exists yet, it says so, and you can plan an upgrade. If something on your site, such as a host's one-click installer, stops WordPress from installing security releases on its own, Keel warns you before the next fix is due.
 * **Puts you in charge of updates.** Choose in one place how WordPress, plugins, and themes update. The Updates screen says plainly which policy the site follows and why.
 * **Blocks passwords that have already leaked.** New and changed passwords are checked against passwords exposed in known breaches, and the password never leaves your site. Existing passwords are checked again when people log in.
-* **Stops your login screen revealing who has an account.** WordPress tells anyone who asks whether a username or email address is registered. Keel gives every failed login and every password-reset request the same answer.
-* **Stops test sites emailing real people.** Staging, development, and local copies of your site send no email by default, so a copied database can't surprise your customers, members, or clients.
-* **Keeps email addresses out of public names.** When someone's username is an email address, WordPress shows it as their public name. Keel warns you, can give new and updated accounts safe names, and fixes existing ones with a one-time cleanup.
+* **Stops your login screen from revealing who has an account.** WordPress tells anyone who asks whether a username or email address is registered. Keel gives every failed login and every password-reset request the same uninformative answer.
+* **Stops test sites from emailing real people.** Staging, development, and local copies of your site send no email by default, so a copied database can't surprise your customers, members, or clients.
+* **Keeps usernames and email addresses out of Display Names.** WordPress sets a new account's Display Name to its username, so a username that is an email address ends up in bylines, comments, feeds, and author URLs. Keel's Site Health check finds these accounts, the optional Public Names setting gives new and updated accounts a safe Display Name and author slug, and a one-time cleanup fixes existing ones.
 
 **Easier to manage**
 
