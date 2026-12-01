@@ -182,11 +182,9 @@ Yes. Many defaults can be set with a `wp-config.php` constant or a filter, for e
 
 == Credits ==
 
-Keel grew out of [Better by Default](https://github.com/WPYEG/Better-by-Default), a teaching plugin that [Dan Knauss](https://github.com/dknauss) designed as an MVP for Keel. Better by Default is licensed GPL-3.0-or-later, and Dan, as its sole author, also licenses the code carried into Keel under GPL-2.0-or-later. Keel keeps BbD's core architecture.
-
-Keel also adapts hardening and admin defaults from Agency Experience (GPL-2.0-or-later), which is derived from [10up Experience](https://github.com/10up/10up-experience).
-
 [Austin Ginder](https://github.com/austinginder) of Anchor Hosting ([anchor.host](https://anchor.host) · [@anchorhost](https://github.com/anchorhost)) has reviewed Keel for security, and the plugin is better for it.
+
+Keel grew out of [Better by Default](https://github.com/WPYEG/Better-by-Default), a teaching plugin that [Dan Knauss](https://github.com/dknauss) designed as an MVP for Keel. Better by Default is licensed GPL-3.0-or-later, and Dan, as its sole author, also licenses the code carried into Keel under GPL-2.0-or-later. Keel keeps BbD's core architecture. Keel also adapts hardening and admin defaults from Agency Experience (GPL-2.0-or-later), which is derived from [10up Experience](https://github.com/10up/10up-experience).
 
 Keel is licensed GPL-2.0-or-later. The full text is in [LICENSE](https://github.com/newlocalmedia/Keel/blob/main/LICENSE).
 
