@@ -50,37 +50,31 @@ wp-config.php
 # Composer dependencies
 #
 # Dev-only tooling (phpcs and WPCS). The plugin has no runtime dependencies —
-# nothing here is loaded by WordPress, .distignore keeps it out of the release
-# zip, and the release workflow runs php -l and the test files directly rather
+# nothing here is loaded by WordPress, bin/build-zip.sh leaves it out of the
+# release zip, and the release workflow runs php -l and the test files directly rather
 # than anything from vendor/. Run `composer install` for a working checkout.
 /vendor/
 
 # Build output
 #
 # `bin/build-zip.sh` writes the assembled plugin and the zip here, and defaults
-# to this path, so it appears after any local build and after every CI run. The
-# script excludes its own output directory when it copies the tree, so this is
-# only about keeping `git status` honest.
+# to this path, so it appears after any local build and after every CI run.
 /build/
 
 # Agent tooling
 #
-# Not the plugin, not the tests, and not something a checkout needs. It is
-# listed in .distignore too: a local `bin/build-zip.sh` copies the working tree,
-# so an untracked directory here still lands in the zip.
+# Not the plugin, not the tests, and not something a checkout needs.
 /.claude/
 /.playwright-mcp/
 
 # Development-only npm tools and optional local browser-test dependencies.
-# .distignore also keeps these out of the installed plugin.
 /node_modules/
 
 # Retired marks
 #
 # The two-sail boat Keel used before 2026-08-09, removed from the repository
 # once nothing used it. A maintainer may keep a copy here for the record; the
-# files are in history up to the commit that removed them. Listed in .distignore
-# too, so a local copy never lands in the zip. The current mark is in
+# files are in history up to the commit that removed them. The current mark is in
 # .wordpress-org/brand/.
 /branding/
 

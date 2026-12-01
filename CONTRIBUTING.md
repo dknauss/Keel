@@ -303,11 +303,13 @@ every screenshot file is captioned in `readme.txt` and shown in `README.md`.
 
 - Target WordPress 6.4+ and PHP 8.1+ unless the plugin header and `readme.txt`
   change deliberately.
-- Runtime files are `keel.php`, `includes/`, `uninstall.php`, and `readme.txt`.
-  Everything else is excluded from the built zip by `.distignore`.
+- What ships is the list at the top of `bin/build-zip.sh`: `keel.php`,
+  `uninstall.php`, `readme.txt`, `LICENSE`, `CONTRIBUTING.md`, `SECURITY.md`,
+  `includes/`, `assets/`, and `languages/` (the `.pot` only). Nothing else ships
+  until it is added there and to `tests/build-package.php`.
 - Sanitize on input, escape on output, and use capability checks with nonces for
   anything that changes state.
-- Keep user-facing strings translatable with the `keel` text domain.
+- Keep user-facing strings translatable with the `keel-defaults` text domain.
 - Write "and", not "&", in prose, headings and UI copy.
 - A default should be reversible. Turning it off should restore WordPress's
   behaviour without leaving anything behind.

@@ -1,7 +1,7 @@
 # Login Answers lab (#378)
 
 HTTP probes for `docs/review/probes/378-uniform-login.md`, on throwaway sites.
-Lab-only: nothing here ships (`/tests` is in `.distignore`). The PHP
+Lab-only: nothing here ships (`bin/build-zip.sh` ships only what it lists). The PHP
 instruments (a mail and `wp_login_failed` recorder, a lockout switch, an
 `allow_password_reset` refusal for one account, a settings helper that saves
 through Keel's own sanitizer, and a `php -S` router for subdirectory

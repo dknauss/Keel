@@ -56,10 +56,10 @@ function keel_run( $cmd ) {
 }
 
 /*
- * The build needs rsync, zip and bash. A missing one is a failure, not a skip:
- * a test that passes because it could not run reports the same green as a test
- * that ran, and this is the file standing between a bad package and a permanent
- * upload.
+ * The build needs zip and bash, and this file needs rsync for its sandboxes. A
+ * missing one is a failure, not a skip: a test that passes because it could not
+ * run reports the same green as a test that ran, and this is the file standing
+ * between a bad package and a permanent upload.
  */
 foreach ( array( 'rsync', 'zip', 'unzip', 'bash' ) as $tool ) {
 	list( $code ) = keel_run( 'command -v ' . escapeshellarg( $tool ) );
@@ -126,11 +126,9 @@ list( $code, $output ) = keel_run( 'cd ' . escapeshellarg( $sandbox ) . ' && bas
 keel_assert( 0 === $code, "The build succeeds with the relative output directory both workflows pass.\n{$output}" );
 
 /*
- * Named rather than derived. Deriving this from .distignore would only restate
- * the script's own logic in PHP and agree with it however it behaves; the point
- * of the list is to be an independent statement of what a site is supposed to
- * receive, so that adding a directory to the repository and forgetting to
- * exclude it fails here.
+ * Named rather than derived. Reading this from the script's own list would only
+ * restate it in PHP and agree with it however it behaves; the point of the list
+ * is to be an independent statement of what a site is supposed to receive.
  */
 $expected = array(
 	'CONTRIBUTING.md',
@@ -202,10 +200,9 @@ keel_assert(
 // --- an in-tree output directory excludes itself, by any name and any path ---
 
 /*
- * The case .distignore cannot cover. A leftover `build/` is named there, so it
- * is dropped however the build is invoked — but an output directory called
- * anything else, given as an absolute path inside the tree, is caught only by
- * the exclude being anchored and relative. Without that it copies itself.
+ * An output directory called anything other than build/, given as an absolute
+ * path inside the tree, once copied itself into the package, back when the
+ * build copied the whole tree. It must not come back.
  */
 $sandbox = keel_sandbox( $root );
 
@@ -221,6 +218,37 @@ keel_assert(
 	$expected === $entries,
 	"An output directory inside the tree does not copy itself into the package.\n  expected: " . implode( ', ', $expected ) . "\n  actual:   " . implode( ', ', $entries )
 );
+
+// --- files nobody listed stay out of the package ---
+
+/*
+ * The property the allowlist exists for. The build used to copy the whole tree
+ * and delete what .distignore named, so anything new shipped until someone
+ * remembered to exclude it: .changeset/ reached the package that way. Stage the
+ * kinds of thing that turn up in a checkout and check that none of them ship.
+ */
+$sandbox = keel_sandbox( $root );
+
+if ( ! is_dir( $sandbox . '/.changeset' ) ) {
+	mkdir( $sandbox . '/.changeset', 0700, true );
+}
+file_put_contents( $sandbox . '/.changeset/note.md', "---\n---\n" );
+mkdir( $sandbox . '/scratch', 0700, true );
+file_put_contents( $sandbox . '/scratch/notes.php', "<?php // not runtime\n" );
+file_put_contents( $sandbox . '/CHANGELOG.md', "# Changelog\n" );
+file_put_contents( $sandbox . '/includes/.DS_Store', "junk\n" );
+
+list( $code, $output ) = keel_run( 'cd ' . escapeshellarg( $sandbox ) . ' && bash bin/build-zip.sh build' );
+
+keel_assert( 0 === $code, "The build succeeds with unlisted files in the checkout.\n{$output}" );
+
+$entries = keel_package_entries( $sandbox . '/build/keel-defaults' );
+
+keel_assert(
+	$expected === $entries,
+	"Unlisted files and directories do not ship.\n  expected: " . implode( ', ', $expected ) . "\n  actual:   " . implode( ', ', $entries )
+);
+keel_assert( ! file_exists( $sandbox . '/build/keel-defaults/includes/.DS_Store' ), 'Hidden files inside a shipped directory do not ship.' );
 
 // --- the script refuses an output path that would delete the source ---
 

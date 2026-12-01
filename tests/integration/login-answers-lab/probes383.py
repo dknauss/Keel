@@ -22,7 +22,9 @@ import random
 import re
 import statistics
 import subprocess
+import shutil
 import sys
+import tempfile
 import threading
 import urllib.parse
 
@@ -256,17 +258,16 @@ def phase_checks(site):
     record('P7', cell, 'PASS' if ok7 else 'FAIL', {'unknown': p7, 'positive_control_riley_signs_in': control, 'stored_dummies_sent': len(dummies)})
 
     # P8: no hash in anything that ships.
-    ignore = [l.strip().lstrip('/') for l in open(f'{KEEL}/.distignore') if l.strip() and not l.startswith('#')]
-    files = subprocess.run(['git', '-C', KEEL, 'ls-files'], capture_output=True, text=True).stdout.split()
+    # Build the package and scan exactly what it contains.
+    out = tempfile.mkdtemp(prefix='keel-p8-')
+    subprocess.run(['bash', f'{KEEL}/bin/build-zip.sh', out], capture_output=True, check=True)
+    pkg = os.path.join(out, 'keel-defaults')
+    files = [os.path.relpath(os.path.join(d, n), pkg) for d, _, names in os.walk(pkg) for n in names]
     hits = []
     for f in files:
-        if any(f == i or f.startswith(i.rstrip('/') + '/') or (('*' in i) and re.fullmatch(i.replace('.', r'\.').replace('*', '[^/]*'), f)) for i in ignore):
-            continue
-        try:
-            text = open(os.path.join(KEEL, f), errors='replace').read()
-        except (IsADirectoryError, FileNotFoundError):
-            continue
+        text = open(os.path.join(pkg, f), errors='replace').read()
         hits += [f'{f}: {m.group(0)[:12]}...' for m in HASH_RE.finditer(text)]
+    shutil.rmtree(out)
     record('P8', cell, 'PASS' if not hits else 'FAIL', {'shipped_files_scanned': len(files), 'hash_shaped_strings': hits})
 
     # P16 counts: success by username and email, and real wrong password, each one check (core's own).
