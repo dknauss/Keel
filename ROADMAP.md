@@ -397,6 +397,55 @@ sweep all passed by 2026-10-27; tagging and publication remain. See the [release
 
 ## Later
 
+- [ ] **Record last logins whenever they are useful, not only with the list-table helpers.**
+  Proposed 2026-12-01 (Dan). Today `keel_last_login` is written on `wp_login`
+  only while Admin List Tables is set to `tidy_helpers` (off by default), so
+  most sites have no record, and the column shows a date without a time. Record
+  it whenever any feature below needs it; show date and time, sortable; and
+  read WordPress’s own data alongside it: application-password `last_used` and
+  `last_ip`, and the login times stored in session tokens. Then add a Site
+  Health check for dormant privileged accounts, such as an administrator who
+  has not signed in for 90 days, since a forgotten admin account is a common way
+  in. One user-meta write per interactive login; nothing on anonymous requests.
+
+- [ ] **Optionally hold new accounts for approval.** Proposed 2026-12-01 (Dan),
+  after Konstantin Obenland’s [WP Approve User](https://wordpress.org/plugins/wp-approve-user/)
+  (GPL; credit it). A simplified version for sites with open registration: one
+  setting, off by default; accounts created while it is on cannot sign in until
+  an administrator approves them; accounts that existed before are treated as
+  approved, and administrators never need approval. Approve and unapprove as
+  row and bulk actions on Users, a Pending filter, and one plain email to the
+  user on approval. No email editor or separate settings page. The “pending
+  approval” sign-in message is shown only after the correct password, so it
+  reveals nothing Login Answers hides. Pairs with the registration item below.
+
+- [ ] **Manage sign-ups that were never activated, on multisite first.**
+  Proposed 2026-12-01 (Dan), after Boone Gorges’s
+  [Unconfirmed](https://wordpress.org/plugins/unconfirmed/) (GPL; credit it;
+  last tested on WordPress 6.4). Multisite holds unactivated sign-ups in
+  `wp_signups`, and activation emails get lost to spam filters, but WordPress
+  has no screen for them. A Network Admin → Users panel would list pending
+  sign-ups and let a Super Admin resend the activation email, activate, or
+  delete each one. Single-site registration has no pending state, so this is
+  multisite-only unless the approval item above adds one.
+
+- [ ] **Extend Login Answers to the registration form.** Proposed 2026-12-01
+  (Dan). On a site with open registration, WordPress’s sign-up form answers
+  “This username is already registered” and “This email is already
+  registered”, so anyone can test which accounts exist: the same leak Login
+  Answers closes on the login and lost-password forms, and the one form it
+  leaves open to anonymous visitors. Proposed behaviour, under the existing
+  setting and only while registration is open (`users_can_register`, or
+  multisite sign-up): every registration attempt gets “Check your email”; a new
+  address gets the normal welcome mail, and an address that already has an
+  account gets a sign-in or reset link instead of an on-screen error. Questions
+  to settle first: how a taken username (as opposed to email) is answered
+  without blocking honest sign-ups; multisite `wp-signup.php`; timing parity
+  with a real registration; and which plugin-rendered forms (WooCommerce,
+  membership plugins) to leave alone, as Login Answers already does. Profile
+  and user-edit screens stay out of scope: only signed-in users reach them, and
+  they need the “already registered” message to fix their own details.
+
 - [ ] **Consider session controls from tn-tame-session-defaults** (Dan, 2026-12-01). Keel already sets both session lengths (`session_regular_days` and `remember_me_days`). Tim Nash's plugin, which Dan's fork patched and upstream declined to merge (timnashcouk/tn-tame-session-defaults#5), also does three things Keel doesn't:
   - **Limit concurrent sessions:** on login, optionally destroy a user's other sessions (`tn_tame_session_limit`). The upstream filter's meaning is inverted; Dan's fix made `true` enable it.
   - **Re-authenticate for sensitive operations:** older sessions must log in again before chosen actions (`tn_tame_session_reauth_operations`). Weigh this against the Sudo research findings before adopting it.
