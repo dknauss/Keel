@@ -52,7 +52,7 @@ Each setting has a control and an explanation under **Settings → Site Defaults
 
 = What Keel disables by default vs. what it allows you to disable =
 
-**Off from the start.** Keel turns these off the moment you activate it. Nothing is deleted, and each one is a single switch to turn back on.
+**Off from the start.** Keel disables these functions the moment you activate it. Nothing is changed permanently; you can re-enable any or all of them yourself.
 
 * **Random post links, new in WordPress 7.2.** WordPress 7.2 adds `/random/` addresses that send visitors to a random post. Keel turns them off, so your site does not gain public addresses you never asked for.
 * **Comments, trackbacks, and pingbacks**, including pingbacks between your own posts. Existing comments are hidden, never deleted.
