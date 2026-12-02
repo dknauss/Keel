@@ -19,7 +19,7 @@ Keel makes *every* WordPress site safer and easier to manage. It tells you when 
 
 Out of the box, Keel turns off comments, trackbacks, and pingbacks. To prevent user enumeration, it hides public author archives and keeps usernames out of author URLs and feeds; the optional Public Names setting keeps them out of bylines too. Keel prevents failed logins and password-reset requests from revealing whether a username exists on your site, and it stops other sites from displaying yours inside an iframe. Each of these is a setting you can reverse with one click.
 
-Keel also gives you the option to fully disable XML-RPC, whose riskiest parts are off from the start, and the block editor. It lets you decide as a matter of policy whether to allow automatic updates on any or all three channels: WordPress core, plugins/themes, and language packs.
+Keel also gives you the option to fully disable XML-RPC — whose riskiest parts are disabled from the start — and the block editor. It lets you decide as a matter of policy whether to allow automatic updates on any or all three channels: WordPress core, plugins/themes, and language packs.
 
 The [settings guide](https://github.com/newlocalmedia/Keel/blob/main/docs/settings.md) explains all 47 defaults in detail, and the FAQ below covers the ones most likely to matter on your site.
 
