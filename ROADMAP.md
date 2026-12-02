@@ -397,6 +397,23 @@ sweep all passed by 2026-10-27; tagging and publication remain. See the [release
 
 ## Later
 
+- [ ] **Extend Login Answers to the registration form.** Proposed 2026-12-01
+  (Dan). On a site with open registration, WordPress’s sign-up form answers
+  “This username is already registered” and “This email is already
+  registered”, so anyone can test which accounts exist: the same leak Login
+  Answers closes on the login and lost-password forms, and the one form it
+  leaves open to anonymous visitors. Proposed behaviour, under the existing
+  setting and only while registration is open (`users_can_register`, or
+  multisite sign-up): every registration attempt gets “Check your email”; a new
+  address gets the normal welcome mail, and an address that already has an
+  account gets a sign-in or reset link instead of an on-screen error. Questions
+  to settle first: how a taken username (as opposed to email) is answered
+  without blocking honest sign-ups; multisite `wp-signup.php`; timing parity
+  with a real registration; and which plugin-rendered forms (WooCommerce,
+  membership plugins) to leave alone, as Login Answers already does. Profile
+  and user-edit screens stay out of scope: only signed-in users reach them, and
+  they need the “already registered” message to fix their own details.
+
 - [ ] **Consider session controls from tn-tame-session-defaults** (Dan, 2026-12-01). Keel already sets both session lengths (`session_regular_days` and `remember_me_days`). Tim Nash's plugin, which Dan's fork patched and upstream declined to merge (timnashcouk/tn-tame-session-defaults#5), also does three things Keel doesn't:
   - **Limit concurrent sessions:** on login, optionally destroy a user's other sessions (`tn_tame_session_limit`). The upstream filter's meaning is inverted; Dan's fix made `true` enable it.
   - **Re-authenticate for sensitive operations:** older sessions must log in again before chosen actions (`tn_tame_session_reauth_operations`). Weigh this against the Sudo research findings before adopting it.
