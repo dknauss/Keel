@@ -70,7 +70,7 @@ Each setting has a control and an explanation under **Settings → Site Defaults
 * **The emoji script** WordPress loads on every page.
 * **Email from staging, development, and local copies** of your site.
 
-**Off only if you choose.** Keel can switch these off too, but leaves them exactly as WordPress has them until you decide:
+**Off only if you choose.** Keel can switch these off too, but leaves them exactly as WordPress has them until you change them:
 
 * The REST API for visitors who are not logged in
 * XML-RPC as a whole
@@ -166,10 +166,11 @@ Yes. Many defaults can be set with a `wp-config.php` constant or a filter, for e
 == Screenshots ==
 
 1. Site Health → Status. Whether your version of WordPress has known vulnerabilities, which secure fix is available for it, and what WordPress itself is offering.
-2. The Passwords help tab. How Keel’s password rules work, and exactly what the breach check sends: five characters of a hash, never the password.
-3. Site Health → Info. Every default and its current state on one page, so you can see what Keel is doing to your site without opening the settings.
-4. Settings → Site Defaults. Every default is one switch with the reason it exists written beside it.
-5. Network Admin → Settings → Network Policy. A Super Admin chooses safeguards for every site on a multisite network; each site’s own choices return when the policy is lifted.
+2. Dashboard → Updates. Keel’s update policy for WordPress, plugins, themes, and translations, in plain language, with a link to the update diagnostics.
+3. The Passwords help tab. How Keel’s password rules work, and exactly what the breach check sends: five characters of a hash, never the password.
+4. Site Health → Info. Every default and its current state on one page, so you can see what Keel is doing to your site without opening the settings.
+5. Settings → Site Defaults. Every default is one switch with the reason it exists written beside it.
+6. Network Admin → Settings → Network Policy. A Super Admin chooses safeguards for every site on a multisite network; each site’s own choices return when the policy is lifted.
 
 == Credits ==
 

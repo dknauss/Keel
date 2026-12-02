@@ -67,13 +67,15 @@ See the [limits and verification](docs/review/cron-attribution-2026-10-21.md).
 
 <img src=".wordpress-org/screenshot-1.png" alt="Site Health identifies a vulnerable WordPress version, the same-line fix, and the releases WordPress offers" width="900">
 
-<img src=".wordpress-org/screenshot-4.png" alt="Settings to control each Keel default" width="900">
+<img src=".wordpress-org/screenshot-2.png" alt="The WordPress Updates screen with Keel’s update policy for core, plugins, themes, and translations" width="900">
 
-<img src=".wordpress-org/screenshot-5.png" alt="Network Admin policy, where a Super Admin can enforce selected Keel defaults across a multisite network" width="900">
+<img src=".wordpress-org/screenshot-5.png" alt="Settings to control each Keel default" width="900">
 
-<img src=".wordpress-org/screenshot-2.png" alt="Password policy help" width="900">
+<img src=".wordpress-org/screenshot-6.png" alt="Network Admin policy, where a Super Admin can enforce selected Keel defaults across a multisite network" width="900">
 
-<img src=".wordpress-org/screenshot-3.png" alt="Site Health information listing Keel's active configuration" width="900">
+<img src=".wordpress-org/screenshot-3.png" alt="Password policy help" width="900">
+
+<img src=".wordpress-org/screenshot-4.png" alt="Site Health information listing Keel's active configuration" width="900">
 
 ## Technical guide
 
