@@ -85,27 +85,13 @@ Each setting has a control and an explanation under **Settings → Site Defaults
 
 Keel contacts two outside services. Neither is sent personal data.
 
-= Have I Been Pwned: checking passwords against known breaches =
+= Have I Been Pwned: Pwned Passwords =
 
-When the **Require strong passwords** default is enabled, Keel screens new passwords against the **Have I Been Pwned** Pwned Passwords range API (`https://api.pwnedpasswords.com`) and rejects passwords found in known breaches. It also re-checks existing passwords when people log in, and warns without blocking.
+Used to reject passwords found in known breaches while **Require strong passwords** is on. When a password is set or changed, and at most every 30 days when someone logs in, Keel sends the first five characters of the password’s SHA-1 hash to `https://api.pwnedpasswords.com`. The password, the full hash, and personal data are never sent. If the service is unreachable, the check is skipped and Keel’s other password rules still apply. Turn it off with the strong-password setting, `define( 'KEEL_DISABLE_HIBP', true );`, or the `keel_disable_hibp` filter. Operated by Troy Hunt: [privacy policy](https://haveibeenpwned.com/Privacy), [API terms](https://haveibeenpwned.com/API/v3).
 
-* **What is sent.** Only the first five characters of the password’s SHA-1 hash, a method called k-anonymity. Never the password, never the full hash, and no personal data.
-* **When.** Only while the default is on: when a password is set or changed, and at most once every 30 days per account when someone logs in with a password. Application passwords, XML-RPC, and REST logins are not re-checked.
-* **What is stored.** Nothing about the password or the reply. For login re-checks, two timestamps per account: when the password was last checked, and when it was found in a breach. Both are deleted when the password changes and when Keel is uninstalled. Lookups share a small allowance per site, so a burst of password changes cannot overload the service.
-* **If the service is unreachable.** The check is skipped and the password change goes ahead under Keel’s other password rules. Site Health tells you when checks could not run.
-* **How to turn it off.** Turn off the strong-password default, add `define( 'KEEL_DISABLE_HIBP', true );` to `wp-config.php`, or use the `keel_disable_hibp` filter. Developers can tune the re-check interval and the roles it covers with filters listed in the plugin’s documentation on GitHub.
+= WordPress.org: core stable-check =
 
-Have I Been Pwned is operated by Troy Hunt; see https://haveibeenpwned.com/Privacy and https://haveibeenpwned.com/API/v3 for its terms and privacy policy.
-
-= WordPress.org: checking whether your WordPress version is vulnerable =
-
-Keel asks WordPress.org whether the installed version of WordPress has known vulnerabilities, using the core stable-check API (`https://api.wordpress.org/core/stable-check/1.0/`). This is WordPress.org’s own service, on the same host WordPress already contacts for updates and translations, although WordPress itself never queries it.
-
-* **What is sent.** No site data beyond the user-agent, which identifies the plugin and the site’s home URL in the same way WordPress’s own update requests identify the site.
-* **How often.** Keel keeps the answer for a day. It asks again sooner only when WordPress’s own update check offers a release that answer does not list yet, so a new security release is reported the day it ships.
-* **If the service cannot be reached.** If WordPress.org is unreachable or answers with something unusable, the failure is remembered for five minutes so an outage does not slow down every admin screen, and Site Health reports that the status could not be determined rather than implying the site is fine.
-
-WordPress.org’s privacy policy is at https://wordpress.org/about/privacy/.
+Used to tell you whether your version of WordPress has known vulnerabilities. Keel asks `https://api.wordpress.org/core/stable-check/1.0/` about once a day, and sooner when WordPress offers a new release. Nothing is sent beyond the user-agent, which, like WordPress’s own update requests, names the plugin and the site’s home URL. [WordPress.org privacy policy](https://wordpress.org/about/privacy/).
 
 == Installation ==
 
