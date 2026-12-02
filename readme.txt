@@ -109,7 +109,7 @@ Deactivating stops Keel’s behavior while keeping your choices for a future rea
 
 Keel applies its starting choices and gives you one screen to review them. Comments, trackbacks, and pingbacks are turned off; public author archives are hidden; other sites cannot put yours inside a frame; and new uploads get lowercase filenames. Settings that could affect another service you rely on are left off until you enable them.
 
-Nothing is deleted. Keel does not edit or remove your posts, pages, media, users, or comments. Disabling comments hides them and closes the forms; turning the setting off brings them back. Uninstalling removes only Keel’s own settings.
+Nothing is deleted. Keel does not edit or remove your posts, pages, media, or comments, and it changes user accounts only through the optional Public Names setting, which replaces unsafe Display Names, nicknames, and author slugs. Disabling comments hides them and closes the forms; turning the setting off brings them back. Uninstalling removes only Keel’s own settings.
 
 Everything Keel does is visible and reversible, and each setting explains its practical effect before you change it. The default most likely to surprise you is frame protection: if another site or service is meant to display yours in a frame, that frame will usually show as a blank box. Set **Frame options** to “Leave unchanged” to allow it. Also review the settings after activation if a service publishes to your site through XML-RPC or depends on a feature you intend to turn off.
 
