@@ -118,7 +118,7 @@ Yes. There is no paid version, no account to create, no licence key, and no upse
 
 = Do I need Keel if I already use a security plugin such as Wordfence or Solid Security? =
 
-They do different jobs, and they work well together. Firewall and malware-scanning plugins watch for attacks. Keel sets the everyday defaults that make a site a smaller target, and tells you when WordPress itself needs a security fix. Where two plugins control the same setting, choose one to own it. Keel shows likely overlaps in Site Health, so you can compare them instead of discovering a disagreement later.
+For most sites on a good host, I recommend Keel on its own. Keel sets the defaults that make a site a smaller target and tells you when WordPress needs a security fix. It does not include a firewall, malware scanning, login attempt limiting, or two-factor sign-in. Many managed hosts provide the first three at the server or network level, where they are most effective and don’t compete for resources with WordPress. 2FA is essential and I recommend the canonical [Two Factor](https://wordpress.org/plugins/two-factor/) plugin. If you still use a security plugin, let it or Keel own the settings they both share. Keel shows overlaps and conflicts in Site Health, so you can see where two plugins disagree.
 
 = Will it slow my site down? =
 
