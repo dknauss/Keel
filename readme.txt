@@ -36,7 +36,7 @@ Out of the box, Keel turns off comments, trackbacks, and pingbacks, hides public
 
 * **Replaces a pile of single-purpose plugins.** Stronger passwords, less exposure to the outside world, and sensible choices for comments, revisions, and uploads come from one plugin with one settings screen.
 * **Shows you exactly what it is doing.** One Site Health page lists every setting and its current state, and flags where another plugin overlaps with Keel or overrides one of its settings.
-* **Keeps a multisite network consistent.** A Super Admin sets chosen defaults for every site from one Network Policy screen. Each site’s own choices stay underneath and come back when the policy is lifted.
+* **Keeps a multisite network consistent.** A Super Admin sets chosen defaults for every site from one Network Policy screen, and leaves the rest to each site. Each site’s own choices stay underneath and come back when the policy is lifted.
 * **Hands support a clean report.** Download Keel’s settings and checks to share with your developer or host. The report has no user data or site details in it.
 * **Tidies the admin lists, if you like.** An optional setting makes the posts and pages lists cleaner and gives them consistent dates. Your own Screen Options choices are kept.
 
@@ -45,8 +45,6 @@ Out of the box, Keel turns off comments, trackbacks, and pingbacks, hides public
 Every WordPress site is safer with Keel installed, even if it’s a set-and-forget install. For attentive administrators, Keel makes site management easier.
 
 Keel is especially useful if you build or look after many sites, as a freelancer, an agency, or the owner of a membership community or multisite network.
-
-Keel is multisite-compatible; it lets a multisite network set its rules once for every site, or per site.
 
 Keel is free, with no paid version, no account to create, and no upsells in your dashboard.
 
