@@ -176,10 +176,12 @@ $pot = file_get_contents( $pot_path ); // phpcs:ignore WordPress.WP.AlternativeF
 
 preg_match( '/^ \* Version:\s*(\S+)/m', file_get_contents( $root . '/keel.php' ), $vm ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 $version = isset( $vm[1] ) ? $vm[1] : '';
+preg_match( '/^ \* Plugin Name:\s*(.+)$/m', file_get_contents( $root . '/keel.php' ), $nm ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+$plugin_name = isset( $nm[1] ) ? trim( $nm[1] ) : '';
 
 keel_assert( '' !== $version, 'The plugin header states a version.' );
 keel_assert(
-	false !== strpos( $pot, 'Project-Id-Version: Keel Defaults ' . $version ),
+	false !== strpos( $pot, 'Project-Id-Version: ' . $plugin_name . ' ' . $version ),
 	"keel-defaults.pot names the current version ({$version}). Run: wp i18n make-pot . languages/keel-defaults.pot --slug=keel-defaults --exclude=build"
 );
 keel_assert(

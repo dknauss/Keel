@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Keel Defaults
+ * Plugin Name:       Keel Defaults – Security Hardening & Update Control
  * Plugin URI:        https://github.com/newlocalmedia/Keel
  * Description:       47 sane WordPress defaults, a warning when your core version is vulnerable, and the option to install the same-branch secure fix.
  * Version:           0.11.0

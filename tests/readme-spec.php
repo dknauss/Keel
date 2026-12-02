@@ -274,7 +274,11 @@ keel_readme_assert(
 
 // The same derivation wordpress.org applies: lowercase, non-alphanumerics to
 // hyphens, collapsed and trimmed.
-$slug = trim( preg_replace( '/-+/', '-', preg_replace( '/[^a-z0-9]+/', '-', strtolower( $plugin_name ) ) ), '-' );
+// Since 0.11.0 the display name carries a subtitle after an en dash (Dan,
+// 2026-12-01). The slug was fixed at approval from the part before it, and
+// wordpress.org never re-derives it, so only that part must still match.
+$base_name = trim( preg_split( '/\s+\x{2013}\s+/u', $plugin_name )[0] );
+$slug      = trim( preg_replace( '/-+/', '-', preg_replace( '/[^a-z0-9]+/', '-', strtolower( $base_name ) ) ), '-' );
 
 keel_readme_assert(
 	$slug === $text_domain,
