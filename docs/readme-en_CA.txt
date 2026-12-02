@@ -9,7 +9,7 @@ Stable tag: 0.11.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Surface hidden features, set smart defaults, and be certain they’re working, with vulnerable-core alerts and access to security backports.
+Surface hidden features, set smart defaults, and be certain they work. Get vulnerable-core alerts and install security backports with one click.
 
 == Description ==
 
