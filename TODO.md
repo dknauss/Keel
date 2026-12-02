@@ -390,9 +390,8 @@ the WordPress.com settings-save confirmation below passed on 2026-10-27.
 ## 0.11.0 — release prepared 2026-12-01
 
 - [ ] **Release 0.11.0** — version metadata, changelog, upgrade notice and `.pot` are
-  prepared on `release/0.11.0`. Still to do: merge and tag with
-  `bin/changeset tag --push`. Dan chose on 2026-12-01 to ship with three AX ports
-  pending (#403, #404, #407); #422 tracks them.
+  merged to main in #421. Still to do: tag with `bin/changeset tag --push`. The AX
+  ports for #403, #404, #407, and #408 all landed before tagging (#422, closed).
 
 ## 0.10.0 Login Answers — released 2026-11-29
 
