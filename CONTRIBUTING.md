@@ -265,7 +265,7 @@ the code under test.
 
 ## Screenshots
 
-`.wordpress-org/screenshot-1..5.png` are the wordpress.org listing images *and*
+`.wordpress-org/screenshot-1..6.png` are the wordpress.org listing images *and*
 the ones `README.md` shows, so they go stale the moment the settings screen or
 the Site Health surface changes — and a stale screenshot is invisible from inside
 the repository. They drifted once already: twenty-one commits touched those

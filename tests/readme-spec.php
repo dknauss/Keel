@@ -149,8 +149,11 @@ foreach ( $lines as $i => $line ) {
 keel_readme_assert( '' !== $short, 'readme.txt has a short description.' );
 keel_readme_assert( strlen( $short ) <= 150, 'The short description is 150 characters or fewer (found ' . strlen( $short ) . ').' );
 keel_readme_assert(
-	false !== stripos( $short, 'vulnerab' ) && false !== stripos( $short, 'install' ),
-	'The short description advertises the vulnerable-core report and deliberate installer.'
+	false !== stripos( $short, 'alert' ),
+	// Since 0.11.0 (Dan, 2026-12-01) the short description uses plain words
+	// for searchers; the vulnerable-core report and backports lead the
+	// Description instead. It still has to promise Keel's alerts.
+	'The short description advertises Keel\'s alerts.'
 );
 
 // --- sections a reader looks for ---
@@ -271,7 +274,11 @@ keel_readme_assert(
 
 // The same derivation wordpress.org applies: lowercase, non-alphanumerics to
 // hyphens, collapsed and trimmed.
-$slug = trim( preg_replace( '/-+/', '-', preg_replace( '/[^a-z0-9]+/', '-', strtolower( $plugin_name ) ) ), '-' );
+// Since 0.11.0 the display name carries a subtitle after an en dash (Dan,
+// 2026-12-01). The slug was fixed at approval from the part before it, and
+// wordpress.org never re-derives it, so only that part must still match.
+$base_name = trim( preg_split( '/\s+\x{2013}\s+/u', $plugin_name )[0] );
+$slug      = trim( preg_replace( '/-+/', '-', preg_replace( '/[^a-z0-9]+/', '-', strtolower( $base_name ) ) ), '-' );
 
 keel_readme_assert(
 	$slug === $text_domain,

@@ -11,7 +11,8 @@
  *   node bin/screenshots.mjs --url http://localhost:8881 --wp @keel
  *
  * The file numbers follow readme.txt's captions: 1 is the patch-status panel,
- * 2 the Passwords help tab, 3 Site Health Info, 4 the settings screen. This
+ * 2 the Updates screen, 3 the Passwords help tab, 4 Site Health Info, 5 the
+ * settings screen, 6 Network Policy. This
  * wrote the settings screen to 1 and the panel to 4, so the listing showed each
  * of those two images under the other's caption.
  *
@@ -101,7 +102,7 @@ const browser = await chromium.launch();
 // 900 tall is the listing's frame, not the page's. Every clip below therefore
 // passes fullPage: true — without it Playwright bounds a clip to the viewport,
 // so a panel sitting below the fold is silently truncated to whatever happens
-// to be on screen. That is how screenshot-3 came out 125px tall: the Site
+// to be on screen. That is how the Site Health Info capture came out 125px tall: the Site
 // Health Info panel is 1202px at y=834, and the clip was cut off at 900.
 const ctx = await browser.newContext( { viewport: { width: 1280, height: 900 } } );
 await ctx.addCookies( cookies );
@@ -139,7 +140,7 @@ if ( ! ( await page.locator( '.keel-page-header' ).count() ) ) {
 }
 
 await tidy();
-// screenshot-4: readme.txt captions the settings screen fourth. The patch-status panel
+// screenshot-5: readme.txt captions the settings screen fifth. The patch-status panel
 // leads the listing, so it is screenshot-1, captured last below.
 
 // This screen is deliberately a listing screenshot, not merely a test fixture:
@@ -155,19 +156,35 @@ if ( networkOnly ) {
 	await tidy();
 	await page.waitForSelector( 'input[name="keel_network_manage[restrict_rest_user_discovery]"]:checked' );
 	await page.screenshot( {
-		path: `${ out }/screenshot-5.png`,
+		path: `${ out }/screenshot-6.png`,
 		fullPage: true,
 		clip: { x: 0, y: 0, width: 1280, height: 1100 },
 	} );
 
 	await browser.close();
-	console.log( `Wrote screenshot-5.png to ${ out }` );
+	console.log( `Wrote screenshot-6.png to ${ out }` );
 	process.exit( 0 );
 }
 
-// screenshot-4: readme.txt captions the settings screen fourth. The patch-status panel
+// screenshot-5: readme.txt captions the settings screen fifth. The patch-status panel
 // leads the listing, so this capture runs before the panel below.
-await page.screenshot( { path: `${ out }/screenshot-4.png`, fullPage: true, clip: { x: 0, y: 0, width: 1280, height: 1000 } } );
+await page.screenshot( { path: `${ out }/screenshot-5.png`, fullPage: true, clip: { x: 0, y: 0, width: 1280, height: 1000 } } );
+
+// screenshot-2: the Updates screen, cropped to Keel's update policy panel and
+// core's current-version block. Other notices (non-production email, for one)
+// are hidden so the panel is the subject; the plugin list below is site-specific.
+await page.goto( `${ base }/wp-admin/update-core.php`, { waitUntil: 'networkidle' } );
+if ( ! ( await page.locator( '.keel-update-policy-notice' ).count() ) ) {
+	throw new Error( 'The Updates screen did not show Keel\'s update policy panel.' );
+}
+await tidy();
+await page.addStyleTag( { content: '.notice:not(.keel-update-policy-notice) { display: none !important; }' } );
+const reinstall = await docBox( '.upgrade .button, form.upgrade .button' );
+await page.screenshot( {
+	path: `${ out }/screenshot-2.png`,
+	fullPage: true,
+	clip: { x: 0, y: 0, width: 1280, height: Math.ceil( reinstall.y + reinstall.height + 24 ) },
+} );
 
 await page.goto( settings, { waitUntil: 'networkidle' } );
 await page.click( '#contextual-help-link' );
@@ -175,7 +192,7 @@ await page.click( 'a[href="#tab-panel-keel-passwords"]' );
 await page.waitForTimeout( 400 );
 const help = await docBox( '#contextual-help-wrap' );
 await page.screenshot( {
-	path: `${ out }/screenshot-2.png`,
+	path: `${ out }/screenshot-3.png`,
 	fullPage: true,
 	clip: { x: help.x, y: help.y, width: help.width, height: Math.min( help.height, 900 ) },
 } );
@@ -203,7 +220,7 @@ const panel = await docBox( '#health-check-accordion-block-keel' );
 // dozen collapsed sections above this one, and a 60px margin framed the bottom
 // of "Filesystem Permissions" as though it were part of Keel's.
 await page.screenshot( {
-	path: `${ out }/screenshot-3.png`,
+	path: `${ out }/screenshot-4.png`,
 	fullPage: true,
 	clip: {
 		x: 0,
@@ -261,4 +278,4 @@ await page.screenshot( {
 } );
 
 await browser.close();
-console.log( `Wrote screenshot-1..4.png to ${ out }` );
+console.log( `Wrote screenshot-1..5.png to ${ out }` );

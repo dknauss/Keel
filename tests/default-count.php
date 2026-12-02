@@ -205,7 +205,10 @@ foreach ( array( 'readme.txt', 'keel.php' ) as $name ) {
 	$text = (string) file_get_contents( $root . '/' . $name ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 
 	if ( ! preg_match( '/(\d+) sane WordPress defaults/', $text, $m ) ) {
-		keel_count_assert( false, sprintf( '%s still carries its "N sane WordPress defaults" description.', $name ) );
+		// Since 0.11.0 the readme's short description states no count (Dan,
+		// 2026-12-01); readme.txt states it in the body instead, which the
+		// claim patterns above check. The plugin header still names it here.
+		keel_count_assert( 'readme.txt' === $name, sprintf( '%s still carries its "N sane WordPress defaults" description.', $name ) );
 		continue;
 	}
 
