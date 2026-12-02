@@ -149,8 +149,8 @@ foreach ( $lines as $i => $line ) {
 keel_readme_assert( '' !== $short, 'readme.txt has a short description.' );
 keel_readme_assert( strlen( $short ) <= 150, 'The short description is 150 characters or fewer (found ' . strlen( $short ) . ').' );
 keel_readme_assert(
-	false !== stripos( $short, 'vulnerab' ) && false !== stripos( $short, 'install' ),
-	'The short description advertises the vulnerable-core report and deliberate installer.'
+	false !== stripos( $short, 'vulnerab' ) && ( false !== stripos( $short, 'install' ) || false !== stripos( $short, 'backport' ) ),
+	'The short description advertises the vulnerable-core report and the security backports Keel installs.'
 );
 
 // --- sections a reader looks for ---

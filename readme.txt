@@ -9,7 +9,7 @@ Stable tag: 0.11.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-47 sane WordPress defaults on one screen, plus a warning and a one-click fix to install when your version of WordPress is vulnerable.
+Surface hidden features, set smart defaults, and be certain they’re working, with vulnerable-core alerts and access to security backports.
 
 == Description ==
 
@@ -48,7 +48,7 @@ Keel is free, with no paid version, no account to create, and no upsells in your
 
 = Safe to use, easy to undo =
 
-Each setting has a control and an explanation under **Settings → Site Defaults**. Some settings depend on others or are managed by configuration or network policy. Keel does not edit or delete your existing posts, pages, media, or comments. The one change it makes to files by default is giving new uploads lowercase filenames. Turning a setting off or uninstalling restores the original behavior, and uninstalling removes all of Keel’s own data. Two kinds of change stay: uploads keep the lowercase filenames Keel gave them, and display names, nicknames, and author slugs that the optional Public Names setting replaced keep their new values.
+Each of Keel’s 47 defaults has a control and an explanation under **Settings → Site Defaults**. Some settings depend on others or are managed by configuration or network policy. Keel does not edit or delete your existing posts, pages, media, or comments. The one change it makes to files by default is giving new uploads lowercase filenames. Turning a setting off or uninstalling restores the original behavior, and uninstalling removes all of Keel’s own data. Two kinds of change stay: uploads keep the lowercase filenames Keel gave them, and display names, nicknames, and author slugs that the optional Public Names setting replaced keep their new values.
 
 = What Keel disables by default vs. what it allows you to disable =
 
