@@ -73,14 +73,14 @@ Each of Keel’s 47 defaults has a control and an explanation under **Settings �
 
 **Off only if you choose.** Keel can switch these off too, but leaves them as WordPress has them until you change them:
 
-* The REST API for visitors who are not logged in
-* XML-RPC as a whole
-* Application passwords, the separate passwords WordPress issues for apps
-* The tag in your pages and feeds that names your WordPress version
-* “Remember me” on the login screen
-* Password protection in the editor
-* The block editor, in favour of the Classic editor
-* Frequent background checks in the admin (the Heartbeat API), which can be slowed
+* **The REST API** for visitors who are not logged in
+* **XML-RPC** as a whole
+* **Application passwords**, the separate passwords WordPress issues for apps
+* **The tag in your pages and feeds that names your WordPress version**
+* **“Remember me”** on the login screen
+* **Password protection** in the editor
+* **The block editor**, in favour of the Classic editor
+* **Frequent background checks** in the admin (the Heartbeat API), which can be slowed
 
 == External services ==
 
