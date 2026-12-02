@@ -42,7 +42,9 @@ Out of the box, Keel turns off comments, trackbacks, and pingbacks, hides public
 
 = Who it is for =
 
-Keel is especially useful if you build or look after many sites, as a freelancer, an agency, or the owner of a membership community or multisite network. It is just as useful if you have one site that matters too much to leave its basic safeguards to memory. Keel is multisite-compatible; it lets a multisite network set its rules once for every site, or per site.
+Every WordPress site is safer with Keel installed, even if it’s a set-and-forget install. For attentive administrators, Keel makes site management easier.
+
+Keel is especially useful if you build or look after many sites, as a freelancer, an agency, or the owner of a membership community or multisite network. Keel is multisite-compatible; it lets a multisite network set its rules once for every site, or per site.
 
 Keel is free, with no paid version, no account to create, and no upsells in your dashboard.
 
