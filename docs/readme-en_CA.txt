@@ -17,7 +17,11 @@ A new WordPress site leaves you with decisions that matter: who decides when Wor
 
 Keel makes *every* WordPress site safer and easier to manage. It tells you when your version of WordPress has known security holes, and it offers the security update your version line is eligible for, including backported patches for older version lines that WordPress’s own Updates screen doesn’t show. Keel prevents reuse of passwords that have appeared in breaches and stops WordPress’s login and password-reset forms from revealing whether an account exists. It identifies production, staging, development, and local sites and blocks all but production from emailing real people. Keel puts every default and your update policy for WordPress core, plugins, and themes on one screen. It shows in Site Health exactly what it is doing and adds a lot of helpful diagnostic information.
 
-Out of the box, Keel turns off comments, trackbacks, and pingbacks, hides public author archives, gives failed logins and password-reset requests the same answer whether or not the account exists, and stops other sites from displaying yours inside an iframe. Each of these is a setting you can reverse with one click. The FAQ below explains what each one does.
+Out of the box, Keel turns off comments, trackbacks, and pingbacks. To prevent user enumeration, it hides public author archives and keeps usernames out of author URLs and feeds; the optional Public Names setting keeps them out of bylines too. Keel prevents failed logins and password-reset requests from revealing whether a username exists on your site, and it stops other sites from displaying yours inside an iframe. Each of these is a setting you can reverse with one click.
+
+Keel also gives you the option to fully disable XML-RPC, whose riskiest parts are off from the start, and the block editor. It lets you decide as a matter of policy whether to allow automatic updates on any or all three channels: WordPress core, plugins/themes, and language packs.
+
+The [settings guide](https://github.com/newlocalmedia/Keel/blob/main/docs/settings.md) explains all 47 defaults in detail, and the FAQ below covers the ones most likely to matter on your site.
 
 **[Try Keel live in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Keel/main/playground/blueprint-stable.json)** — a temporary WordPress site opens in your browser with the current release of Keel already switched on. No hosting, installation, or account required.
 
