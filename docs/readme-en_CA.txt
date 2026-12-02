@@ -34,7 +34,7 @@ Out of the box, Keel turns off comments, trackbacks, and pingbacks, hides public
 
 **Makes WordPress easier to manage**
 
-* **Replaces a pile of single-purpose plugins.** Stronger passwords, less exposure to the outside world, and sensible choices for comments, revisions, and uploads come from one plugin with one settings screen.
+* **Replaces a pile of single-purpose plugins.** Turning off comments, XML-RPC, the emoji script, or attachment pages, or switching to the Classic editor, usually takes one plugin each. Keel does all of it from one settings screen, along with stronger passwords and sensible choices for revisions and uploads.
 * **Shows you exactly what it is doing.** One Site Health page lists every setting and its current state, and flags where another plugin overlaps with Keel or overrides one of its settings.
 * **Keeps a multisite network consistent.** A Super Admin sets chosen defaults for every site from one Network Policy screen, and leaves the rest to each site. Each site’s own choices stay underneath and come back when the policy is lifted.
 * **Hands support a clean report.** Download Keel’s settings and checks to share with your developer or host. The report has no user data or site details in it.
