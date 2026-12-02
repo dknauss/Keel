@@ -9,19 +9,13 @@ Stable tag: 0.11.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Surface hidden features, set smart defaults, and be certain they work. Get vulnerable-core alerts and install security backports with one click.
+Change WordPress’s hidden defaults for updates, passwords, comments, and XML-RPC. Get alerts when one isn’t working or WordPress needs attention.
 
 == Description ==
 
-A new WordPress site leaves you with decisions that matter: who decides when WordPress, plugins, and themes update; whether an older version of WordPress gets the security patches it is still eligible for; how strong passwords must be; and what the outside world — including threat actors — can learn about your site and its users. WordPress core has default behaviours for all of these functions, but you can’t review or change most of them in an admin screen. Keel allows you to do exactly that and uniquely verifies that each chosen setting is actually taking effect. Keel is opinionated; it makes decisions but surfaces them as well-explained options WordPress core and other plugins don’t provide.
+A new WordPress site leaves you with decisions that matter: who decides when WordPress, plugins, and themes update; whether an older version of WordPress gets the security patches it is still eligible for; how strong passwords must be; and what the outside world — including threat actors — can learn about your site and its users. WordPress has default behaviours for all of these, but you can’t review or change most of them in an admin screen. Keel lets you do that, and it uniquely verifies that each chosen setting is actually taking effect. Keel is opinionated: it makes these decisions for you, then surfaces each one as a well-explained option you can change.
 
-Keel makes *every* WordPress site safer and easier to manage. It tells you when your version of WordPress has known security holes, and it offers the security update your version line is eligible for, including backported patches for older version lines that WordPress’s own Updates screen doesn’t show. Keel prevents reuse of passwords that have appeared in breaches and stops WordPress’s login and password-reset forms from revealing whether an account exists. It identifies production, staging, development, and local sites and blocks all but production from emailing real people. Keel puts every default and your update policy for WordPress core, plugins, and themes on one screen. It shows in Site Health exactly what it is doing and adds a lot of helpful diagnostic information.
-
-Out of the box, Keel turns off comments, trackbacks, and pingbacks. To prevent user enumeration, it hides public author archives and keeps usernames out of author URLs and feeds; the optional Public Names setting keeps them out of bylines too. Keel prevents failed logins and password-reset requests from revealing whether a username exists on your site, and it stops other sites from displaying yours inside an iframe. Each of these is a setting you can reverse with one click.
-
-Keel also gives you the option to fully disable XML-RPC — whose riskiest parts are disabled from the start — and the block editor. It lets you decide as a matter of policy whether to allow automatic updates on any or all three channels: WordPress core, plugins/themes, and language packs.
-
-The [settings guide](https://github.com/newlocalmedia/Keel/blob/main/docs/settings.md) explains all 47 defaults in detail, and the FAQ below covers the ones most likely to matter on your site.
+Out of the box, Keel turns off comments, trackbacks, and pingbacks, and stops other sites from showing yours inside a frame. You can turn either back on with one click.
 
 **[Try Keel live in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Keel/main/playground/blueprint-stable.json)** — a temporary WordPress site opens in your browser with the current release of Keel already switched on. No hosting, installation, or account required.
 
@@ -29,20 +23,20 @@ The [settings guide](https://github.com/newlocalmedia/Keel/blob/main/docs/settin
 
 **Makes WordPress harder to abuse**
 
-* **Tells you when WordPress needs attention.** If your version of WordPress has known security holes, Keel says so in Site Health. When a fix exists for your version, Keel names it and gives an administrator a button to install it; when none exists yet, it says so, and you can plan an upgrade. If something on your site, such as a host’s one-click installer, stops WordPress from installing security releases on its own, Keel warns you before the next fix is due.
-* **Puts you in charge of updates.** Choose in one place how WordPress, plugins, and themes update. The Updates screen says plainly which policy the site follows and why.
-* **Blocks passwords that have already leaked.** New and changed passwords are checked against passwords exposed in known breaches, and the password never leaves your site. Existing passwords are checked again when people log in.
-* **Stops your login screen from revealing who has an account.** WordPress tells anyone who asks whether a username or email address is registered. Keel gives every failed login and every password-reset request the same uninformative answer.
-* **Stops test sites from emailing real people.** Staging, development, and local copies of your site send no email by default, so a copied database can’t surprise your customers, members, or clients.
-* **Keeps usernames and email addresses out of Display Names.** WordPress sets a new account’s Display Name to its username, so a username that is an email address ends up in bylines, comments, feeds, and author URLs. Keel’s Site Health check finds these accounts, the optional Public Names setting gives new and updated accounts a safe Display Name and author slug, and a one-time cleanup fixes existing ones.
+* **Tells you when WordPress needs attention.** If your version of WordPress has known security holes, Keel says so in Site Health, WordPress’s own status screen. WordPress also releases security fixes for older versions — “backports” — but its Updates screen shows only the newest release. Keel names the fix for the version you run and gives an administrator a button to install it; when none exists, it says so. It also warns you if something, such as a host’s one-click installer, stops WordPress from installing security releases on its own.
+* **Puts you in charge of updates.** Choose in one place whether WordPress, plugins, themes, and translations update automatically. Keel starts with security and maintenance releases installing by themselves and larger WordPress upgrades waiting for you. Your plugin and theme choices stay as they are until you change them. The Updates screen says plainly which policy the site follows and why.
+* **Blocks passwords that have already leaked.** New and changed passwords must be at least 15 characters (Subscribers are exempt by default) and are checked against passwords exposed in known breaches. The password never leaves your site. Existing passwords are checked again at login; a leaked one still works, but its owner sees a warning until they change it.
+* **Stops your login form from revealing who has an account.** WordPress’s login and password-reset forms tell anyone whether a username or email address is registered. Keel makes them give the same answer either way.
+* **Stops WordPress from handing out usernames.** A username is half of what a password-guessing attack needs, and WordPress gives usernames away in author pages and their feeds, and in a public list of users in the REST API, which apps use to read your site. Keel closes both by default, which hardens your site against “user enumeration.” WordPress also shows a new account’s username as its Display Name in bylines; the optional Public Names setting replaces it with a safe name, and a one-time cleanup fixes existing accounts.
+* **Stops test sites from emailing real people.** Staging, development, and local copies of your site send no email by default, so a copy of your live database can’t email your customers.
 
 **Makes WordPress easier to manage**
 
-* **Replaces a pile of single-purpose plugins.** Turning off comments, XML-RPC, the emoji script, or attachment pages, or switching to the Classic editor, usually takes one plugin each. Keel does all of it from one settings screen, along with stronger passwords and sensible choices for revisions and uploads.
-* **Shows you exactly what it is doing.** One Site Health page lists every setting and its current state, and flags where another plugin overlaps with Keel or overrides one of its settings.
-* **Keeps a multisite network consistent.** A Super Admin sets chosen defaults for every site from one Network Policy screen, and leaves the rest to each site. Each site’s own choices stay underneath and come back when the policy is lifted.
+* **Shows you what it is doing.** One Site Health page lists every setting and its current state. Keel flags where another plugin overlaps with one of its settings and tells you when a setting is not taking effect.
+* **Replaces a pile of single-purpose plugins.** Disabling comments, the emoji script, attachment pages, or XML-RPC (an older way for apps to publish to your site), or switching to the Classic editor, usually takes one plugin each. Keel does it all from one screen.
+* **Keeps a multisite network consistent.** A Super Admin sets chosen defaults for every site from one Network Policy screen and leaves the rest to each site. Each site’s own choices come back when the policy is lifted.
 * **Hands support a clean report.** Download Keel’s settings and checks to share with your developer or host. The report has no user data or site details in it.
-* **Tidies the admin lists, if you like.** An optional setting makes the posts and pages lists cleaner and gives them consistent dates. Your own Screen Options choices are kept.
+* **Tidies the admin lists, if you like.** An optional setting cleans up the posts and pages lists and keeps your own Screen Options choices.
 
 = Who it is for =
 
@@ -54,34 +48,36 @@ Keel is free, with no paid version, no account to create, and no upsells in your
 
 = Safe to use, easy to undo =
 
-Each of Keel’s 47 defaults has a control and an explanation under **Settings → Site Defaults**. Some settings depend on others or are managed by configuration or network policy. Keel does not edit or delete your existing posts, pages, media, or comments. The one change it makes to files by default is giving new uploads lowercase filenames. Turning a setting off or uninstalling restores the original behaviour, and uninstalling removes all of Keel’s own data. Two kinds of change stay: uploads keep the lowercase filenames Keel gave them, and display names, nicknames, and author slugs that the optional Public Names setting replaced keep their new values.
+Each of Keel’s 47 defaults has a control and an explanation under **Settings → Site Defaults**. Some settings depend on others or are managed by configuration or network policy. The [settings guide](https://github.com/newlocalmedia/Keel/blob/main/docs/settings.md) explains each one in detail.
+
+Keel does not edit or delete your existing posts, pages, media, or comments. The one change it makes to files by default is giving new uploads lowercase filenames. Turning a setting off or uninstalling restores the original behaviour, and uninstalling removes all of Keel’s own data. Four kinds of change stay: uploads keep the lowercase filenames Keel gave them; posts created while Keel kept comments and pingbacks closed stay closed until you open them; revisions trimmed by the revision limit are gone; and display names, nicknames, and author slugs that the optional Public Names setting replaced keep their new values.
 
 = What Keel disables by default vs. what it allows you to disable =
 
-**Off from the start.** Keel disables these functions the moment you activate it. Nothing is changed permanently; you can re-enable any or all of them yourself.
+**Off from the start.** Keel disables these functions the moment you activate it. You can re-enable any or all of them yourself.
 
-* **Random post links, new in WordPress 7.2.** WordPress 7.2 adds `/random/` addresses that send visitors to a random post. Keel turns them off, so your site does not gain public addresses you never asked for.
 * **Comments, trackbacks, and pingbacks**, including pingbacks between your own posts. Existing comments are hidden, never deleted.
-* **Author archive pages**, which can reveal usernames. They now show “not found.”
-* **Login messages that give accounts away.** Every failed login and password-reset request gets the same answer, whether or not the account exists.
-* **Listing your users to anyone who asks** through the REST API.
-* **The XML-RPC features attackers abuse most**: pingbacks, remote publishing, and multicall.
+* **Author archive pages**, which reveal usernames. They now show “not found.”
+* **Login and password-reset messages that give accounts away.** Both forms give the same answer whether or not the account exists.
+* **The public list of your users** in the REST API.
 * **Big WordPress upgrades installing by themselves.** Security and maintenance releases still install automatically.
+* **The parts of XML-RPC attackers abuse most**: pingbacks, remote publishing, and multicall, which bundles many requests into one.
 * **Raw HTML and scripts for Editors.** Administrators keep them.
-* **WordPress’s AI connectors**, on WordPress 7.0 and later.
 * **Other sites showing yours inside a frame.**
-* **Attachment pages.** Visitors go to the post the image or file belongs to.
+* **Attachment pages.** Visitors go to the post the file belongs to, or to the file itself.
 * **Password-protected posts in search results** for people who cannot open them.
 * **Leftover shortcode tags** from plugins you have removed.
 * **The emoji script** WordPress loads on every page.
+* **WordPress’s AI connectors**, on WordPress 7.0 and later.
+* **Random post links** (`/random/` addresses), on WordPress 7.2 and later.
 * **Email from staging, development, and local copies** of your site.
 
-**Off only if you choose.** Keel can switch these off too, but leaves them exactly as WordPress has them until you change them:
+**Off only if you choose.** Keel can switch these off too, but leaves them as WordPress has them until you change them:
 
 * The REST API for visitors who are not logged in
 * XML-RPC as a whole
-* Application passwords
-* The WordPress version number in your page source
+* Application passwords, the separate passwords WordPress issues for apps
+* The tag in your pages and feeds that names your WordPress version
 * “Remember me” on the login screen
 * Password protection in the editor
 * The block editor, in favour of the Classic editor

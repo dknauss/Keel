@@ -149,8 +149,11 @@ foreach ( $lines as $i => $line ) {
 keel_readme_assert( '' !== $short, 'readme.txt has a short description.' );
 keel_readme_assert( strlen( $short ) <= 150, 'The short description is 150 characters or fewer (found ' . strlen( $short ) . ').' );
 keel_readme_assert(
-	false !== stripos( $short, 'vulnerab' ) && ( false !== stripos( $short, 'install' ) || false !== stripos( $short, 'backport' ) ),
-	'The short description advertises the vulnerable-core report and the security backports Keel installs.'
+	false !== stripos( $short, 'alert' ),
+	// Since 0.11.0 (Dan, 2026-12-01) the short description uses plain words
+	// for searchers; the vulnerable-core report and backports lead the
+	// Description instead. It still has to promise Keel's alerts.
+	'The short description advertises Keel\'s alerts.'
 );
 
 // --- sections a reader looks for ---
