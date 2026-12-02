@@ -1,7 +1,7 @@
 === Keel Defaults ===
 Contributors: dpknauss, newlocalmedia
 Donate link: https://github.com/sponsors/dknauss
-Tags: security, updates, site health, defaults, hardening
+Tags: security, updates, site health, disable comments, hardening
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
