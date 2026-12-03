@@ -635,6 +635,7 @@ function keel_defaults_bootstrap() {
 		);
 	} elseif ( 'auto_hide' === $bar ) {
 		keel_defaults_add_style( 'front', 'keel_defaults_auto_hide_admin_bar_css' );
+		add_action( 'wp_head', 'keel_defaults_auto_hide_admin_bar_script', 1 );
 	}
 
 	if ( 'default' !== keel_defaults_get( 'admin_menu_width' ) ) {

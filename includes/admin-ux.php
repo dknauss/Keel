@@ -1486,20 +1486,28 @@ function keel_defaults_environment_css() {
 }
 
 /**
- * Auto-hide the front-end admin bar, revealing it on hover or keyboard focus.
+ * Auto-hide the front-end admin bar, revealing it at the top of the page, on
+ * hover, or on keyboard focus.
  *
  * Scoped to hover-capable, fine-pointer devices so touch users keep the normal
- * bar; focus-within keeps it reachable by keyboard. The bar slides fully off
- * screen; an invisible 5px strip along the top edge of the viewport is the
- * hover target that brings it back.
+ * bar; focus-within keeps it reachable by keyboard. While the page is scrolled
+ * to the top the bar shows as usual, in the space WordPress reserves for it.
+ * Scrolled down, the bar slides fully off screen, and that space has scrolled
+ * away with the page, so no blank strip shows. An invisible 5px strip along the
+ * top edge of the viewport is the hover target that brings it back.
  *
- * Reveal and hide both wait a beat (hover intent). In browser full screen, or
- * with a browser toolbar set to auto-hide, the viewport's top edge is also the
- * screen's top edge, so one flick of the pointer cues both the browser's
- * toolbar and this one. The reveal delay keeps a quick trip to the browser
- * tabs from popping the bar; the hide delay gives the pointer time to come
- * back once the browser's toolbar, which can slide over this one, pulls away.
- * Keyboard focus skips both delays.
+ * The page-top reveal is what makes the bar reachable in browser full screen.
+ * There, the viewport's top edge is also the screen's, and Chrome with its
+ * toolbar hidden drops that toolbar over the page the moment the pointer
+ * touches the edge, so the page never sees the pointer rest on the strip.
+ * Scrolling to the top needs no pointer at the edge at all.
+ * keel_defaults_auto_hide_admin_bar_script() marks the root element while the
+ * page is at the top.
+ *
+ * Hover reveal and hide both wait a beat (hover intent). The reveal delay keeps
+ * a quick trip to the browser tabs from popping the bar; the hide delay gives
+ * the pointer time to come back once a browser toolbar sliding over this one
+ * pulls away. Keyboard focus and the page-top reveal skip both delays.
  *
  * @return string CSS, or '' in the admin or with no admin bar.
  */
@@ -1512,16 +1520,12 @@ function keel_defaults_auto_hide_admin_bar_css() {
 	?>
 		@media (hover: hover) and (pointer: fine) {
 			/*
-			 * `html:root`, not `html`: core's bump CSS (`html { margin-top: 32px
-			 * !important; }`) has the same importance, so with equal specificity
-			 * whichever prints last wins. Optimizers that concatenate or move
-			 * inline CSS (Jetpack Boost, for one) can print core's rule after
-			 * this one and leave a blank 32px strip. The extra pseudo-class wins
-			 * in any order.
+			 * Core's bump CSS (`html { margin-top: 32px !important; }`) stays.
+			 * At the top of the page the bar fills that space; scrolled down, the
+			 * space has scrolled out of view with the page. Keeping it means the
+			 * page never jumps when the bar comes and goes, and no optimizer that
+			 * reorders inline CSS (Jetpack Boost, for one) can leave a strip.
 			 */
-			html:root {
-				margin-top: 0 !important;
-			}
 			/*
 			 * Slide the bar fully off-screen with `top` (not `transform`), so it
 			 * leaves no visible sliver. Keeping the bar transform-free lets its own
@@ -1532,11 +1536,14 @@ function keel_defaults_auto_hide_admin_bar_css() {
 			 * Hover intent with asymmetric delays. A transition uses the timing of
 			 * the state it is moving *to*: this base rule's 600ms delay is the
 			 * grace period before hiding, and the :hover rule's 250ms is the dwell
-			 * before revealing. Focus overrides to 0s so keyboard users never wait.
+			 * before revealing. Focus and the page top override to 0s.
 			 */
-			#wpadminbar {
+			html:not(.keel-page-top) #wpadminbar {
 				top: -50px !important;
 				transition: top 160ms ease-in-out 600ms;
+			}
+			html.keel-page-top #wpadminbar {
+				transition: top 160ms ease-in-out 0s;
 			}
 			/*
 			 * A transparent strip pinned to the top edge. It is part of #wpadminbar,
@@ -1544,7 +1551,7 @@ function keel_defaults_auto_hide_admin_bar_css() {
 			 * transform, this `position: fixed` resolves against the viewport, so the
 			 * strip stays put while the bar itself is hidden above.
 			 */
-			#wpadminbar::before {
+			html:not(.keel-page-top) #wpadminbar::before {
 				content: "";
 				position: fixed;
 				top: 0;
@@ -1552,17 +1559,37 @@ function keel_defaults_auto_hide_admin_bar_css() {
 				right: 0;
 				height: 5px;
 			}
-			#wpadminbar:hover,
-			#wpadminbar:focus-within {
+			html #wpadminbar:hover,
+			html #wpadminbar:focus-within {
 				top: 0 !important;
 				transition-delay: 250ms;
 			}
-			#wpadminbar:focus-within {
+			html #wpadminbar:focus-within {
 				transition-delay: 0s;
 			}
 		}
 	<?php
 	return (string) ob_get_clean();
+}
+
+/**
+ * Mark the root element while the page is scrolled to the top, for Auto-hide.
+ *
+ * Printed early in the head, so the class is in place before first paint and
+ * the bar doesn't flash. Rechecked on scroll; the listener is passive and only
+ * toggles one class. Without JavaScript the class never appears, and Auto-hide
+ * works on hover and focus as before.
+ *
+ * @return void
+ */
+function keel_defaults_auto_hide_admin_bar_script() {
+	if ( is_admin() || ! is_admin_bar_showing() ) {
+		return;
+	}
+
+	wp_print_inline_script_tag(
+		'(function(){var r=document.documentElement;function t(){r.classList.toggle("keel-page-top",window.scrollY<1);}t();window.addEventListener("scroll",t,{passive:true});window.addEventListener("pageshow",t);})();'
+	);
 }
 
 /**
