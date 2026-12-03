@@ -387,6 +387,13 @@ the WordPress.com settings-save confirmation below passed on 2026-10-27.
   - Add offer freshness, next scheduled core check and recent update failures.
   - Distinguish an unknown external scheduler from a broken WP-Cron configuration.
 
+## 0.12.0 — release prepared 2026-12-03
+
+- [ ] **Release 0.12.0** — Auto-hide reveals the front-end toolbar at the top of the
+  page and as the pointer nears the top of the window (#428). Version metadata,
+  changelog, upgrade notice and `.pot` are prepared in #428. Still to do: merge and tag
+  with `bin/changeset tag --push`. The AX port is pending, tracked in #429.
+
 ## 0.11.0 — release prepared 2026-12-01
 
 - [ ] **Release 0.11.0** — version metadata, changelog, upgrade notice and `.pot` are
