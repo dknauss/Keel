@@ -1501,8 +1501,13 @@ function keel_defaults_environment_css() {
  * toolbar hidden drops that toolbar over the page the moment the pointer
  * touches the edge, so the page never sees the pointer rest on the strip.
  * Scrolling to the top needs no pointer at the edge at all.
- * keel_defaults_auto_hide_admin_bar_script() marks the root element while the
- * page is at the top.
+ * The bar also comes down as the pointer approaches the top of the window, from
+ * 64px below the edge, so it is already showing before the pointer reaches the
+ * edge that cues the browser's toolbar. It goes away again once the pointer
+ * drops below 100px; the gap between the two keeps it from flickering.
+ * keel_defaults_auto_hide_admin_bar_script() marks the root element for both:
+ * `keel-page-top` while the page is at the top, `keel-bar-near` while the
+ * pointer is near the top.
  *
  * Hover reveal and hide both wait a beat (hover intent). The reveal delay keeps
  * a quick trip to the browser tabs from popping the bar; the hide delay gives
@@ -1546,6 +1551,16 @@ function keel_defaults_auto_hide_admin_bar_css() {
 				transition: top 160ms ease-in-out 0s;
 			}
 			/*
+			 * The pointer is approaching the top of the window. Revealing here,
+			 * before it reaches the edge, keeps the bar clear of browsers that
+			 * drop their own toolbar when the pointer touches the edge. A short
+			 * dwell keeps a pass across the top of the page from flashing it.
+			 */
+			html.keel-bar-near #wpadminbar {
+				top: 0 !important;
+				transition-delay: 120ms;
+			}
+			/*
 			 * A transparent strip pinned to the top edge. It is part of #wpadminbar,
 			 * so hovering it triggers the bar's :hover — but because the bar has no
 			 * transform, this `position: fixed` resolves against the viewport, so the
@@ -1573,12 +1588,16 @@ function keel_defaults_auto_hide_admin_bar_css() {
 }
 
 /**
- * Mark the root element while the page is scrolled to the top, for Auto-hide.
+ * Mark the root element while the page is at the top or the pointer nears it.
+ *
+ * Also marks the root element while a mouse pointer is near the top of the
+ * window: within 64px reveals, below 100px hides. Only hover-capable,
+ * fine-pointer devices listen for pointer moves, matching the CSS.
  *
  * Printed early in the head, so the class is in place before first paint and
- * the bar doesn't flash. Rechecked on scroll; the listener is passive and only
- * toggles one class. Without JavaScript the class never appears, and Auto-hide
- * works on hover and focus as before.
+ * the bar doesn't flash. Both listeners are passive and only toggle classes.
+ * Without JavaScript the classes never appear, and Auto-hide works on hover and
+ * focus as before.
  *
  * @return void
  */
@@ -1588,7 +1607,7 @@ function keel_defaults_auto_hide_admin_bar_script() {
 	}
 
 	wp_print_inline_script_tag(
-		'(function(){var r=document.documentElement;function t(){r.classList.toggle("keel-page-top",window.scrollY<1);}t();window.addEventListener("scroll",t,{passive:true});window.addEventListener("pageshow",t);})();'
+		'(function(){var r=document.documentElement;function t(){r.classList.toggle("keel-page-top",window.scrollY<1);}t();window.addEventListener("scroll",t,{passive:true});window.addEventListener("pageshow",t);if(window.matchMedia&&window.matchMedia("(hover: hover) and (pointer: fine)").matches){window.addEventListener("mousemove",function(e){if(e.clientY<=64){r.classList.add("keel-bar-near");}else if(e.clientY>100){r.classList.remove("keel-bar-near");}},{passive:true});}})();'
 	);
 }
 

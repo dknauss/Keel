@@ -66,6 +66,10 @@ keel_defaults_auto_hide_admin_bar_script();
 $js = ob_get_clean();
 keel_assert( false !== strpos( $js, 'keel-page-top' ) && false !== strpos( $js, 'scrollY' ), 'The script marks the page while it is scrolled to the top.' );
 keel_assert( false !== strpos( $js, '"scroll"' ) && false !== strpos( $js, 'passive:true' ), 'The script rechecks on a passive scroll listener.' );
+keel_assert( false !== strpos( $js, 'keel-bar-near' ) && false !== strpos( $js, 'clientY<=64' ) && false !== strpos( $js, 'clientY>100' ), 'The pointer reveals the bar from 64px below the top and hides it below 100px.' );
+keel_assert( false !== strpos( $js, '(hover: hover) and (pointer: fine)' ), 'Only devices the CSS auto-hides for listen for pointer moves.' );
+keel_assert( 1 === preg_match( '/html\.keel-bar-near #wpadminbar \{ top: 0 !important; transition-delay: \d+ms; \}/', $flat ), 'Approaching the top reveals the bar after a short dwell.' );
+keel_assert( strpos( $flat, 'html.keel-bar-near #wpadminbar' ) > strpos( $flat, 'html:not(.keel-page-top) #wpadminbar {' ), 'The approach rule comes after the hide rule it must beat at equal specificity.' );
 
 $GLOBALS['keel_is_admin'] = true;
 keel_assert( '' === keel_defaults_auto_hide_admin_bar_css(), 'Nothing is emitted in wp-admin.' );

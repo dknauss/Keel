@@ -427,7 +427,7 @@ Searches on the Posts, Pages, Media list, and custom post type screens match pos
 
 Default: Leave unchanged (WordPress default).
 
-The WordPress toolbar shown across the top of the site for logged-in users. Hide it for non-admins or everyone, or auto-hide it so it slides out of the way as you scroll down and returns at the top of the page, on hover, or on keyboard focus (desktop only).
+The WordPress toolbar shown across the top of the site for logged-in users. Hide it for non-admins or everyone, or auto-hide it so it slides out of the way as you scroll down and returns at the top of the page, as the pointer nears the top of the window, or on keyboard focus (desktop only).
 
 This setting works on top of a choice each user makes for themselves. Every profile has a checkbox, “Show Toolbar when viewing site,” and when a user unticks it, WordPress draws no toolbar for them on the front end. Keel leaves that choice alone, so:
 
@@ -438,7 +438,7 @@ If Auto-hide seems to do nothing, check your own profile under Users → Profile
 
 Auto-hide keeps the space WordPress reserves above the page for the toolbar. At the top of the page the toolbar fills it; once you scroll down, that space has scrolled away with the page, so the page never jumps and no blank strip shows, whatever order a caching or optimization plugin prints the CSS in.
 
-The top-of-page reveal is what keeps the toolbar reachable in browser full screen. With Chrome’s “Always Show Toolbar in Full Screen” turned off, moving the pointer to the top edge brings down Chrome’s own toolbar over the page, so hovering can’t reach Keel’s. Scroll to the top, or press Tab, instead.
+The top-of-page reveal is what keeps the toolbar reachable in browser full screen. With Chrome’s “Always Show Toolbar in Full Screen” turned off, moving the pointer to the top edge brings down Chrome’s own toolbar over the page, so Keel brings its toolbar down as the pointer approaches the top, before it reaches the edge. Scrolling to the top or pressing Tab works too.
 
 <a id="admin_menu_width"></a>
 
